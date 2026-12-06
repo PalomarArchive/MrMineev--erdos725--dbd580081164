@@ -143,4 +143,84 @@ theorem card_badCol_le (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) {τ : ℝ}
     exact_mod_cast h1.trans (Nat.add_le_add_right h2 _)
   linarith
 
+/-- The graphs with `nd` cells whose symbol degrees are not good. -/
+noncomputable def badSym (n lo hi d : ℕ) : Finset (Graph n) :=
+  (powersetCard (n * d) (univ : Graph n)).filter fun G ↦ symDeg G ∉ W1 n lo hi d
+
+theorem card_transpose (G : Graph n) : (transpose G).card = G.card := by
+  rw [transpose, card_map]
+
+theorem card_badSym : (badSym n lo hi d).card = (badCol n lo hi d).card := by
+  refine card_nbij' transpose transpose ?_ ?_ ?_ ?_
+  · intro G hG
+    simp only [badSym, coe_filter, mem_powersetCard, Set.mem_ofPred_eq] at hG
+    simp only [badCol, coe_filter, mem_powersetCard, Set.mem_ofPred_eq]
+    exact ⟨⟨subset_univ _, by rw [card_transpose]; exact hG.1.2⟩, by
+      rw [colDeg_transpose]; exact hG.2⟩
+  · intro G hG
+    simp only [badCol, coe_filter, mem_powersetCard, Set.mem_ofPred_eq] at hG
+    simp only [badSym, coe_filter, mem_powersetCard, Set.mem_ofPred_eq]
+    exact ⟨⟨subset_univ _, by rw [card_transpose]; exact hG.1.2⟩, by
+      rw [symDeg_transpose]; exact hG.2⟩
+  · intro G _; exact transpose_transpose G
+  · intro G _; exact transpose_transpose G
+
+/-- The counts of the good pairs add up to the number of graphs with both sequences good. -/
+theorem sum_degCount_W :
+    ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, (degCount p.1 p.2 : ℝ)
+      = (((univ : Finset (Graph n)).filter
+          fun G ↦ colDeg G ∈ W1 n lo hi d ∧ symDeg G ∈ W1 n lo hi d).card : ℝ) := by
+  classical
+  rw [card_eq_sum_card_fiberwise (f := fun G : Graph n ↦ (colDeg G, symDeg G))
+    (t := W1 n lo hi d ×ˢ W1 n lo hi d)
+    (fun G hG ↦ by
+      have := (mem_filter.mp hG).2
+      exact mem_coe.mpr (mem_product.mpr this))]
+  push_cast
+  refine sum_congr rfl fun p hp ↦ ?_
+  rw [degCount, degGraphs]
+  congr 2
+  ext G
+  have hp' := mem_product.mp hp
+  simp only [mem_filter, mem_univ, true_and, HasDegrees, Prod.ext_iff]
+  constructor
+  · rintro ⟨h1, h2⟩; exact ⟨⟨h1 ▸ hp'.1, h2 ▸ hp'.2⟩, h1, h2⟩
+  · rintro ⟨_, h1, h2⟩; exact ⟨h1, h2⟩
+
+theorem massN_le :
+    ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, (degCount p.1 p.2 : ℝ)
+      ≤ ((n * n).choose (n * d) : ℝ) := by
+  classical
+  rw [sum_degCount_W, ← card_powersetCard_graph]
+  refine Nat.cast_le.mpr (card_le_card ?_)
+  intro G hG
+  exact filter_W1_subset (mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hG).2.1⟩)
+
+theorem massN_ge :
+    ((n * n).choose (n * d) : ℝ) - 2 * (badCol n lo hi d).card
+      ≤ ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, (degCount p.1 p.2 : ℝ) := by
+  classical
+  rw [sum_degCount_W, ← card_powersetCard_graph]
+  have hsub : powersetCard (n * d) (univ : Graph n)
+      ⊆ ((univ : Finset (Graph n)).filter
+          fun G ↦ colDeg G ∈ W1 n lo hi d ∧ symDeg G ∈ W1 n lo hi d)
+        ∪ (badCol n lo hi d ∪ badSym n lo hi d) := by
+    intro G hG
+    simp only [mem_union, mem_filter, mem_univ, true_and, badCol, badSym]
+    by_cases h1 : colDeg G ∈ W1 n lo hi d
+    · by_cases h2 : symDeg G ∈ W1 n lo hi d
+      · exact Or.inl ⟨h1, h2⟩
+      · exact Or.inr (Or.inr ⟨hG, h2⟩)
+    · exact Or.inr (Or.inl ⟨hG, h1⟩)
+  have h1 := (card_le_card hsub).trans (card_union_le _ _)
+  have h2 := card_union_le (badCol n lo hi d) (badSym n lo hi d)
+  rw [card_badSym] at h2
+  have h3 : ((powersetCard (n * d) (univ : Graph n)).card : ℝ)
+      ≤ (((univ : Finset (Graph n)).filter
+          fun G ↦ colDeg G ∈ W1 n lo hi d ∧ symDeg G ∈ W1 n lo hi d).card : ℝ)
+        + ((badCol n lo hi d).card + (badCol n lo hi d).card : ℕ) := by
+    exact_mod_cast h1.trans (Nat.add_le_add_left h2 _)
+  push_cast at h3
+  linarith
+
 end Erdos725Proof
