@@ -249,8 +249,8 @@ theorem exp_half_bounds {u : ℝ} (hu : |u| ≤ 1) :
 theorem massL_aux (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) :
     ∃ SA SG : ℝ, 0 ≤ SG ∧ SG ^ 2 ≤ ((n * n).choose (n * d) : ℝ) ^ 2 * V0 n d ∧
       SA = ((n * n).choose (n * d) : ℝ) - (badCol n lo hi d).card ∧
-      SA ^ 2 - SG ^ 2 ≤ ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, Lam n d p.1 p.2 ∧
-      ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, Lam n d p.1 p.2 ≤ SA ^ 2 + SG ^ 2 := by
+      SA ^ 2 - SG ^ 2 ≤ ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, LamW n d p.1 p.2 ∧
+      ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, LamW n d p.1 p.2 ≤ SA ^ 2 + SG ^ 2 := by
   classical
   have hnr : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have hdr : (2 : ℝ) ≤ d := by exact_mod_cast hd
@@ -272,9 +272,9 @@ theorem massL_aux (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) :
     · rw [neg_le_sub_iff_le_add, div_le_iff₀ hnd]; linarith
     · have : 0 ≤ sig d s / ((n : ℝ) * d) := div_nonneg h0 hnd.le
       linarith
-  have hLam : ∀ s t, Lam n d s t = A s * A t * exp (-(1 / 2) * (x s * x t)) := by
+  have hLam : ∀ s t, LamW n d s t = A s * A t * exp (-(1 / 2) * (x s * x t)) := by
     intro s t
-    simp only [Lam, binW, Hw, hA, hx]
+    simp only [LamW, binW, Hw, hA, hx]
     push_cast
     congr 2
     ring

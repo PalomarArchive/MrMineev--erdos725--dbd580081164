@@ -3,7 +3,7 @@ import Erdos725Proof.RegSparseInput
 import Erdos725Proof.SharpMain
 import Erdos725Proof.ThmCMain
 import Erdos725Proof.SpectralFour
-import Erdos725Proof.RegDenseInput
+import Erdos725Proof.MidAsymp
 
 /-!
 # Erdős Problem 725: the final theorem
@@ -15,37 +15,37 @@ theorem formalised in the Lean development of Goel and Sah. Hence `erdos725_stat
 
 Section 9 reduces `TheoremC` further to the two Section 8 statements `ThmC.ThmCApriori`
 (`lem:apriori`) and `ThmC.ThmCFour` (`cor:four`), which are `Spectral.thmCApriori` and
-`Spectral.thmCFour`.  Hence `statement_of_regCountDense`: only `RegCountDense` remains.
+`Spectral.thmCFour`.  Hence `statement_of_regCountMid`: only `RegCountDense` remains.
 -/
 
 namespace Erdos725Proof
 
 /-- The target statement from `RegCountDense` and `TheoremC`. -/
-theorem statement_of_remaining (hD : RegCountDense) (hC : TheoremC) :
+theorem statement_of_remaining (hM : RegCountMid) (hC : TheoremC) :
     Erdos725Target.Statement :=
-  statement_of_inputs sharp_flatness hD regCountSparse hC
+  statement_of_inputs sharp_flatness hM regCountSparse hC
 
 /-- The target statement from the dense regular-graph count and the two Section 8 statements
 that Section 9 uses. -/
-theorem statement_of_section8 (hD : RegCountDense) (hA : ThmC.ThmCApriori)
+theorem statement_of_section8 (hM : RegCountMid) (hA : ThmC.ThmCApriori)
     (hF : ThmC.ThmCFour) : Erdos725Target.Statement :=
-  statement_of_remaining hD (ThmC.theoremC_of hA hF)
+  statement_of_remaining hM (ThmC.theoremC_of hA hF)
 
 /-- The target statement from the dense regular-graph count and `cor:four`. -/
-theorem statement_of_dense_of_thmCFour (hD : RegCountDense) (hF : ThmC.ThmCFour) :
+theorem statement_of_mid_of_thmCFour (hM : RegCountMid) (hF : ThmC.ThmCFour) :
     Erdos725Target.Statement :=
-  statement_of_section8 hD Spectral.thmCApriori hF
+  statement_of_section8 hM Spectral.thmCApriori hF
 
 /-- **Erdős Problem 725 from the dense regular-graph count alone**: Theorem C is now proved
 unconditionally (`Spectral.thmCApriori`, `lem:apriori`, and `Spectral.thmCFour`, `cor:four`), so
 `RegCountDense` is the only remaining hypothesis. -/
-theorem statement_of_regCountDense (hD : RegCountDense) : Erdos725Target.Statement :=
-  statement_of_section8 hD Spectral.thmCApriori Spectral.thmCFour
+theorem statement_of_regCountMid (hM : RegCountMid) : Erdos725Target.Statement :=
+  statement_of_section8 hM Spectral.thmCApriori Spectral.thmCFour
 
 /-- **Erdős Problem 725**: `L(k(n), n) ~ answer(k(n), n)` for every `k` with `k n ≤ n`, where `L`
 is `Erdos725.L` of the formal-conjectures library and `answer` is the explicit closed form of
 `Erdos725Target.lean`. No hypotheses. -/
 theorem erdos725_statement : Erdos725Target.Statement :=
-  statement_of_regCountDense regCountDense
+  statement_of_regCountMid regCountMid
 
 end Erdos725Proof

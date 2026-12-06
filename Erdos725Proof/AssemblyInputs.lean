@@ -95,6 +95,13 @@ def RegCountSparse : Prop :=
       |((regGraphs n (j n)).card : ℝ) - regForm n (j n)|
         ≤ C * ((j n : ℝ) ^ 4 * (n : ℝ) ^ (ε - 1) + (n : ℝ) ^ (ε - 1 / 2)) * regForm n (j n)
 
+/-- The count of regular graphs in the middle range $n^{1/5}\le d\le\lceil n^{11/20}\rceil$,
+uniformly in `d`. Proved in `Erdos725Proof/MidAsymp.lean`. -/
+def RegCountMid : Prop :=
+  ∃ ε : ℕ → ℝ, Tendsto ε atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop, ∀ d : ℕ,
+    (n : ℝ) ^ (1 / 5 : ℝ) ≤ d → d ≤ ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊ →
+    |((regGraphs n d).card : ℝ) - regForm n d| ≤ ε n * regForm n d
+
 /-- **Theorem `thm:C`**: there are `C` and `n₀` such that for `n ≥ n₀` and
 `⌈n/2⌉ ≤ k ≤ n - n^{0.55}`,
 `|ln L(k,n) - ln Φ(k,n)| ≤ C n/(n-k)² + C ln n / n`. Here `Φ = Erdos725Target.closedForm`, and

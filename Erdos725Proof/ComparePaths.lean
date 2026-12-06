@@ -4,7 +4,7 @@ import Erdos725Proof.IdealWeight
 # Comparing the counts with the ideal weight along paths
 
 On the set of pairs of good sequences (`Good1`: in the box, with sum `nd` and
-$\sigma^2\le 2nd$) the quotient `degCount / Lam` changes by at most `exp (cmpδ)` when one unit is
+$\sigma^2\le 2nd$) the quotient `degCount / LamW` changes by at most `exp (cmpδ)` when one unit is
 moved from a coordinate above `d` to a coordinate below `d` (`step_s`, `step_t`).  Such moves lead
 to the regular pair, which gives `compare`.
 -/
@@ -20,10 +20,10 @@ def Good1 (n lo hi d : ℕ) (s : Fin n → ℕ) : Prop :=
   InBox lo hi s ∧ ∑ c, s c = n * d ∧ sig d s ≤ 2 * n * d
 
 /-- The ideal weight. -/
-noncomputable def Lam (n d : ℕ) (s t : Fin n → ℕ) : ℝ := (binW s t : ℝ) * Hw n d s t
+noncomputable def LamW (n d : ℕ) (s t : Fin n → ℕ) : ℝ := (binW s t : ℝ) * Hw n d s t
 
-theorem Lam_swap (d : ℕ) (s t : Fin n → ℕ) : Lam n d s t = Lam n d t s := by
-  rw [Lam, Lam, binW_swap, Hw_swap]
+theorem LamW_swap (d : ℕ) (s t : Fin n → ℕ) : LamW n d s t = LamW n d t s := by
+  rw [LamW, LamW, binW_swap, Hw_swap]
 
 /-- The hypotheses of the comparison. -/
 structure CmpHyp (n lo hi d : ℕ) (θ ζ η : ℝ) : Prop where
@@ -48,8 +48,8 @@ theorem binW_pos {hi : ℕ} (hn : hi ≤ n) {s t : Fin n → ℕ} (hs : ∀ c, s
   exact Nat.mul_pos (prod_pos fun a _ ↦ Nat.choose_pos ((hs a).trans hn))
     (prod_pos fun a _ ↦ Nat.choose_pos ((ht a).trans hn))
 
-theorem Lam_pos {lo hi d : ℕ} (hn : hi ≤ n) {s t : Fin n → ℕ} (hs : InBox lo hi s)
-    (ht : InBox lo hi t) : 0 < Lam n d s t :=
+theorem LamW_pos {lo hi d : ℕ} (hn : hi ≤ n) {s t : Fin n → ℕ} (hs : InBox lo hi s)
+    (ht : InBox lo hi t) : 0 < LamW n d s t :=
   mul_pos (by exact_mod_cast binW_pos hn (fun c ↦ (hs c).2) (fun c ↦ (ht c).2)) (exp_pos _)
 
 theorem exists_gt_lt {d : ℕ} {s : Fin n → ℕ} (hsum : ∑ c, s c = n * d) (hne : s ≠ fun _ ↦ d) :
@@ -101,8 +101,8 @@ theorem cmpδ_nonneg (H : CmpHyp n lo hi d θ ζ η) : 0 ≤ cmpδ n hi d θ η 
 theorem adj_good (H : CmpHyp n lo hi d θ ζ η) {s t : Fin n → ℕ} {a b : Fin n} (hab : a ≠ b)
     (hsa : InBox lo hi (s + Pi.single a 1)) (hsb : InBox lo hi (s + Pi.single b 1))
     (ht : Good1 n lo hi d t) (hbal : ∑ c, s c + 1 = n * d) :
-    (degCount (s + Pi.single a 1) t : ℝ) * Lam n d (s + Pi.single b 1) t
-      ≤ exp (cmpδ n hi d θ η) * (Lam n d (s + Pi.single a 1) t * degCount (s + Pi.single b 1) t) := by
+    (degCount (s + Pi.single a 1) t : ℝ) * LamW n d (s + Pi.single b 1) t
+      ≤ exp (cmpδ n hi d θ η) * (LamW n d (s + Pi.single a 1) t * degCount (s + Pi.single b 1) t) := by
   have hn0 : 0 < n := Fin.pos a
   have hnr : (0 : ℝ) < n := by exact_mod_cast hn0
   have hdr : (0 : ℝ) < d := by exact_mod_cast H.hd
@@ -139,8 +139,8 @@ theorem adj_good (H : CmpHyp n lo hi d θ ζ η) {s t : Fin n → ℕ} {a b : Fi
 theorem step_s (H : CmpHyp n lo hi d θ ζ η) {s t : Fin n → ℕ} (hs : Good1 n lo hi d s)
     (ht : Good1 n lo hi d t) (hne : s ≠ fun _ ↦ d) :
     ∃ s', Good1 n lo hi d s' ∧ devSum d s' + 2 = devSum d s ∧
-      (degCount s t : ℝ) * Lam n d s' t ≤ exp (cmpδ n hi d θ η) * (Lam n d s t * degCount s' t) ∧
-      (degCount s' t : ℝ) * Lam n d s t ≤ exp (cmpδ n hi d θ η) * (Lam n d s' t * degCount s t) := by
+      (degCount s t : ℝ) * LamW n d s' t ≤ exp (cmpδ n hi d θ η) * (LamW n d s t * degCount s' t) ∧
+      (degCount s' t : ℝ) * LamW n d s t ≤ exp (cmpδ n hi d θ η) * (LamW n d s' t * degCount s t) := by
   obtain ⟨a, b, ha, hb⟩ := exists_gt_lt hs.2.1 hne
   have hab : a ≠ b := by rintro rfl; omega
   set s0 : Fin n → ℕ := s - Pi.single a 1 with hs0
@@ -178,12 +178,12 @@ theorem step_s (H : CmpHyp n lo hi d θ ζ η) {s t : Fin n → ℕ} (hs : Good1
 theorem step_t (H : CmpHyp n lo hi d θ ζ η) {s t : Fin n → ℕ} (hs : Good1 n lo hi d s)
     (ht : Good1 n lo hi d t) (hne : t ≠ fun _ ↦ d) :
     ∃ t', Good1 n lo hi d t' ∧ devSum d t' + 2 = devSum d t ∧
-      (degCount s t : ℝ) * Lam n d s t' ≤ exp (cmpδ n hi d θ η) * (Lam n d s t * degCount s t') ∧
-      (degCount s t' : ℝ) * Lam n d s t ≤ exp (cmpδ n hi d θ η) * (Lam n d s t' * degCount s t) := by
+      (degCount s t : ℝ) * LamW n d s t' ≤ exp (cmpδ n hi d θ η) * (LamW n d s t * degCount s t') ∧
+      (degCount s t' : ℝ) * LamW n d s t ≤ exp (cmpδ n hi d θ η) * (LamW n d s t' * degCount s t) := by
   obtain ⟨t', h1, h2, h3, h4⟩ := step_s H ht hs hne
   refine ⟨t', h1, h2, ?_, ?_⟩
-  · rw [degCount_swap s t, degCount_swap s t', Lam_swap d s t, Lam_swap d s t']; exact h3
-  · rw [degCount_swap s t, degCount_swap s t', Lam_swap d s t, Lam_swap d s t']; exact h4
+  · rw [degCount_swap s t, degCount_swap s t', LamW_swap d s t, LamW_swap d s t']; exact h3
+  · rw [degCount_swap s t, degCount_swap s t', LamW_swap d s t, LamW_swap d s t']; exact h4
 
 theorem chain_real {x l x' l' xr lr E F : ℝ} (hx' : 0 < x') (hl' : 0 < l') 
     (hlr : 0 ≤ lr) (hx : 0 ≤ x) (h1 : x * l' ≤ E * (l * x'))
@@ -199,10 +199,10 @@ theorem chain_real {x l x' l' xr lr E F : ℝ} (hx' : 0 < x') (hl' : 0 < l')
 /-- **Comparison with the regular pair.** -/
 theorem compare (H : CmpHyp n lo hi d θ ζ η) : ∀ (k : ℕ) (s t : Fin n → ℕ),
     Good1 n lo hi d s → Good1 n lo hi d t → devSum d s + devSum d t ≤ k →
-    (degCount s t : ℝ) * Lam n d (fun _ ↦ d) (fun _ ↦ d)
-        ≤ exp (k * cmpδ n hi d θ η) * (Lam n d s t * degCount (fun _ : Fin n ↦ d) (fun _ ↦ d)) ∧
-      (degCount (fun _ : Fin n ↦ d) (fun _ ↦ d) : ℝ) * Lam n d s t
-        ≤ exp (k * cmpδ n hi d θ η) * (Lam n d (fun _ ↦ d) (fun _ ↦ d) * degCount s t) := by
+    (degCount s t : ℝ) * LamW n d (fun _ ↦ d) (fun _ ↦ d)
+        ≤ exp (k * cmpδ n hi d θ η) * (LamW n d s t * degCount (fun _ : Fin n ↦ d) (fun _ ↦ d)) ∧
+      (degCount (fun _ : Fin n ↦ d) (fun _ ↦ d) : ℝ) * LamW n d s t
+        ≤ exp (k * cmpδ n hi d θ η) * (LamW n d (fun _ ↦ d) (fun _ ↦ d) * degCount s t) := by
   have hδ := cmpδ_nonneg H
   have triv : ∀ (k : ℕ) (y : ℝ), 0 ≤ y → y ≤ exp (k * cmpδ n hi d θ η) * y := fun k y hy ↦
     le_mul_of_one_le_left hy (one_le_exp (mul_nonneg (Nat.cast_nonneg k) hδ))
@@ -210,14 +210,14 @@ theorem compare (H : CmpHyp n lo hi d θ ζ η) : ∀ (k : ℕ) (s t : Fin n →
       = exp (cmpδ n hi d θ η) * exp (k * cmpδ n hi d θ η) := fun k ↦ by
     rw [← exp_add]; push_cast; ring_nf
   have hRnn : (0 : ℝ) ≤ degCount (fun _ : Fin n ↦ d) (fun _ ↦ d) := Nat.cast_nonneg _
-  have hLR : 0 ≤ Lam n d (fun _ : Fin n ↦ d) (fun _ ↦ d) :=
+  have hLR : 0 ≤ LamW n d (fun _ : Fin n ↦ d) (fun _ ↦ d) :=
     mul_nonneg (Nat.cast_nonneg _) (exp_pos _).le
   have base : ∀ k : ℕ, (degCount (fun _ : Fin n ↦ d) (fun _ ↦ d) : ℝ)
-        * Lam n d (fun _ ↦ d) (fun _ ↦ d)
+        * LamW n d (fun _ ↦ d) (fun _ ↦ d)
       ≤ exp (k * cmpδ n hi d θ η)
-        * (Lam n d (fun _ ↦ d) (fun _ ↦ d) * degCount (fun _ : Fin n ↦ d) (fun _ ↦ d)) := by
+        * (LamW n d (fun _ ↦ d) (fun _ ↦ d) * degCount (fun _ : Fin n ↦ d) (fun _ ↦ d)) := by
     intro k
-    rw [mul_comm (Lam n d _ _)]
+    rw [mul_comm (LamW n d _ _)]
     exact triv k _ (mul_nonneg hRnn hLR)
   intro k
   induction k with
@@ -234,7 +234,7 @@ theorem compare (H : CmpHyp n lo hi d θ ζ η) : ∀ (k : ℕ) (s t : Fin n →
       exact_mod_cast Nat.pos_of_ne_zero (degCount_ne_zero_of_inBox H.S.hlh H.S.hn H.S.hbig hs.1
         ht.1 (hs.2.1.trans ht.2.1.symm))
     have hLpos : ∀ {s t : Fin n → ℕ}, Good1 n lo hi d s → Good1 n lo hi d t →
-        0 < Lam n d s t := fun {s t} hs ht ↦ Lam_pos H.S.hn hs.1 ht.1
+        0 < LamW n d s t := fun {s t} hs ht ↦ LamW_pos H.S.hn hs.1 ht.1
     by_cases hsc : s = fun _ ↦ d
     · by_cases htc : t = fun _ ↦ d
       · subst hsc htc

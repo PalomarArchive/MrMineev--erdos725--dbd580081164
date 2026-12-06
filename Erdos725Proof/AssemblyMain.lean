@@ -269,9 +269,9 @@ theorem squares_of_uniform (hF : FlatnessUniform) (hN : RegCountUniform)
 
 /-- **Erdős Problem 725 from the paper forms of the inputs:** Corollary `cor:flat`, the two
 Liebenau–Wormald inputs `in:lw` and `in:lwsparse`, and Theorem `thm:C`. -/
-theorem statement_of_inputs (hF : Flatness) (hD : RegCountDense) (hS : RegCountSparse)
+theorem statement_of_inputs (hF : Flatness) (hM : RegCountMid) (hS : RegCountSparse)
     (hC : TheoremC) : Statement :=
-  statement_of_uniform (flatnessUniform_of_flatness hF) (regCountUniform_of_inputs hD hS)
+  statement_of_uniform (flatnessUniform_of_flatness hF) (regCountUniform_of_inputs hM hS)
     (theoremCUniform_of_theoremC hC)
 
 end Erdos725Proof

@@ -232,15 +232,12 @@ theorem exists_uniform_of_forall_seq (S : ℕ → Finset ℕ) (g : ℕ → ℕ �
 
 /-- Lemma `lem:Nj` along one sequence `d(n)` with `1 ≤ d(n) ≤ ⌈n^{0.55}⌉`: Input `in:lwsparse`
 with `ε = 0.1` where `d(n) ≤ n^{0.2}` and Input `in:lw` with `φ = 0.55` elsewhere. -/
-theorem regCount_seq (hD : RegCountDense) (hS : RegCountSparse) (d : ℕ → ℕ)
+theorem regCount_seq (hM : RegCountMid) (hS : RegCountSparse) (d : ℕ → ℕ)
     (hd : ∀ᶠ n : ℕ in atTop, d n ∈ Finset.Icc 1 ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊) :
     ∃ ε : ℕ → ℝ, Tendsto ε atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
       |((regGraphs n (d n)).card : ℝ) - regForm n (d n)| ≤ ε n * regForm n (d n) := by
   classical
   let j₁ : ℕ → ℕ := fun n ↦ if 1 ≤ d n ∧ (d n : ℝ) ≤ (n : ℝ) ^ (1 / 5 : ℝ) then d n else 1
-  let j₂ : ℕ → ℕ := fun n ↦
-    if (n : ℝ) ^ (1 / 5 : ℝ) < d n ∧ d n ≤ ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊ then d n
-    else ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊
   have hj₁ : ∀ n, 1 ≤ j₁ n := by
     intro n
     simp only [j₁]
@@ -254,19 +251,6 @@ theorem regCount_seq (hD : RegCountDense) (hS : RegCountSparse) (d : ℕ → ℕ
     · exact h.2
     · simpa using Real.one_le_rpow (show (1 : ℝ) ≤ n by exact_mod_cast hn)
         (show (0 : ℝ) ≤ 1 / 5 by norm_num)
-  have hj₂lo : ∀ n : ℕ, 1 ≤ n → (n : ℝ) ^ (1 / 5 : ℝ) ≤ j₂ n := by
-    intro n hn
-    simp only [j₂]
-    split_ifs with h
-    · exact h.1.le
-    · exact (Real.rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ n by exact_mod_cast hn)
-        (by norm_num)).trans (Nat.le_ceil _)
-  have hj₂hi : ∀ n, j₂ n ≤ ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊ := by
-    intro n
-    simp only [j₂]
-    split_ifs with h
-    · exact h.2
-    · exact le_rfl
   -- the sparse input along `j₁`
   have ht1 : Tendsto (fun n : ℕ ↦ (j₁ n : ℝ) ^ 4 / (n : ℝ) ^ (1 - 1 / 10 : ℝ)) atTop (𝓝 0) := by
     refine squeeze_zero' (Eventually.of_forall fun n ↦ by positivity) ?_
@@ -279,63 +263,18 @@ theorem regCount_seq (hD : RegCountDense) (hS : RegCountSparse) (d : ℕ → ℕ
       _ = (n : ℝ) ^ (-(1 / 10 : ℝ)) * (n : ℝ) ^ (1 - 1 / 10 : ℝ) := by
           rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le, ← Real.rpow_add hn0]; norm_num
   obtain ⟨C₁, h₁⟩ := hS (1 / 10) (by norm_num) (by norm_num) j₁ hj₁ ht1
-  -- the dense input along `j₂`
-  obtain ⟨μ₀, hμ₀, hDφ⟩ := hD (11 / 20) (by norm_num) (by norm_num)
-  have hmu : ∀ᶠ n : ℕ in atTop, (j₂ n : ℝ) / n < μ₀ := by
-    have ht : Tendsto (fun n : ℕ ↦ (n : ℝ) ^ (-(9 / 20 : ℝ)) + 1 / (n : ℝ)) atTop (𝓝 0) := by
-      simpa using (tendsto_natCast_rpow_neg (y := 9 / 20) (by norm_num)).add
-        tendsto_one_div_atTop_nhds_zero_nat
-    filter_upwards [ht.eventually_lt_const hμ₀, eventually_ge_atTop 1] with n h hn
-    refine lt_of_le_of_lt ?_ h
-    have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
-    have e : (n : ℝ) ^ (-(9 / 20 : ℝ)) * n = (n : ℝ) ^ (11 / 20 : ℝ) := by
-      calc (n : ℝ) ^ (-(9 / 20 : ℝ)) * n = (n : ℝ) ^ (-(9 / 20 : ℝ)) * (n : ℝ) ^ (1 : ℝ) := by
-            rw [Real.rpow_one]
-        _ = _ := by rw [← Real.rpow_add hn0]; norm_num
-    rw [div_le_iff₀ hn0, add_mul, e, one_div_mul_cancel hn0.ne']
-    have h1 : (j₂ n : ℝ) ≤ ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊ := by exact_mod_cast hj₂hi n
-    have h2 := Nat.ceil_lt_add_one (Real.rpow_nonneg hn0.le (11 / 20 : ℝ))
-    linarith
-  have hK : ∀ K : ℕ, Tendsto (fun n : ℕ ↦ (j₂ n : ℝ) / Real.log n ^ K) atTop atTop := by
-    intro K
-    have hb := tendsto_natCast_atTop_atTop.eventually
-      ((isLittleO_log_rpow_rpow_atTop (K : ℝ) (show (0 : ℝ) < 1 / 10 by norm_num)).bound
-        (c := 1) one_pos)
-    refine tendsto_atTop_mono' _ ?_
-      ((tendsto_rpow_atTop (show (0 : ℝ) < 1 / 10 by norm_num)).comp tendsto_natCast_atTop_atTop)
-    filter_upwards [hb, eventually_ge_atTop 3] with n hb hn
-    have hn0 : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
-    have hlog : 0 < Real.log n := Real.log_pos (by exact_mod_cast (show 1 < n by omega))
-    rw [Real.rpow_natCast, Real.norm_of_nonneg (pow_pos hlog K).le,
-      Real.norm_of_nonneg (Real.rpow_nonneg hn0.le _), one_mul] at hb
-    simp only [Function.comp_apply]
-    rw [le_div_iff₀ (pow_pos hlog K)]
-    calc (n : ℝ) ^ (1 / 10 : ℝ) * Real.log n ^ K
-        ≤ (n : ℝ) ^ (1 / 10 : ℝ) * (n : ℝ) ^ (1 / 10 : ℝ) :=
-          mul_le_mul_of_nonneg_left hb (Real.rpow_nonneg hn0.le _)
-      _ = (n : ℝ) ^ (1 / 5 : ℝ) := by rw [← Real.rpow_add hn0]; norm_num
-      _ ≤ j₂ n := hj₂lo n (by omega)
-  obtain ⟨C₂, h₂⟩ := hDφ j₂ hmu hK
-  let η : ℕ → ℝ := fun n ↦
-    |C₂| * (Real.log n ^ 2 / Real.sqrt n + (n : ℝ) ^ (-(1 / 20 : ℝ)))
-  have hη : Tendsto η atTop (𝓝 0) := by
-    have hl : Tendsto (fun n : ℕ ↦ Real.log n ^ 2 / Real.sqrt n) atTop (𝓝 0) := by
-      have h0 := ((isLittleO_log_rpow_rpow_atTop (2 : ℝ)
-        (show (0 : ℝ) < 1 / 2 by norm_num)).tendsto_div_nhds_zero).comp
-        tendsto_natCast_atTop_atTop
-      refine h0.congr fun n ↦ ?_
-      simp only [Function.comp_apply]
-      rw [Real.sqrt_eq_rpow, Real.rpow_two]
-    simpa [η] using (hl.add (tendsto_natCast_rpow_neg (y := 1 / 20) (by norm_num))).const_mul |C₂|
+  -- the middle range
+  obtain ⟨η₀, hη₀, h₂⟩ := hM
+  let η : ℕ → ℝ := fun n ↦ |η₀ n|
+  have hη : Tendsto η atTop (𝓝 0) := by simpa [η] using hη₀.abs
   refine ⟨fun n ↦ |C₁| * ((n : ℝ) ^ (-(1 / 10 : ℝ)) + (n : ℝ) ^ (-(2 / 5 : ℝ))) + 2 * η n, ?_, ?_⟩
   · simpa using (((tendsto_natCast_rpow_neg (y := 1 / 10) (by norm_num)).add
       (tendsto_natCast_rpow_neg (y := 2 / 5) (by norm_num))).const_mul |C₁|).add (hη.const_mul 2)
-  · filter_upwards [hd, h₁, h₂, hη.eventually_le_const (show (0 : ℝ) < 1 by norm_num),
-      eventually_ge_atTop 1] with n hdn h₁ h₂ hη1 hn
+  · filter_upwards [hd, h₁, h₂, eventually_ge_atTop 1] with n hdn h₁ h₂ hn
     rw [Finset.mem_Icc] at hdn
     have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
     have hFpos := regForm_pos (hdn.2.trans (ceil_rpow_le hn))
-    have hη0 : 0 ≤ η n := by positivity
+    have hη0 : 0 ≤ η n := abs_nonneg _
     have hC₁ : 0 ≤ |C₁| * ((n : ℝ) ^ (-(1 / 10 : ℝ)) + (n : ℝ) ^ (-(2 / 5 : ℝ))) := by positivity
     by_cases hc : (d n : ℝ) ≤ (n : ℝ) ^ (1 / 5 : ℝ)
     · have e : j₁ n = d n := by
@@ -357,33 +296,13 @@ theorem regCount_seq (hD : RegCountDense) (hS : RegCountSparse) (d : ℕ → ℕ
             rw [t2]; gcongr
         _ ≤ _ := by linarith
     · push Not at hc
-      have e : j₂ n = d n := by
-        simp only [j₂]; rw [if_pos ⟨hc, hdn.2⟩]
-      rw [e] at h₂
-      obtain ⟨θ, hθ, hNeq⟩ := h₂
-      have hθ' : |θ| ≤ η n := by
-        refine hθ.trans ?_
-        have hpw : (d n : ℝ) ^ (5 * (11 / 20 : ℝ) - 3) ≤ (n : ℝ) ^ (-(1 / 20 : ℝ)) := by
-          calc (d n : ℝ) ^ (5 * (11 / 20 : ℝ) - 3)
-              ≤ ((n : ℝ) ^ (1 / 5 : ℝ)) ^ (5 * (11 / 20 : ℝ) - 3) :=
-                Real.rpow_le_rpow_of_nonpos (Real.rpow_pos_of_pos hn0 _) hc.le
-                  (by norm_num)
-            _ = _ := by rw [← Real.rpow_mul hn0.le]; norm_num
-        calc C₂ * (Real.log n ^ 2 / Real.sqrt n + (d n : ℝ) ^ (5 * (11 / 20 : ℝ) - 3))
-            ≤ |C₂| * (Real.log n ^ 2 / Real.sqrt n + (d n : ℝ) ^ (5 * (11 / 20 : ℝ) - 3)) :=
-              mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)
-          _ ≤ _ := by simp only [η]; gcongr
-      have hexp := Real.abs_exp_sub_one_le (hθ'.trans hη1)
-      have hN : ((regGraphs n (d n)).card : ℝ) - regForm n (d n)
-          = (Real.exp θ - 1) * regForm n (d n) := by
-        rw [hNeq, regForm, Real.exp_add]; ring
-      rw [hN, abs_mul, abs_of_pos hFpos]
-      refine mul_le_mul_of_nonneg_right ?_ hFpos.le
+      refine (h₂ (d n) hc.le hdn.2).trans (mul_le_mul_of_nonneg_right ?_ hFpos.le)
+      have h3 : η₀ n ≤ η n := le_abs_self _
       linarith
 
 /-- **Lemma `lem:Nj`**, for `1 ≤ d ≤ ⌈n^{0.55}⌉`: the uniform asymptotics of the number of regular
 graphs from the two Liebenau–Wormald inputs. -/
-theorem regCountUniform_of_inputs (hD : RegCountDense) (hS : RegCountSparse) :
+theorem regCountUniform_of_inputs (hM : RegCountMid) (hS : RegCountSparse) :
     RegCountUniform := by
   obtain ⟨ε, hε, h⟩ := exists_uniform_of_forall_seq
     (fun n ↦ Finset.Icc 1 ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊)
@@ -393,7 +312,7 @@ theorem regCountUniform_of_inputs (hD : RegCountDense) (hS : RegCountSparse) :
       exact ⟨1, Finset.mem_Icc.mpr ⟨le_rfl, one_le_ceil_rpow hn⟩⟩)
     (by
       intro d hd
-      obtain ⟨ε, hε, h⟩ := regCount_seq hD hS d hd
+      obtain ⟨ε, hε, h⟩ := regCount_seq hM hS d hd
       refine ⟨ε, hε, ?_⟩
       filter_upwards [h, hd, eventually_ge_atTop 1] with n h hdn hn
       exact (div_le_iff₀ (regForm_pos ((Finset.mem_Icc.mp hdn).2.trans (ceil_rpow_le hn)))).mpr h)

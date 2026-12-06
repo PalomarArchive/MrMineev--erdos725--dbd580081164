@@ -12,12 +12,6 @@ open Finset Real Filter Topology
 
 namespace Erdos725Proof
 
-/-- The count of regular graphs in the middle range. -/
-def RegCountMid : Prop :=
-  ∃ ε : ℕ → ℝ, Tendsto ε atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop, ∀ d : ℕ,
-    (n : ℝ) ^ (1 / 5 : ℝ) ≤ d → d ≤ ⌈(n : ℝ) ^ (11 / 20 : ℝ)⌉₊ →
-    |((regGraphs n d).card : ℝ) - regForm n d| ≤ ε n * regForm n d
-
 theorem apow {a c : ℝ} {p q : ℕ} (j : ℕ) (ha0 : 0 ≤ a) (ha : a ≤ 1 / 10 ^ 6) (hc0 : 0 ≤ c)
     (hc : c ≤ 10 ^ (6 * j)) (hpq : p + j ≤ q) : c * a ^ q ≤ a ^ p := by
   have ha1 : a ≤ 1 := ha.trans (by norm_num)
