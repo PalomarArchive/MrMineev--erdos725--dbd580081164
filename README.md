@@ -144,8 +144,39 @@ Everything else is checked by the Lean kernel. CI runs Steps 3 and 4 on every co
 - Lean certifies that `L(k(n),n) / answer(k(n),n) → 1` for every sequence `k(n) ≤ n`.
 - That this `answer` is "an asymptotic formula" in the sense of the problem is a human judgement.
 - The proof was found and formalised by AI agents (Devin, Cognition AI) directed by the author.
-- Every input is proved in this repository; the only dependencies are Mathlib and Formal
-  Conjectures.
+- Every input is proved in this repository; the only dependency is Mathlib.
+- No priority is claimed for the formula itself, nor for the range `k ≤ c n`; see the next section.
+- The Lean statements are asymptotic equivalences; they carry no error rates.
+- Licence: Apache-2.0.
+
+## Relation to earlier work
+
+- **Small `k`.** Erdős–Kaplansky (1946), Yamamoto (1951) and Stein (1978) found the asymptotics of
+  `L(k,n)` for `k = o((ln n)^{3/2})`, `o(n^{1/3})` and `o(n^{1/2})` respectively; Godsil–McKay (1990) for `k = o(n^{6/7})`; E. Li
+  ([arXiv:2608.01671](https://arxiv.org/abs/2608.01671), 2026, with a Lean formalisation) for all
+  `k = o(n)`. For `k = o(n)` the formula above agrees with theirs.
+- **`k ≤ c n`, `c < 1` fixed.** D. S. Mejia (preprint, Zenodo, 27 November 2026,
+  [doi:10.5281/zenodo.24596541](https://doi.org/10.5281/zenodo.24596541)) proved
+  `L(k,n) ~ e^{k/(12n)} R'(k,n)`, where `R'` is the expression conjectured by
+  Hasheminezhad–McKay (Ann. Comb. 27 (2023)). In this range it is the same formula as `Φ(k,n)`.
+  His result is earlier than ours for this range, and we claim no priority there. The two works
+  are independent: ours was carried out at about the same time, by a different method, and does
+  not use his.
+- **Latin squares and `n − k = o(n)`.** Before this work only bounds were proved. The formula
+  `e^{5/6 − n/2} (n!)^{3n} / (n²)!` was stated by Mejia (preprint, Zenodo, 28 November 2026,
+  [doi:10.5281/zenodo.24620696](https://doi.org/10.5281/zenodo.24620696)) conditionally on a
+  decoupling conjecture that he leaves open. A. N. Timashov (2002) conjectured a formula for
+  Latin squares; according to Mejia it has a different constant factor (we have not checked this
+  against Timashov's paper). What is new here, as far as we know from a search of arXiv, Zenodo,
+  GitHub and the references of these papers, is the unconditional proof for `n − k = o(n)`,
+  including `k = n`. The complete Lean proof was first public in this repository on
+  30 November 2026.
+- **Regular bipartite graphs.** The number of `d`-regular bipartite graphs is due to
+  Liebenau–Wormald in the range used. Lean proves here only the case needed
+  (`n^{1/5} ≤ d ≤ ⌈n^{11/20}⌉`), by a simplified version of their method.
+- **The statement.** `L` and the form of the theorem are those of
+  `FormalConjectures/ErdosProblems/725.lean` in Formal Conjectures; only the formula `answer`,
+  which that file leaves open, is ours.
 
 ## Structure of the proof
 
@@ -162,7 +193,7 @@ Everything else is checked by the Lean kernel. CI runs Steps 3 and 4 on every co
 The analytic inputs (van der Waerden/Egorychev–Falikman, Brègman, Talagrand, an operator-norm
 bound) are proved in `Erdos725Proof/`.
 
-## Earlier results
+## Earlier results in this repository
 
 `MainResults.lean` (no `sorry`). In particular `MainResults.latinRectangle_closedForm`: for `k < n`,
 `n ≥ 3`, `ln L(k,n)` equals the logarithm of the closed form up to
