@@ -58,12 +58,14 @@ theorem measurable_ellMap_param (k : ℕ) :
     Finset.measurable_sum _ fun i _ ↦ (measurable_pi_apply i).comp measurable_snd
   exact h1.div h2
 
+set_option maxHeartbeats 2000000 in
 /-- The laws of the likelihood ratios are measurable in the rate. -/
-theorem measurable_nu : ∀ j : ℕ,
-    Measurable (fun a : ℝ ↦ nuU |a| j) ∧ Measurable (fun a : ℝ ↦ nuD |a| j)
-  | 0 => ⟨measurable_const, measurable_const⟩
-  | j + 1 => by
-    obtain ⟨mU, mD⟩ := measurable_nu j
+theorem measurable_nu (j : ℕ) :
+    Measurable (fun a : ℝ ↦ nuU |a| j) ∧ Measurable (fun a : ℝ ↦ nuD |a| j) := by
+  induction j with
+  | zero => exact ⟨measurable_const, measurable_const⟩
+  | succ j ih =>
+    obtain ⟨mU, mD⟩ := ih
     have : ∀ a : ℝ, IsProbabilityMeasure (nuU |a| j) := fun a ↦ (nu_prob (abs_nonneg a) j).1
     have : ∀ a : ℝ, IsProbabilityMeasure (nuD |a| j) := fun a ↦ (nu_prob (abs_nonneg a) j).2
     constructor

@@ -74,7 +74,7 @@ theorem log_L_le_three (a1 a2 : ℕ → ℝ) (h0 : ∀ k, 0 ≤ a1 k) (h12 : ∀
   refine key.trans ?_
   refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)
   refine sum_le_sum fun X _ ↦ sum_le_sum fun k _ ↦ ?_
-  simp only [sum_range_succ, sum_range_zero, zero_add, brk, if_true, one_ne_zero, if_false,
+  simp only [sum_range_succ, sum_range_zero, zero_add, brk, ite_true, one_ne_zero, ite_false,
     OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, sum_add_distrib]
   refine add_le_add (add_le_add (le_of_eq rfl) (le_of_eq rfl)) ?_
   set G := leftover (trunc X k k.2.le).1

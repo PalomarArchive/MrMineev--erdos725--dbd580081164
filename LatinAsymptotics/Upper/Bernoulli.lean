@@ -230,7 +230,7 @@ theorem cov_lemma {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (V : Finset ι) :
       · obtain ⟨ha₁, ha₂⟩ := mem_inter.1 hab
         obtain ⟨e₁, d₁⟩ := hF5 ha₁
         obtain ⟨e₂, d₂⟩ := hG5 ha₂
-        rw [if_pos hab, one_mul, abs_mul, abs_of_nonneg hss]
+        rw [ite_eq_left hab, one_mul, abs_mul, abs_of_nonneg hss]
         refine mul_le_mul_of_nonneg_left (Real.abs_le_sqrt ?_) hss
         have q₁ := binE_sq_le hs0 hs1 J₁.card (fun j ↦ f₁ (j + 1) - f₁ j)
         have q₂ := binE_sq_le hs0 hs1 J₂.card (fun j ↦ f₂ (j + 1) - f₂ j)
@@ -241,7 +241,7 @@ theorem cov_lemma {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (V : Finset ι) :
           simp only [Y₂]; rw [e₂]
         rw [hY₁', hY₂']
         exact mul_le_mul q₁ q₂ (sq_nonneg _) (le_trans (sq_nonneg _) q₁)
-      · rw [if_neg hab, zero_mul, zero_mul]
+      · rw [ite_eq_right hab, zero_mul, zero_mul]
         have : (A₁g - A₁) * (A₂g - A₂) = 0 := by
           rw [mem_inter, not_and_or] at hab
           rcases hab with h' | h'
@@ -257,8 +257,8 @@ theorem cov_lemma {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (V : Finset ι) :
         tauto
       rw [e]
       by_cases hab : a ∈ I₁ ∩ I₂
-      · rw [if_pos hab, ← Nat.cast_one, ← Nat.cast_add, card_erase_add_one hab]
-      · rw [if_neg hab, erase_eq_of_notMem hab, add_zero]
+      · rw [ite_eq_left hab, ← Nat.cast_one, ← Nat.cast_add, card_erase_add_one hab]
+      · rw [ite_eq_right hab, erase_eq_of_notMem hab, add_zero]
     rw [hcard]
     calc _ ≤ |s * (Eg - A₁g * A₂g) + (1 - s) * (Ef - A₁ * A₂)|
           + |s * (1 - s) * ((A₁g - A₁) * (A₂g - A₂))| := abs_add_le _ _

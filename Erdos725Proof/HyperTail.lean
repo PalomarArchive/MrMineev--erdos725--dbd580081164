@@ -162,7 +162,7 @@ theorem lower_tail {m k₀ k₁ : ℕ} {ρ : ℝ} (a : Fin n) (hnm : n ≤ m) (h
     intro j
     simp only [hh]
     by_cases hj : j + 1 ≤ k₀
-    · rw [if_pos hj, if_pos (by omega : j ≤ k₀)]
+    · rw [ite_eq_left hj, ite_eq_left (by omega : j ≤ k₀)]
       obtain ⟨k, rfl⟩ : ∃ k, k₀ = k + 1 + j := ⟨k₀ - (j + 1), by omega⟩
       have e1 : k + 1 + j - (j + 1) = k := by omega
       have e2 : k + 1 + j - j = k + 1 := by omega
@@ -195,13 +195,13 @@ theorem lower_tail {m k₀ k₁ : ℕ} {ρ : ℝ} (a : Fin n) (hnm : n ≤ m) (h
         _ ≤ (colFib n m a (k + 1) : ℝ) * (ρ * (((n : ℝ) - k) * ((m : ℝ) - k))) :=
             mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hden hρ0) hf0
         _ = _ := by ring
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       split_ifs
       · exact mul_nonneg hρ0 (Nat.cast_nonneg _)
       · simp
   have hC0 : (0 : ℝ) ≤ ((n * n).choose m : ℝ) := Nat.cast_nonneg _
   have h0 : h 0 ≤ ((n * n).choose m : ℝ) := by
-    simp only [hh, Nat.zero_le, if_true]
+    simp only [hh, Nat.zero_le, ite_true]
     exact_mod_cast colFib_le m a _
   have key := geom_tail hρ0 hρ1 hC0 hstep h0 (k₀ - k₁) (k₀ + 1)
   refine le_trans ?_ key
@@ -213,7 +213,7 @@ theorem lower_tail {m k₀ k₁ : ℕ} {ρ : ℝ} (a : Fin n) (hnm : n ≤ m) (h
       refine sum_congr rfl fun j hj ↦ ?_
       rw [mem_Ico] at hj
       simp only [hh]
-      rw [if_pos (by omega : j ≤ k₀), colFib, filter_filter]
+      rw [ite_eq_left (by omega : j ≤ k₀), colFib, filter_filter]
       congr 2
       refine filter_congr fun G _ ↦ ?_
       constructor

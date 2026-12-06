@@ -131,7 +131,7 @@ theorem prod_bregU_le (n k : ℕ) :
   have he : ∀ i, 0 ≤ e i := fun i ↦ by positivity
   calc ∏ i ∈ Ico k n, bregU n (n - i)
       ≤ ∏ i ∈ Ico k n, (Real.exp (e i) * rowBound n (n - i)) := by
-        refine prod_le_prod (fun i _ ↦ (Real.exp_pos _).le) fun i hi ↦ ?_
+        refine prod_le_prod₀ (fun i _ ↦ (Real.exp_pos _).le) fun i hi ↦ ?_
         have := mem_Ico.1 hi
         exact bregU_le n (n - i) (by omega) (by omega)
     _ = Real.exp (∑ i ∈ Ico k n, e i) * ∏ i ∈ Ico k n, rowBound n (n - i) := by
@@ -176,9 +176,9 @@ theorem sum_restr_le (hk : k ≤ n) (g : Rect k n → ℝ) (hg : ∀ Q, 0 ≤ g 
     · split_ifs with h
       · exact (rowBound_pos n _ (by omega)).le
       · exact le_rfl
-    · rw [if_pos hi]; exact card_ext_ge Y hi
+    · rw [ite_eq_left hi]; exact card_ext_ge Y hi
     · refine le_trans (le_of_eq ?_) h.1
-      exact prod_congr rfl fun i hi ↦ (if_pos (mem_Ico.1 hi).2).symm
+      exact prod_congr rfl fun i hi ↦ (ite_eq_left (mem_Ico.1 hi).2).symm
   have hL : ∀ j, (Erdos725.L j n : ℝ) = ∑ _M : Rect j n, (1 : ℝ) := fun j ↦ by
     unfold Erdos725.L
     rw [Nat.card_eq_fintype_card]

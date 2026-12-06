@@ -29,12 +29,12 @@ variable {R c c'}
 
 theorem nxt_spec {r : Fin m} (h : ¬ IsEnd R c c' r) : R (nxt R c c' r) c = R r c' := by
   have h' : ∃ r', R r' c = R r c' := not_not.mp h
-  simp only [nxt, dif_pos h']
+  simp only [nxt, dite_eq_left h']
   exact h'.choose_spec
 
 theorem nxt_of_isEnd {r : Fin m} (h : IsEnd R c c' r) : nxt R c c' r = r := by
   simp only [nxt]
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 theorem nxt_eq_of_eq (hR : IsLatin R) {r r' : Fin m} (h : R r' c = R r c') :
     nxt R c c' r = r' :=

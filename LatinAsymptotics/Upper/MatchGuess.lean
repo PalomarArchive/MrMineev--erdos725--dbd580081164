@@ -78,14 +78,14 @@ noncomputable def BGraph.matchGuess (G : BGraph C S) : Guess C S where
   sum_le u B σ := by
     by_cases hu : u ∈ B
     · simp [hu]
-    · simp only [hu, if_false]
+    · simp only [hu, ite_false]
       rw [← sum_div, ← Nat.cast_sum, G.sum_extCount_insert hu]
       exact div_self_le_one _
   congr u B σ σ' h := by
     funext w
     by_cases hu : u ∈ B
     · simp [hu]
-    · simp only [hu, if_false, BGraph.extCount]
+    · simp only [hu, ite_false, BGraph.extCount]
       rw [G.exts_congr h, G.exts_congr (σ := Function.update σ u w)
         (σ' := Function.update σ' u w) fun c hc ↦ ?_]
       rcases mem_insert.1 hc with rfl | hc
@@ -144,7 +144,7 @@ theorem BGraph.extCount_le (G : BGraph C S) (σ : C ≃ S) (B : Finset C) :
   have hπ : ∀ τ ∈ G.exts B σ, ∀ c, σ (π τ c) = τ c := by
     intro τ hτ c
     simp only [π]
-    rw [dif_pos (hbij τ hτ)]
+    rw [dite_eq_left (hbij τ hτ)]
     simp
   refine card_le_card_of_injOn (fun τ ↦ (π τ).cycleFactorsFinset) ?_ ?_
   · intro τ hτ

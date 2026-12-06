@@ -45,7 +45,7 @@ theorem BGraph.term_le (G : BGraph C S) (σ : C ≃ S) (u : C) (hadj : ∀ c, G.
   rw [Eb_erase s hxV]
   have h0 : Eb s (V.erase x) (fun U ↦ if x ∈ U then
       1 / (1 + ((U ∩ IN).card : ℝ)) * (1 / (1 + ((U ∩ Iw).card : ℝ))) else 0) = 0 := by
-    rw [Eb_congr s _ (g := fun _ ↦ (0 : ℝ)) (fun U hU ↦ if_neg fun h ↦ (mem_erase.1 (hU h)).1 rfl),
+    rw [Eb_congr s _ (g := fun _ ↦ (0 : ℝ)) (fun U hU ↦ ite_eq_right fun h ↦ (mem_erase.1 (hU h)).1 rfl),
       Eb_const]
   have hins : ∀ (I : Finset C), x ∈ I → ∀ U ⊆ V.erase x,
       (1 : ℝ) + ((insert x U ∩ I).card : ℝ) = 2 + ((U ∩ I.erase x).card : ℝ) := by
@@ -71,7 +71,7 @@ theorem BGraph.term_le (G : BGraph C S) (σ : C ≃ S) (u : C) (hadj : ∀ c, G.
       = Eb s (V.erase x) (fun U ↦ 1 / (2 + ((U ∩ IN.erase x).card : ℝ))
           * (1 / (2 + ((U ∩ Iw.erase x).card : ℝ)))) :=
     Eb_congr s _ fun U hU ↦ by
-      rw [if_pos (mem_insert_self x U), hins IN hxIN U hU, hins Iw hxIw U hU]
+      rw [ite_eq_left (mem_insert_self x U), hins IN hxIN U hU, hins Iw hxIw U hU]
   rw [h0, h1, mul_zero, add_zero]
   refine mul_le_mul_of_nonneg_left ?_ hs0
   have hb := Eb_inv_two_add_mul_le hs0 hs1 (d := d) (V := V.erase x) (I₁ := IN.erase x)

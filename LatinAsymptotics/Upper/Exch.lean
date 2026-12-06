@@ -50,7 +50,7 @@ theorem card_perm_Q (X : Rect n n) (k m u y a : Fin n) (hy : y ≠ u)
     rw [this]; simp
   · have h := card_perm_rows k m {a, b, c} hm
     by_cases hbc : b = c
-    · rw [if_pos hbc]
+    · rw [ite_eq_left hbc]
       have hcard : ({a, b, c} : Finset (Fin n)).card = 2 := by
         rw [hbc]; simp [hac]
       rw [hcard] at h

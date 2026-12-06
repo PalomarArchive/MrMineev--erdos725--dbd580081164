@@ -148,7 +148,7 @@ theorem Guess.log_seqProb (g : Guess C S) (σ : C → S)
     · refine sum_congr rfl fun u hu ↦ ?_
       have hua : a ≠ u := fun h ↦ hnd'.1 (h ▸ List.mem_toFinset.1 hu)
       have : R ∪ before u (a :: l) = insert a R ∪ before u l := by
-        simp only [before, if_neg hua]
+        simp only [before, ite_eq_right hua]
         ext x
         simp only [mem_union, mem_insert]
         tauto

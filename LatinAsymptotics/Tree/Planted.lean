@@ -38,7 +38,7 @@ theorem mecke_ind {lam : ℝ} (h : 0 ≤ lam) (κ : Measure E) [IsProbabilityMea
     (hψ : Measurable fun p : E × ℝ≥0∞ ↦ ψ p.1 p.2) :
     ∑' k, poWe lam k * ∫⁻ y, ∑ i : Fin k, ψ (y i) (∑ l ∈ univ.erase i, s (y l)) ∂iid κ k
       = ENNReal.ofReal lam * ∫⁻ m, ∫⁻ t, ψ m t ∂csum lam (κ.map s) ∂κ := by
-  have : IsProbabilityMeasure (κ.map s) := Measure.isProbabilityMeasure_map hs.aemeasurable
+  have : IsProbabilityMeasure (κ.map s) := (Measure.isProbabilityMeasure_map_iff hs.aemeasurable).2 inferInstance
   have hψm : ∀ m, Measurable (ψ m) := fun m ↦ hψ.comp (measurable_const.prodMk measurable_id)
   have hT : ∀ (k : ℕ) (i : Fin k), Measurable fun y : Fin k → E ↦
       ψ (y i) (∑ l ∈ univ.erase i, s (y l)) := fun k i ↦ by
@@ -70,7 +70,7 @@ theorem mecke_ind {lam : ℝ} (h : 0 ≤ lam) (κ : Measure E) [IsProbabilityMea
     measurable_sumI (κ.map s) k hψ
   simp_rw [lintegral_csum lam (κ.map s) (hψm _)]
   rw [lintegral_tsum fun k ↦ ((hm k).const_mul _).aemeasurable,
-    tsum_eq_zero_add' ENNReal.summable, ← ENNReal.tsum_mul_left]
+    tsum_eq_zero_add' CompleteLattice.summable, ← ENNReal.tsum_mul_left]
   simp only [univ_eq_empty, sum_empty, lintegral_zero, mul_zero, zero_add]
   refine tsum_congr fun k ↦ ?_
   rw [step k, ← poWe_succ h k, lintegral_const_mul _ (hm k)]
@@ -120,7 +120,7 @@ theorem bayes_k {κU κD : Measure E} [IsProbabilityMeasure κU] [IsProbabilityM
   set S : (Fin (k + 1) → E) → ℝ≥0∞ := fun m ↦ ∑ i, L (m i) with hS
   have hSm : Measurable S := Finset.measurable_sum _ fun i _ ↦ hL.comp (measurable_pi_apply i)
   have hGj : ∀ j : Fin (k + 1), Measurable fun m : Fin (k + 1) → E ↦ G (m ∘ Equiv.swap 0 j) :=
-    fun j ↦ hG.comp (measurable_pi_lambda _ fun i ↦ measurable_pi_apply _)
+    fun j ↦ hG.comp (Measurable.of_eval fun i ↦ measurable_pi_apply _)
   have hwt : ∀ j : Fin (k + 1), Measurable fun m : Fin (k + 1) → E ↦ wt (fun i ↦ L (m i)) 0 j :=
     fun j ↦ by
     unfold wt
@@ -139,7 +139,7 @@ theorem bayes_k {κU κD : Measure E} [IsProbabilityMeasure κU] [IsProbabilityM
       rw [Fin.sum_univ_succ]; simp [hz']
     have hw : ∀ j, wt (fun i ↦ L ((Fin.cons z y : Fin (k + 1) → E) i)) 0 j
         = if j = 0 then 1 else 0 := fun j ↦ by
-      unfold wt; rw [if_neg (by rw [hSt]; simp)]
+      unfold wt; rw [ite_eq_right (by rw [hSt]; simp)]
     simp only [hΦ, hw]
     simp [ite_mul]
   · set H : Fin (k + 1) → (Fin (k + 1) → E) → ℝ≥0∞ := fun j m ↦
@@ -159,7 +159,7 @@ theorem bayes_k {κU κD : Measure E} [IsProbabilityMeasure κU] [IsProbabilityM
       · simp [hzero m h0]
       · have : wt (fun i ↦ L (m i)) 0 j = L (m j) / S m := by
           unfold wt
-          rw [if_pos ⟨pos_iff_ne_zero.2 h0, lt_top_iff_ne_top.2 hm⟩]
+          rw [ite_eq_left ⟨pos_iff_ne_zero.2 h0, lt_top_iff_ne_top.2 hm⟩]
         rw [this, mul_div_assoc, mul_assoc]
     have hHs : ∀ j (m : Fin (k + 1) → E), H j (m ∘ Equiv.swap 0 j)
         = L (m j) * L (m 0) / S m * G m := fun j m ↦ by

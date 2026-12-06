@@ -84,7 +84,7 @@ theorem statement_of_dense (Λ : ℝ) (k : ℕ → ℕ) (hk : ∀ᶠ n in atTop,
   refine hexp.congr' ?_
   filter_upwards [hk] with n hkn
   have hL : (0 : ℝ) < Erdos725.L (k n) n := LatinAsymptotics.L_pos_of_le hkn.le
-  simp only [Pi.div_apply, answer, if_pos hkn]
+  simp only [Pi.div_apply, answer, ite_eq_left hkn]
   rw [Real.exp_sub, Real.exp_log hL, Real.exp_log (closedForm_pos _ _)]
 
 /-- **The target for `k ≤ n / 2`.** -/

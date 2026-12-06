@@ -130,7 +130,7 @@ theorem degCount_pos_transfer {s t : Fin n → ℕ} {Δ : ℕ} {a b : Fin n}
       (h0 ▸ (pathCount_le_edgeCount _ _ _ _ _).trans (edgeCount_le _ _ _ _))
   rw [h0, hz] at hc
   have hM' : 6 * (Δ * Δ) < ∑ c, (s + Pi.single a 1 : Fin n → ℕ) c := by
-    simp only [Pi.add_apply, sum_add_distrib, sum_pi_single', mem_univ, if_true]; omega
+    simp only [Pi.add_apply, sum_add_distrib, sum_pi_single', mem_univ, ite_true]; omega
   have hle : 2 * ∑ v, pathCount (s + Pi.single a 1) t a v b
       ≤ (s a + 1) * degCount (s + Pi.single a 1) t := by
     rw [mul_sum]
@@ -243,7 +243,7 @@ theorem devSum_eq_zero {d : ℕ} {f : Fin n → ℕ} (h : devSum d f = 0) : f = 
 
 theorem sum_add_single (f : Fin n → ℕ) (a : Fin n) :
     ∑ c, (f + Pi.single a 1 : Fin n → ℕ) c = ∑ c, f c + 1 := by
-  simp only [Pi.add_apply, sum_add_distrib, sum_pi_single', mem_univ, if_true]
+  simp only [Pi.add_apply, sum_add_distrib, sum_pi_single', mem_univ, ite_true]
 
 theorem sum_sub_single {f : Fin n → ℕ} {a : Fin n} (h : 1 ≤ f a) :
     ∑ c, (f - Pi.single a 1 : Fin n → ℕ) c + 1 = ∑ c, f c := by

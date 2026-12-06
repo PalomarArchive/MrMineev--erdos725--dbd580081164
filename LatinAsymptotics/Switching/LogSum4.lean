@@ -84,7 +84,7 @@ theorem sum_log2 {n : ℕ} (hn : 3 ≤ n) {d m lam E C : ℝ} (hd : 0 < d) (hm :
     generalize hx : lam * r J - 1 = x at *
     generalize hy1d : (J : ℝ) * ρ / s ^ 2 = y1 at *
     by_cases hJ3 : J < 3
-    · rw [if_pos hJ3]
+    · rw [ite_eq_left hJ3]
       have hjj : 0 ≤ (J : ℝ) * ((J : ℝ) - 1) ∧ (J : ℝ) * ((J : ℝ) - 1) ≤ 2 := by
         interval_cases J <;> norm_num
       have hj2 : (J : ℝ) ≤ 2 := by exact_mod_cast (by omega : J ≤ 2)
@@ -147,7 +147,7 @@ theorem sum_log2 {n : ℕ} (hn : 3 ≤ n) {d m lam E C : ℝ} (hd : 0 < d) (hm :
         linarith
       have e' : 13 * M / s ^ 2 = 5 * M / s ^ 2 + 6 * M / s ^ 2 + 2 * M / s ^ 2 := by ring
       linarith
-    · rw [if_neg hJ3, zero_add]
+    · rw [ite_eq_right hJ3, zero_add]
       have hJ3' : 3 ≤ J := by omega
       have hJ1 : (1 : ℝ) ≤ J := by exact_mod_cast (by omega : 1 ≤ J)
       obtain ⟨px0, -, px2⟩ := F (J - 1) (by omega)

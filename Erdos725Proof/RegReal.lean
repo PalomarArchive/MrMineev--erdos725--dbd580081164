@@ -60,7 +60,7 @@ theorem dprod_nonneg {q m : ℕ} (h : m ≤ q) : 0 ≤ dprod q m := by
 theorem dprod_le {q m : ℕ} (h : m ≤ q) :
     dprod q m ≤ Real.exp (-((m : ℝ) * ((m : ℝ) - 1) / 2 / q)) := by
   calc dprod q m ≤ ∏ i ∈ range m, Real.exp (-((i : ℝ) / q)) := by
-        refine prod_le_prod (fun i hi ↦ ?_) fun i _ ↦ Real.one_sub_le_exp_neg _
+        refine prod_le_prod₀ (fun i hi ↦ ?_) fun i _ ↦ Real.one_sub_le_exp_neg _
         have hi' : i < q := lt_of_lt_of_le (mem_range.mp hi) h
         have hq : (0 : ℝ) < q := by
           have : 0 < q := by omega
@@ -108,7 +108,7 @@ theorem le_dprod {q m : ℕ} (h : 2 * m ≤ q) :
         ring
     _ = ∏ i ∈ range m, Real.exp (-((i : ℝ) / q + 2 * ((i : ℝ) / q) ^ 2)) := Real.exp_sum _ _
     _ ≤ dprod q m := by
-        refine prod_le_prod (fun i _ ↦ (Real.exp_pos _).le) fun i hi ↦ ?_
+        refine prod_le_prod₀ (fun i _ ↦ (Real.exp_pos _).le) fun i hi ↦ ?_
         refine exp_le_one_sub ?_
         rw [div_le_iff₀ hq]
         have h1 : 2 * i ≤ q := by

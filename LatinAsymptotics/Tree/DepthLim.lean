@@ -16,7 +16,7 @@ theorem psi_le_elog (x t : ℝ≥0∞) : ENNReal.ofReal (psi x t) ≤ elog (t / 
   set q := t * x⁻¹
   rcases eq_or_ne q ∞ with hq | hq
   · simp [hq]
-  · rw [elog, if_neg hq, ENNReal.toReal_inv, ENNReal.toReal_add ENNReal.one_ne_top hq,
+  · rw [elog, ite_eq_right hq, ENNReal.toReal_inv, ENNReal.toReal_add ENNReal.one_ne_top hq,
       Real.log_inv, neg_neg, ENNReal.toReal_one]
 
 /-- The finite-depth pairing as an integral over the two laws of the unmatched ratios. -/

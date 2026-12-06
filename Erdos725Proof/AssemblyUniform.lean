@@ -209,7 +209,6 @@ theorem flatnessUniform_of_flatness (h : Flatness) : FlatnessUniform := by
 
 /- ### The number of regular graphs -/
 
-set_option linter.style.existsImplication false in
 /-- **From sequences to uniformity.** If for every sequence `d(n)` in the finite ranges `S n` the
 quantity `g n (d n)` is eventually at most some `ε n → 0` (depending on the sequence), then there
 is one `ε n → 0` with `g n d ≤ ε n` for all `d ∈ S n` and all large `n`. -/
@@ -278,7 +277,7 @@ theorem regCount_seq (hM : RegCountMid) (hS : RegCountSparse) (d : ℕ → ℕ)
     have hC₁ : 0 ≤ |C₁| * ((n : ℝ) ^ (-(1 / 10 : ℝ)) + (n : ℝ) ^ (-(2 / 5 : ℝ))) := by positivity
     by_cases hc : (d n : ℝ) ≤ (n : ℝ) ^ (1 / 5 : ℝ)
     · have e : j₁ n = d n := by
-        simp only [j₁]; rw [if_pos ⟨hdn.1, hc⟩]
+        simp only [j₁]; rw [ite_eq_left ⟨hdn.1, hc⟩]
       rw [e] at h₁
       refine h₁.trans (mul_le_mul_of_nonneg_right ?_ hFpos.le)
       have t1 : (d n : ℝ) ^ 4 * (n : ℝ) ^ (1 / 10 - 1 : ℝ) ≤ (n : ℝ) ^ (-(1 / 10 : ℝ)) := by

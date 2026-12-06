@@ -349,7 +349,7 @@ theorem card_symmDiff_of_isRegular {B B' : Graph n} (hB : IsRegular d B)
   rw [hB.card_eq] at h1
   rw [hB'.card_eq] at h2
   have h3 : (B ∆ B').card = (B \ B').card + (B' \ B).card := by
-    rw [symmDiff_def, sup_eq_union, card_union_of_disjoint]
+    rw [symmDiff_def, card_union_of_disjoint]
     exact disjoint_left.mpr fun p hp hp' ↦ (mem_sdiff.mp hp').2 (mem_sdiff.mp hp).1
   omega
 

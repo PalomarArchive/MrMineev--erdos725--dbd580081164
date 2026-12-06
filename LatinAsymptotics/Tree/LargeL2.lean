@@ -216,14 +216,14 @@ theorem Gd_zero_le {lam : ℝ} (h : 0 < lam) :
       poWe lam k * ee τ (ENNReal.ofReal lam / k) * ENNReal.ofReal (gB lam τ) := fun k ↦
     (measurable_const.mul (measurable_ee.comp (measurable_id.prodMk measurable_const))).mul
       (ENNReal.measurable_ofReal.comp (measurable_gB lam))
-  rw [lintegral_tsum fun k ↦ (hm k).aemeasurable, tsum_eq_zero_add' ENNReal.summable]
+  rw [lintegral_tsum fun k ↦ (hm k).aemeasurable, tsum_eq_zero_add' CompleteLattice.summable]
   have z : ∫⁻ τ in Ioi (0 : ℝ),
       poWe lam 0 * ee τ (ENNReal.ofReal lam / (0 : ℕ)) * ENNReal.ofReal (gB lam τ) = 0 := by
     have : ENNReal.ofReal lam / ((0 : ℕ) : ℝ≥0∞) = ∞ := by
       simp [ENNReal.div_zero, h]
     simp only [this, ee_top, mul_zero, zero_mul, lintegral_zero]
   rw [z, zero_add]
-  refine ENNReal.tsum_le_tsum fun k ↦ ?_
+  refine tsum_le_tsum fun k ↦ ?_
   have hk : (0 : ℝ) < ((k + 1 : ℕ) : ℝ) := by positivity
   have hu : 0 < lam / ((k + 1 : ℕ) : ℝ) := div_pos h hk
   have e : ∀ τ : ℝ, ee τ (ENNReal.ofReal lam / ((k + 1 : ℕ) : ℝ≥0∞))

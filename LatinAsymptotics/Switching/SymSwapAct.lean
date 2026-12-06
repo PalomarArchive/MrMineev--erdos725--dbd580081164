@@ -19,9 +19,9 @@ theorem swapOn_act (π π' : Equiv.Perm (Fin n)) (T : Finset (Fin m)) (c c' : Fi
     act π π' (swapOn T c c' R) = swapOn T (π c) (π c') (act π π' R) := by
   funext r
   by_cases hr : r ∈ T
-  · simp only [act, swapOn, if_pos hr, Equiv.swap_apply_apply]
+  · simp only [act, swapOn, ite_eq_left hr, Equiv.swap_apply_apply]
     group
-  · simp only [act, swapOn, if_neg hr]
+  · simp only [act, swapOn, ite_eq_right hr]
 
 theorem pathSwap_act (π π' : Equiv.Perm (Fin n)) {R : PRect m n} (hR : IsLatin R)
     (c c' g : Fin n) :
@@ -33,7 +33,7 @@ theorem pathSwap_act (π π' : Equiv.Perm (Fin n)) {R : PRect m n} (hR : IsLatin
       chainRows_act hR]
   · have h' : ¬ ∃ r, act π π' R r (π c) = π' g := fun ⟨r, hr⟩ ↦
       h ⟨r, π'.injective (by rw [← hr, act_apply])⟩
-    simp only [pathSwap, dif_neg h, dif_neg h']
+    simp only [pathSwap, dite_eq_right h, dite_eq_right h']
 
 theorem act_inv (π π' : Equiv.Perm (Fin n)) (R : PRect m n) :
     act π π' (inv R) = inv (act π' π R) := by
@@ -51,8 +51,8 @@ theorem symSwap_eq {R : PRect m n} (hR : IsLatin R) {a b v : Fin n} {r0 : Fin m}
       if r ∈ chainRows (inv R) a b r0 then Equiv.swap a b * R r else R r := by
   rw [symSwap, pathSwap_eq (isLatin_inv hR) (inv_apply_eq.mpr h0)]
   split_ifs with hr
-  · simp only [inv, swapOn, if_pos hr, mul_inv_rev, Equiv.swap_inv, _root_.inv_inv]
-  · simp only [inv, swapOn, if_neg hr, _root_.inv_inv]
+  · simp only [inv, swapOn, ite_eq_left hr, mul_inv_rev, Equiv.swap_inv, _root_.inv_inv]
+  · simp only [inv, swapOn, ite_eq_right hr, _root_.inv_inv]
 
 /-- On a column, the switch of two symbols depends only on that column and on the positions of
 the two symbols. -/
@@ -75,7 +75,7 @@ theorem symSwap_congr {R R' : PRect m n} (hR : IsLatin R) (hR' : IsLatin R') {a 
   · have h' : ¬ ∃ r0, inv R' r0 a = v := fun ⟨r0, e⟩ ↦
       h ⟨r0, (ha r0 v).mp (inv_apply_eq.mp e)⟩
     have h'' : ¬ ∃ r0, inv R r0 a = v := fun ⟨r0, e⟩ ↦ h ⟨r0, inv_apply_eq.mp e⟩
-    rw [symSwap, symSwap, pathSwap, pathSwap, dif_neg h', dif_neg h'', inv_inv, inv_inv]
+    rw [symSwap, symSwap, pathSwap, pathSwap, dite_eq_right h', dite_eq_right h'', inv_inv, inv_inv]
     exact hcol r
 
 /-- The switch of two symbols moves `a` out of the column `v` and `b` into it, and is undone by

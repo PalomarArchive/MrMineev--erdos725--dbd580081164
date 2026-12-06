@@ -20,7 +20,7 @@ theorem binE_zero_indicator (s : ℝ) :
     have h0 : binE s k (fun _ ↦ (0 : ℝ)) = 0 := by
       have := binE_sub s k (fun _ ↦ (1 : ℝ)) (fun _ ↦ 1)
       simpa using this
-    simp only [binE, Nat.add_eq_zero_iff, one_ne_zero, and_false, if_false, h0,
+    simp only [binE, Nat.add_eq_zero_iff, one_ne_zero, and_false, ite_false, h0,
       binE_zero_indicator s k]
     ring
 

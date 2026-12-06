@@ -25,7 +25,7 @@ theorem sumI_map (κ : Measure E) [IsProbabilityMeasure κ] {ψ : E → ℝ≥0�
     (k : ℕ) {F : ℝ≥0∞ → ℝ≥0∞} (hF : Measurable F) :
     sumI (κ.map ψ) k F = ∫⁻ y, F (∑ i, ψ (y i)) ∂iid κ k := by
   have hpi : Measurable fun y : Fin k → E ↦ fun i ↦ ψ (y i) :=
-    measurable_pi_lambda _ fun i ↦ hψ.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i ↦ hψ.comp (measurable_pi_apply i)
   have hH : Measurable fun y : Fin k → ℝ≥0∞ ↦ F (∑ i, y i) := hF.comp (measurable_finSum k)
   rw [sumI, iid_map κ hψ, lintegral_map hH hpi]
 

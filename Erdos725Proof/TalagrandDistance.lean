@@ -237,15 +237,15 @@ theorem convexDistSq_step_aux {A : Set (∀ i, α i)} {a : ι} {z : ∀ i, α i}
       add_nonneg (mul_nonneg (sub_nonneg.2 hl1) (sq_nonneg _)) (mul_nonneg hl0 (sq_nonneg _))
     rcases eq_or_ne i a with rfl | hi
     · simp only [Pi.add_apply, Pi.smul_apply, update_self, smul_eq_mul, mul_zero, zero_add,
-        mul_one, if_true]
+        mul_one, ite_true]
       linarith
-    · simp only [Pi.add_apply, Pi.smul_apply, update_of_ne hi, smul_eq_mul, if_neg hi, zero_add]
+    · simp only [Pi.add_apply, Pi.smul_apply, update_of_ne hi, smul_eq_mul, ite_eq_right hi, zero_add]
       nlinarith [mul_nonneg (mul_nonneg hl0 (sub_nonneg.2 hl1)) (sq_nonneg (t i - s i))]
   calc sqNorm ((1 - l) • update t a 0 + l • update s a 1)
       ≤ ∑ i, ((if i = a then l ^ 2 else 0) + ((1 - l) * t i ^ 2 + l * s i ^ 2)) :=
         Finset.sum_le_sum fun i _ => hpt i
     _ = l ^ 2 + (1 - l) * sqNorm t + l * sqNorm s := by
-        simp only [sqNorm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+        simp only [sqNorm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
           Finset.mul_sum]
         ring
 
@@ -277,7 +277,7 @@ theorem convexDistSq_step_one {A : Set (∀ i, α i)} {a : ι} (z : ∀ i, α i)
   have hpt : ∀ i, (update s a 1 i) ^ 2 ≤ (if i = a then 1 else 0) + s i ^ 2 := by
     intro i
     rcases eq_or_ne i a with rfl | hi
-    · simp only [update_self, if_true]
+    · simp only [update_self, ite_true]
       nlinarith [sq_nonneg (s i)]
     · simp [hi]
   have : sqNorm (update s a 1) ≤ 1 + sqNorm s := by
@@ -296,7 +296,8 @@ theorem U_update_subset {C : Set (∀ i, α i)} {a : ι}
     · exact Or.inl h1
     · exact Or.inr ⟨h0, (update_self ..).symm⟩
   · have := h i
-    rwa [update_of_ne hi] at this ⊢
+    rw [update_of_ne hi] at this ⊢
+    exact this
 
 /-- If `C` does not depend on coordinate `a`, neither does the convex distance to `C`. -/
 theorem convexDistSq_update {C : Set (∀ i, α i)} {a : ι}

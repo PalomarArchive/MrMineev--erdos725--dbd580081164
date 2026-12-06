@@ -266,7 +266,7 @@ theorem card_matchings_le_exp (G : Graph n) :
   have hpos : ∀ σ ∈ T, ∀ u R, u ∉ R → 0 < (gGuess G).ρ u R σ (σ u) := by
     intro σ hσ u R hu
     have hm := hmemA σ hσ u R hu
-    simp only [gGuess, if_pos hm]
+    simp only [gGuess, ite_eq_left hm]
     have : 0 < (gAvail G u R σ).card := card_pos.2 ⟨_, hm⟩
     positivity
   obtain ⟨Q, hQ0, hQ1, hQ⟩ := exists_order_rule (gGuess G) T hpos
@@ -299,7 +299,7 @@ theorem card_matchings_le_exp (G : Graph n) :
         have hRV := mem_powerset.1 hR
         have huR : u ∉ R := fun h ↦ by simpa [hV] using hRV h
         have hm := hmemA σ hσ u R huR
-        simp only [gGuess, if_pos hm, Real.log_inv, neg_neg]
+        simp only [gGuess, ite_eq_left hm, Real.log_inv, neg_neg]
         rw [card_gAvail G h1 h2 u hRV, hVc, sub_sub_cancel]
       have hd' : d - 1 + 1 = d := by omega
       rw [intervalIntegral.integral_congr e, integral_binE, hd', sum_log_succ']

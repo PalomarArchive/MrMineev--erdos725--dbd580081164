@@ -43,8 +43,8 @@ theorem score_depth {lam : ℝ} (h : 0 < lam) (j : ℕ) :
   have := csum_prob h.le (nuD lam (j + 1))
   set κU := (piU lam j).map Prod.swap with hκU
   set κD := (piD lam j).map Prod.swap with hκD
-  have : IsProbabilityMeasure κU := Measure.isProbabilityMeasure_map measurable_swap.aemeasurable
-  have : IsProbabilityMeasure κD := Measure.isProbabilityMeasure_map measurable_swap.aemeasurable
+  have : IsProbabilityMeasure κU := (Measure.isProbabilityMeasure_map_iff measurable_swap.aemeasurable).2 inferInstance
+  have : IsProbabilityMeasure κD := (Measure.isProbabilityMeasure_map_iff measurable_swap.aemeasurable).2 inferInstance
   have a1 : κU.map Prod.fst = nuU lam (j + 1) := by
     rw [hκU, Measure.map_map measurable_fst measurable_swap, ← s1]; rfl
   have a2 : κD.map Prod.fst = nuD lam (j + 1) := by

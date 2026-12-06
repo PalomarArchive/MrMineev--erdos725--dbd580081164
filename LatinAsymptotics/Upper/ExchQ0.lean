@@ -46,13 +46,13 @@ theorem card_icTriples_le (X : Rect n n) : (icTriples X).card ≤ 4 * intercalat
   have hfm : bRow X m u y ≠ m := fun h' ↦ hyu (X.2.1 m (by rw [h'] at e1; exact e1.symm))
   refine mem_coe.2 (mem_product.2 ⟨mem_filter.2 ⟨mem_univ _, ?_⟩, mem_univ _⟩)
   by_cases h1 : m < bRow X m u y <;> by_cases h2 : u < y
-  · simp only [g, if_pos h1, if_pos h2]
+  · simp only [g, ite_eq_left h1, ite_eq_left h2]
     exact ⟨h1, h2, e2.symm, e1.symm⟩
-  · simp only [g, if_pos h1, if_neg h2]
+  · simp only [g, ite_eq_left h1, ite_eq_right h2]
     exact ⟨h1, lt_of_le_of_ne (not_lt.1 h2) hyu, e1.symm, e2.symm⟩
-  · simp only [g, if_neg h1, if_pos h2]
+  · simp only [g, ite_eq_right h1, ite_eq_left h2]
     exact ⟨lt_of_le_of_ne (not_lt.1 h1) hfm, h2, e1, e2⟩
-  · simp only [g, if_neg h1, if_neg h2]
+  · simp only [g, ite_eq_right h1, ite_eq_right h2]
     exact ⟨lt_of_le_of_ne (not_lt.1 h1) hfm, lt_of_le_of_ne (not_lt.1 h2) hyu, e2, e1⟩
 
 /-- Pairs `(u, y)` counted by `Q⁰`. -/
@@ -83,7 +83,7 @@ theorem card_perm_Q0 (X : Rect n n) (k m u y : Fin n) (hy : y ≠ u) :
   · have h := card_perm_rows k m {b, c} hm
     by_cases hbc : b = c
     · have hmem : (m, u, y) ∈ icTriples X := mem_filter.2 ⟨mem_univ _, hy, hbc⟩
-      rw [if_pos hmem]
+      rw [ite_eq_left hmem]
       have hcard : ({b, c} : Finset (Fin n)).card = 1 := by rw [hbc]; simp
       rw [hcard] at h
       calc n ^ 3 * _ = n * (n ^ (1 + 1) * _) := by ring

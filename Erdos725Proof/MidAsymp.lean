@@ -37,6 +37,7 @@ theorem tendsto_natCast_rpow_neg' {y : ℝ} (hy : 0 < y) :
     Tendsto (fun n : ℕ ↦ (n : ℝ) ^ (-y)) atTop (𝓝 0) :=
   (tendsto_rpow_neg_atTop hy).comp tendsto_natCast_atTop_atTop
 
+set_option maxRecDepth 4000 in
 set_option maxHeartbeats 1600000 in
 /-- The bounds on all the parameters. -/
 theorem mid_bounds {n d : ℕ} {A : ℝ} (hA : 10 ^ 6 ≤ A) (hn : (n : ℝ) = A ^ 100)
@@ -59,7 +60,7 @@ theorem mid_bounds {n d : ℕ} {A : ℝ} (hA : 10 ^ 6 ≤ A) (hn : (n : ℝ) = A
   have hdpos : 0 < d := by
     have : (0 : ℝ) < (d : ℝ) := hD0
     exact_mod_cast this
-  have hn0 : (0 : ℝ) < n := hn ▸ hApos 100
+  have hn0 : (0 : ℝ) < n := by rw [hn]; exact hApos 100
   -- the choice of `u`
   set s := Nat.sqrt d with hs
   set ℓ := ⌈A⌉₊ with hℓ

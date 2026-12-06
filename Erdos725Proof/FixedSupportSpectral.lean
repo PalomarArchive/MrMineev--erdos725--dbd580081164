@@ -179,7 +179,7 @@ theorem sum_hSeq_le (hθ : 0 ≤ θ) (hθ1 : θ < 1) (hhm : 0 ≤ hm) (n : ℕ) 
       simp [hSeq, pow_succ']
     rw [sum_congr rfl this, ← mul_sum]
     have := mul_le_mul_of_nonneg_left (geom_le hθ hθ1 n) hθ
-    simp only [hSeq, if_true]
+    simp only [hSeq, ite_true]
     rw [mul_one_div] at this
     linarith
 
@@ -213,11 +213,11 @@ theorem sum_ySeq_le (hθ : 0 ≤ θ) (hθ1 : θ < 1) (hα : 0 ≤ α) (n : ℕ) 
     linarith
   · rw [sum_eq_sum_Ico_succ_bot (by omega), sum_Ico_eq_sum_range]
     have : ∀ k ∈ range (n - (1 + 1)), ySeq θ α (1 + 1 + k) = θ ^ 2 * θ ^ k := fun k _ ↦ by
-      rw [ySeq, if_neg (by omega), pow_add]
+      rw [ySeq, ite_eq_right (by omega), pow_add]
     rw [sum_congr rfl this, ← mul_sum]
     have := mul_le_mul_of_nonneg_left (geom_le hθ hθ1 (n - (1 + 1))) (sq_nonneg θ)
     rw [mul_one_div] at this
-    simp only [ySeq, if_true]
+    simp only [ySeq, ite_true]
     linarith
 
 /-- `∑_{1 ≤ r < n} w_r ≤ α + θ²/(1-θ) + |lam| H² / (1 - |lam| G)`, where

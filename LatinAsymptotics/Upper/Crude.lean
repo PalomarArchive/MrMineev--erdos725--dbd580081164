@@ -28,7 +28,7 @@ theorem nbrGuess_costAt (X : Rect n n) (k : Fin n) (u : Fin n) {x : ℝ} :
   unfold Guess.costAt BGraph.nbrGuess
   simp only
   have hadj := leftover_adj_row X k u
-  simp only [if_pos hadj, leftover_nbrC_card (trunc X k k.2.le).2, Real.log_inv, neg_neg]
+  simp only [ite_eq_left hadj, leftover_nbrC_card (trunc X k k.2.le).2, Real.log_inv, neg_neg]
   have h := Eb_const x (univ.erase u : Finset (Fin n)) (Real.log ((n - k : ℕ) : ℝ))
   unfold Eb at h
   rw [card_erase_of_mem (mem_univ u), card_univ, Fintype.card_fin] at h
@@ -38,7 +38,7 @@ theorem nbrGuess_pos {k : ℕ} (M : Rect k n) (σ : Ext M.1) (u : Fin n) (R : Fi
     0 < (leftover M.1).nbrGuess.ρ u R σ.1 (σ.1 u) := by
   have hadj : (leftover M.1).Adj u (σ.1 u) := fun i h ↦ σ.2.2 i u h.symm
   unfold BGraph.nbrGuess
-  simp only [if_pos hadj]
+  simp only [ite_eq_left hadj]
   have : 0 < ((leftover M.1).nbrC u).card :=
     card_pos.2 ⟨σ.1 u, by simp [BGraph.nbrC, hadj]⟩
   positivity

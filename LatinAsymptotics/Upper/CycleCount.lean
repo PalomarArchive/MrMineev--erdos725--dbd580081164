@@ -84,7 +84,7 @@ theorem card_cycs_le (N : C → Finset C) {D : ℕ} (hN : ∀ p, (N p).card ≤ 
   let F : Equiv.Perm C → List C := fun δ ↦
     if h : δ.support.Nonempty then orbitList δ h.choose (ℓ - 1) else []
   have hF : ∀ δ (h : δ ∈ cycs N ℓ), F δ = orbitList δ (hne δ h).choose (ℓ - 1) :=
-    fun δ h ↦ dif_pos (hne δ h)
+    fun δ h ↦ dite_eq_left (hne δ h)
   refine card_le_card_of_injOn F ?_ ?_
   · intro δ hδ
     rw [mem_coe, hF δ hδ]

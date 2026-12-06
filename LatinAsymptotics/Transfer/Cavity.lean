@@ -1,6 +1,6 @@
 import LatinAsymptotics.Upper.RowGuess
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Data.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.Inv
+import Mathlib.Basic.ENNReal.BigOperators
 
 /-!
 # The cavity rule on a bipartite graph
@@ -116,7 +116,7 @@ theorem BGraph.cavGuess_pos (G : BGraph C S) (r m : ℕ) {ε : ℝ} (hε0 : 0 < 
     {u : C} {B : Finset C} {σ : C → S} {w : S} (hw : w ∈ G.avail u B σ) :
     0 < (G.cavGuess r m ε hε0.le hε1).ρ u B σ w := by
   have hA : (0 : ℝ) < (G.avail u B σ).card := by exact_mod_cast card_pos.2 ⟨w, hw⟩
-  simp only [BGraph.cavGuess, if_pos hw]
+  simp only [BGraph.cavGuess, ite_eq_left hw]
   split_ifs
   · exact add_pos_of_nonneg_of_pos
       (mul_nonneg (sub_nonneg.2 hε1) (G.cavP_nonneg r u B σ w)) (div_pos hε0 hA)

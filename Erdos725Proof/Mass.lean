@@ -328,7 +328,7 @@ theorem massL_aux (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) :
     rw [hLam]
     refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hA0 s) (hA0 t))
     have hu : |x s * x t| ≤ 1 := by
-      rw [abs_mul]; exact mul_le_one₀ (hg1 s hs) (abs_nonneg _) (hg1 t ht)
+      rw [abs_mul]; exact (mul_le_mul (hg1 s hs) (hg1 t ht) (abs_nonneg _) zero_le_one).trans_eq (one_mul 1)
     have := (exp_half_bounds hu).1
     rwa [abs_mul] at this
   · rw [sum_product]
@@ -343,7 +343,7 @@ theorem massL_aux (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) :
     rw [hLam]
     refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hA0 s) (hA0 t))
     have hu : |x s * x t| ≤ 1 := by
-      rw [abs_mul]; exact mul_le_one₀ (hg1 s hs) (abs_nonneg _) (hg1 t ht)
+      rw [abs_mul]; exact (mul_le_mul (hg1 s hs) (hg1 t ht) (abs_nonneg _) zero_le_one).trans_eq (one_mul 1)
     have := (exp_half_bounds hu).2
     rwa [abs_mul] at this
 

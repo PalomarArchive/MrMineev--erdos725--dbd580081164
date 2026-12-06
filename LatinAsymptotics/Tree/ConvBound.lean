@@ -56,19 +56,19 @@ theorem persp_diff {g : ℝ → ℝ} (hg : ∀ y, 0 < y → DifferentiableAt ℝ
   intro m hm
   have h1 : (1 - m) ≠ 0 := (sub_pos.2 hm.2).ne'
   have hq : DifferentiableAt ℝ (fun m : ℝ ↦ m / (1 - m)) m :=
-    differentiableAt_id.div (by fun_prop) h1
+    differentiableAt_id.div ((differentiableAt_const (1 : ℝ)).sub differentiableAt_id) h1
   have := (hg (m / (1 - m)) (div_pos hm.1 (sub_pos.2 hm.2))).comp m hq
-  exact (DifferentiableAt.mul (by fun_prop) this).differentiableWithinAt
+  exact (DifferentiableAt.mul ((differentiableAt_const (1 : ℝ)).sub differentiableAt_id) this).differentiableWithinAt
 
 theorem persp_cont {F : ℝ → ℝ} {Bd : ℝ} (hF : ContinuousOn F (Ici 0))
     (hb : ∀ y, 0 ≤ y → |F y| ≤ Bd) : ContinuousOn (persp F) (Icc 0 1) := by
   have hBd : 0 ≤ Bd := (abs_nonneg _).trans (hb 0 le_rfl)
   have hco : ContinuousOn (persp F) (Ico 0 1) := by
     have hq : ContinuousOn (fun m : ℝ ↦ m / (1 - m)) (Ico 0 1) :=
-      continuousOn_id.div (by fun_prop) fun m hm ↦ (sub_pos.2 hm.2).ne'
+      continuousOn_id.div (continuousOn_const.sub continuousOn_id) fun m hm ↦ (sub_pos.2 hm.2).ne'
     have : ContinuousOn (fun m : ℝ ↦ F (m / (1 - m))) (Ico 0 1) :=
       hF.comp hq fun m hm ↦ div_nonneg hm.1 (sub_pos.2 hm.2).le
-    exact ContinuousOn.mul (by fun_prop) this
+    exact ContinuousOn.mul (continuousOn_const.sub continuousOn_id) this
   intro x hx
   rcases hx.2.lt_or_eq with h1 | h1
   · refine (hco x ⟨hx.1, h1⟩).mono_of_mem_nhdsWithin ?_
@@ -142,7 +142,8 @@ theorem co_aux {lam mu : ℝ} (h : 0 < lam) (hm : 0 ≤ mu) {F F' F'' : ℝ → 
       ≤ 4 * C * (sW (lam + mu) - sW lam) := by
   set Φ : ℝ → ℝ := fun m ↦ -(4 * C) * √(m * (1 - m)) + persp F m with hΦ
   have hpc := persp_cont hFc hb
-  have hc : ContinuousOn Φ (Icc 0 1) := ContinuousOn.add (by fun_prop) hpc
+  have hc : ContinuousOn Φ (Icc 0 1) := ContinuousOn.add (continuousOn_const.mul
+    (Real.continuous_sqrt.comp_continuousOn (continuousOn_id.mul (continuousOn_const.sub continuousOn_id)))) hpc
   have heq : EqOn (persp fun y ↦ -(4 * C) * √y + F y) Φ (Ioo 0 1) := fun m hm ↦ by
     have := persp_sqrt hm.1.le hm.2.le
     simp only [persp] at this ⊢

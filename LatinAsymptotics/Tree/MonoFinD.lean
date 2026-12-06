@@ -36,8 +36,11 @@ theorem pair_map2 (κU κD : Measure E) [SFinite κD] (β : Measure ℝ≥0∞) 
     h2.lintegral_prod_right'
   rw [lintegral_map h1 hφ]
   refine lintegral_congr fun z ↦ ?_
-  exact (lintegral_map (f := fun l ↦ ∫⁻ t, elog (l / (φ z + t)) ∂β)
-    (h2.comp measurable_prodMk_left) hφ).symm
+  have hz : Measurable fun l : ℝ≥0∞ ↦ ∫⁻ t, elog (l / (φ z + t)) ∂β := by
+    have h3' : Measurable fun q : ℝ≥0∞ × ℝ≥0∞ ↦ elog (q.1 / (φ z + q.2)) := by fun_prop
+    exact h3'.lintegral_prod_right'
+  have key := lintegral_map (μ := κD) hz hφ
+  exact key.symm
 
 end generic
 

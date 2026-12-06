@@ -61,9 +61,9 @@ theorem sum_walks_pin (Q : Matrix ι ι ℝ) (h : ℕ → ι → ℝ) (L : ℕ) 
       prod_empty, one_mul, pinMat, Matrix.diagonal_apply]
     by_cases hxy : x = y
     · subst hxy; simp
-    · simp only [hxy, if_false]
+    · simp only [hxy, ite_false]
       refine sum_eq_zero fun u _ ↦ ?_
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨rfl, rfl⟩
       exact hxy rfl
   | succ L ih =>
@@ -92,7 +92,7 @@ theorem sum_walks_pin (Q : Matrix ι ι ℝ) (h : ℕ → ι → ℝ) (L : ℕ) 
       rw [(mem_filter.mp hq).2.2]
       ring
     · intro u _ hu
-      exact sum_eq_zero fun q _ ↦ if_neg fun hh ↦ hu hh.2
+      exact sum_eq_zero fun q _ ↦ ite_eq_right fun hh ↦ hu hh.2
     · intro hh; exact absurd (mem_univ y) hh
 
 theorem pinMat_congr (Q : Matrix ι ι ℝ) {h h' : ℕ → ι → ℝ} {L : ℕ}
@@ -150,7 +150,7 @@ theorem pinMat_pair (Q : Matrix ι ι ℝ) {h : ℕ → ι → ℝ} {a k : ℕ} 
     · simp [hia]
     · simp [hia, hh i hia (by omega)]
   rw [h1, pinMat_single Q (fun i hi ↦ by simp [hi])]
-  simp only [if_true, pow_succ, mul_assoc]
+  simp only [ite_true, pow_succ, mul_assoc]
 
 theorem pow_apply_nonneg {Q : Matrix ι ι ℝ} (hQ : ∀ i j, 0 ≤ Q i j) (r : ℕ) (i j : ι) :
     0 ≤ (Q ^ r) i j := by
@@ -202,7 +202,7 @@ theorem sum_walks_single (Q : Matrix ι ι ℝ) {L a : ℕ} (ha : a ≤ L) (x y 
   have := sum_walks_pin Q h (a + c) x y
   simp only [hprod, mul_ite, mul_one, mul_zero] at this
   rw [this, pinMat_single Q (fun i hi ↦ by simp [hh, hi])]
-  simp only [hh, if_true, mul_diagonal_ind_mul, Nat.add_sub_cancel_left]
+  simp only [hh, ite_true, mul_diagonal_ind_mul, Nat.add_sub_cancel_left]
 
 /-- The walks which are at the same vertex at the times `a` and `a + k` weigh
 `∑ v, Q ^ a [x, v] * Q ^ k [v, v] * Q ^ (L - (a + k)) [v, y]`. -/
@@ -229,26 +229,26 @@ theorem sum_walks_pair (Q : Matrix ι ι ℝ) {L a k : ℕ} (hk : 1 ≤ k) (ha :
       · rfl
     · by_cases h1 : q ⟨a, by omega⟩ = v
       · refine prod_eq_zero (mem_univ (⟨a + k, by omega⟩ : Fin (a + k + c + 1))) ?_
-        simp only [hh, or_true, if_true]
-        exact if_neg fun h2 ↦ hq ⟨h1, h2⟩
+        simp only [hh, or_true, ite_true]
+        exact ite_eq_right fun h2 ↦ hq ⟨h1, h2⟩
       · refine prod_eq_zero (mem_univ (⟨a, by omega⟩ : Fin (a + k + c + 1))) ?_
         simp [hh, h1]
   have key : ∀ v, pinMat Q (h v) (a + k + c) x y = (Q ^ a) x v * (Q ^ k) v v * (Q ^ c) v y := by
     intro v
     rw [pinMat_pair Q hk (fun i h1 h2 ↦ by simp [hh, h1, h2])]
-    simp only [hh, true_or, or_true, if_true, mul_diagonal_ind_mul]
+    simp only [hh, true_or, or_true, ite_true, mul_diagonal_ind_mul]
   rw [Nat.add_sub_cancel_left]
   simp only [← key, ← sum_walks_pin, hprod, mul_ite, mul_one, mul_zero]
   rw [sum_comm, sum_filter]
   refine sum_congr rfl fun q _ ↦ ?_
   by_cases hq : q ⟨a, by omega⟩ = q ⟨a + k, by omega⟩
-  · rw [if_pos hq, sum_eq_single (q ⟨a, by omega⟩)]
-    · rw [if_pos ⟨rfl, hq.symm⟩]
+  · rw [ite_eq_left hq, sum_eq_single (q ⟨a, by omega⟩)]
+    · rw [ite_eq_left ⟨rfl, hq.symm⟩]
     · intro v _ hv
-      exact if_neg fun h1 ↦ hv h1.1.symm
+      exact ite_eq_right fun h1 ↦ hv h1.1.symm
     · intro h1; exact absurd (mem_univ _) h1
-  · rw [if_neg hq]
-    exact (sum_eq_zero fun v _ ↦ if_neg fun h1 ↦ hq (h1.1.trans h1.2.symm)).symm
+  · rw [ite_eq_right hq]
+    exact (sum_eq_zero fun v _ ↦ ite_eq_right fun h1 ↦ hq (h1.1.trans h1.2.symm)).symm
 
 /-- The walks from `x` to `y` which avoid `Z` and do not repeat a vertex, except that the two
 ends may coincide. -/
@@ -363,11 +363,11 @@ theorem sub_le_sum_goodWalks {Q : Matrix ι ι ℝ} (hQ : ∀ i j, 0 ≤ Q i j) 
     · rcases hbad q hq hg with ⟨ak, hak, hE'⟩ | ⟨az, haz, hF'⟩
       · have := single_le_sum (f := fun ak ↦ if E ak q then walkWeight Q q else 0)
           (fun _ _ ↦ by split_ifs <;> simp [hw]) hak
-        simp only [hE', if_true] at this
+        simp only [hE', ite_true] at this
         linarith
       · have := single_le_sum (f := fun az ↦ if F az q then walkWeight Q q else 0)
           (fun _ _ ↦ by split_ifs <;> simp [hw]) haz
-        simp only [hF', if_true] at this
+        simp only [hF', ite_true] at this
         linarith
   have hsplit : (Q ^ L) x y = ∑ q ∈ goodWalks Z L x y, walkWeight Q q
       + ∑ q ∈ walks L x y, (if q ∈ goodWalks Z L x y then 0 else walkWeight Q q) := by

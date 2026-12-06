@@ -152,7 +152,7 @@ theorem Psi_laplace {lam : ℝ} (h : 0 < lam) {ν ν' : Measure ℝ≥0∞} (hν
   have := csum_prob h.le ν
   have := csum_prob h.le ν'
   have : IsProbabilityMeasure (Ulaw lam ν') :=
-    Measure.isProbabilityMeasure_map (measurable_iv lam).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (measurable_iv lam).aemeasurable).2 inferInstance
   exact Kf_laplace _ _ (map_iv_zero h _ (csum_good_top h.le hν')) (csum_good_top h.le hν)
 
 theorem Bf_laplace {lam : ℝ} (h : 0 < lam) {ν ν' : Measure ℝ≥0∞} (hν : GoodLaw ν) (hν' : GoodLaw ν') :
@@ -161,7 +161,7 @@ theorem Bf_laplace {lam : ℝ} (h : 0 < lam) {ν ν' : Measure ℝ≥0∞} (hν 
   have := hν.prob
   have := hν'.prob
   have : IsProbabilityMeasure (Jlaw lam ν') :=
-    Measure.isProbabilityMeasure_map (measurable_iv lam).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (measurable_iv lam).aemeasurable).2 inferInstance
   exact Kf_laplace _ _ (map_iv_zero h _ hν'.top) hν.top
 
 /-- The fixed-point equation of the limit law in Laplace form: `J = Û · e`. -/

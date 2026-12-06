@@ -86,8 +86,8 @@ theorem omg_le (hm : m < n) (hn : 3 ≤ n) {h h' : Fin n}
     omg m n hn h h' J ≤ 2 * Real.exp (2 * ((n : ℝ) / ((n : ℝ) - m))) / (((n : ℝ) - 1) * ((n : ℝ) - 2))
       * Real.exp (2 * ((n : ℝ) / ((n : ℝ) - m))) := by
   have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have hhv : n - 3 ≤ h.val := by rcases hh with rfl | rfl <;> (simp; try omega)
-  have hhv' : n - 3 ≤ h'.val := by rcases hh' with rfl | rfl <;> (simp; try omega)
+  have hhv : n - 3 ≤ h.val := by rcases hh with rfl | rfl <;> (simp; first | done | omega)
+  have hhv' : n - 3 ≤ h'.val := by rcases hh' with rfl | rfl <;> (simp; first | done | omega)
   have hn1 : (0 : ℝ) < (n : ℝ) - 1 := by linarith
   have hn2 : (0 : ℝ) < (n : ℝ) - 2 := by linarith
   have hd : (0 : ℝ) < (n : ℝ) - m := by

@@ -119,7 +119,7 @@ theorem card_ext_le (M : Rect k n) (hk : k < n) :
   have hpos : ∀ σ ∈ T, ∀ u R, u ∉ R → 0 < (availGuess M.1).ρ u R σ (σ u) := by
     intro σ hσ u R hu
     have hm := hmemA σ hσ u R hu
-    simp only [availGuess, if_pos hm]
+    simp only [availGuess, ite_eq_left hm]
     have : 0 < (availSet M.1 u R σ).card := card_pos.2 ⟨_, hm⟩
     positivity
   obtain ⟨Q, hQ0, hQ1, hQ⟩ := exists_order_rule (availGuess M.1) T hpos
@@ -149,7 +149,7 @@ theorem card_ext_le (M : Rect k n) (hk : k < n) :
         have hRV := mem_powerset.1 hR
         have huR : u ∉ R := fun h ↦ by simpa [hV] using hRV h
         have hm := hmemA σ hσ u R huR
-        simp only [availGuess, if_pos hm, Real.log_inv, neg_neg]
+        simp only [availGuess, ite_eq_left hm, Real.log_inv, neg_neg]
         rw [card_availSet M σ' u hRV, hVc, sub_sub_cancel]
       have hd' : d - 1 + 1 = d := by omega
       rw [integral_congr e, integral_binE, hd', sum_log_succ']

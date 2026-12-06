@@ -132,7 +132,7 @@ theorem sum_collW_le_copies (X : Rect n n) (k : Fin n) {s : ℝ} (hs0 : 0 ≤ s)
     obtain ⟨hr', hev', hlen'⟩ := hQ τ' hyD.2
     have hcond : τ ≠ τ' ∧ posC ρ u τ = posC ρ u τ' := by
       by_contra hc
-      exact hg (if_neg hc)
+      exact hg (ite_eq_right hc)
     obtain ⟨P, c, u0, l, l', hcop, hPT, hu0, hl, hl', hll, hll'⟩ :=
       exists_copy X k u hr hr' hev hev' hcond.1 hcond.2 K hyK
     have hcode : ∀ {m : List (Fin K × Fin K)}, m.length ≤ N → m ∈ codes K N := fun {m} hm ↦
@@ -140,8 +140,8 @@ theorem sum_collW_le_copies (X : Rect n n) (k : Fin n) {s : ℝ} (hs0 : 0 ≤ s)
     refine ⟨((P, c), (u0, l, l')), ?_, ⟨hu0, hl, hl', hev, hev'⟩, ?_⟩
     · simp only [codeSet, mem_product, mem_univ, true_and]
       exact ⟨hcode (by omega), hcode (by omega)⟩
-    · have h1 : g (u, τ, τ') = s ^ ((need o τ ∪ need o τ').card - 1) := if_pos hcond
-      have h2 : w ((P, c), (u0, l, l')) = s ^ P.T.card := if_pos hcop
+    · have h1 : g (u, τ, τ') = s ^ ((need o τ ∪ need o τ').card - 1) := ite_eq_left hcond
+      have h2 : w ((P, c), (u0, l, l')) = s ^ P.T.card := ite_eq_left hcop
       rw [h1, h2]
       exact pow_le_pow_of_le_one hs0 hs1 hPT
 

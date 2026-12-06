@@ -21,7 +21,7 @@ theorem parentU_map (lam : ℝ) (κD : Measure E) {g : ∀ k, (Fin k → E) → 
   rw [Measure.map_sum hφ.aemeasurable]
   congr 1
   funext k
-  rw [Measure.map_smul, Measure.map_map hφ (hg k)]
+  rw [Measure.map_smul _ hφ.aemeasurable, Measure.map_map hφ (hg k)]
   rfl
 
 theorem parentD_map (lam : ℝ) (κU κD : Measure E) {g : ∀ k, (Fin k → E) → E'}
@@ -33,12 +33,12 @@ theorem parentD_map (lam : ℝ) (κU κD : Measure E) {g : ∀ k, (Fin k → E) 
   funext k
   have hm : Measurable fun p : E × (Fin k → E) ↦ g (k + 1) (Fin.cons p.1 p.2) :=
     (hg _).comp (measurable_finCons k)
-  rw [Measure.map_smul, Measure.map_map hφ hm]
+  rw [Measure.map_smul _ hφ.aemeasurable, Measure.map_map hφ hm]
   rfl
 
 theorem iid_map (κ : Measure E) [IsProbabilityMeasure κ] {ψ : E → E'} (hψ : Measurable ψ)
     (k : ℕ) : iid (κ.map ψ) k = (iid κ k).map fun y i ↦ ψ (y i) := by
-  have : IsProbabilityMeasure (κ.map ψ) := Measure.isProbabilityMeasure_map hψ.aemeasurable
+  have : IsProbabilityMeasure (κ.map ψ) := (Measure.isProbabilityMeasure_map_iff hψ.aemeasurable).2 inferInstance
   unfold iid
   rw [Measure.pi_map_pi (μ := fun _ : Fin k ↦ κ) (f := fun _ ↦ ψ) fun _ ↦ hψ.aemeasurable]
 
@@ -49,7 +49,7 @@ theorem parentU_of_map (lam : ℝ) (κD : Measure E) [IsProbabilityMeasure κD] 
   congr 1
   funext k
   have hpi : Measurable fun y : Fin k → E ↦ fun i ↦ ψ (y i) :=
-    measurable_pi_lambda _ fun i ↦ hψ.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i ↦ hψ.comp (measurable_pi_apply i)
   rw [iid_map κD hψ, Measure.map_map (hg k) hpi]
   rfl
 
@@ -62,7 +62,7 @@ theorem parentD_of_map (lam : ℝ) (κU κD : Measure E) [IsProbabilityMeasure �
   congr 1
   funext k
   have hpi : Measurable fun y : Fin k → E ↦ fun i ↦ ψ (y i) :=
-    measurable_pi_lambda _ fun i ↦ hψ.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i ↦ hψ.comp (measurable_pi_apply i)
   have hm : Measurable fun p : E' × (Fin k → E') ↦ g (k + 1) (Fin.cons p.1 p.2) :=
     (hg _).comp (measurable_finCons k)
   rw [iid_map κD hψ, Measure.map_prod_map _ _ hψ hpi, Measure.map_map hm (hψ.prodMap hpi)]

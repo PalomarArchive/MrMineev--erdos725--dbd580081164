@@ -210,10 +210,10 @@ theorem transfer_bounds : ∃ n₃ : ℕ, ∀ n : ℕ, n₃ ≤ n → ∀ m : �
       simp only [hX, mK]; exact_mod_cast card_filter_le _ _
     have hX0 : 0 ≤ X R := Nat.cast_nonneg _
     by_cases hbad : BadGraph d (leftover R)
-    · have : bd R = mK K R := by simp only [hbd]; rw [if_pos hbad]
+    · have : bd R = mK K R := by simp only [hbd]; rw [ite_eq_left hbad]
       rw [this, sub_self, mul_zero]
       exact ⟨by nlinarith [mK_nonneg K R], hX0⟩
-    · have : bd R = 0 := by simp only [hbd]; rw [if_neg hbad]
+    · have : bd R = 0 := by simp only [hbd]; rw [ite_eq_right hbad]
       rw [this, add_zero, sub_zero]
       have key := h₁ n hn1 d (leftover R) (isRegular_supp hR).compl hd (not_not.1 hbad) K hK
         C S hC4 hS4

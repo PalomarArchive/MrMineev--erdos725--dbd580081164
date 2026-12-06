@@ -110,11 +110,11 @@ theorem Eb_thin {X : Type*} [Zero X] (s : ℝ) {V : Finset ι} {x : ι} (hx : x 
   rw [Eb_erase s hx, ← hL]
   congr 1
   · congr 1
-    exact Eb_congr s _ fun U _ ↦ by rw [if_pos (mem_insert_self x U)]
+    exact Eb_congr s _ fun U _ ↦ by rw [ite_eq_left (mem_insert_self x U)]
   · congr 1
     rw [← Eb_const s (V.erase x) (h 0)]
     refine Eb_congr s _ fun U hU ↦ ?_
-    rw [if_neg fun hxU ↦ (mem_erase.1 (hU hxU)).1 rfl]
+    rw [ite_eq_right fun hxU ↦ (mem_erase.1 (hU hxU)).1 rfl]
 
 /-- A function which does not depend on the bit of `x`. -/
 theorem Eb_indep (s : ℝ) {V : Finset ι} {x : ι} (hx : x ∈ V) (F : Finset ι → ℝ)
@@ -273,7 +273,7 @@ theorem msg_law (N : ℕ) (s : ℝ) : ∀ j : ℕ,
           (ihN b (a :: p) hbo (Red.cons hba hred) ⟨i, by simpa using hi, by omega⟩ h)
       by_cases ha : a = o
       · subst ha
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         have key : ∀ U, (msgT a (etaQ N U) (j + 1)).1 (a :: p)
             = (∑ b ∈ univ.erase a, th N (a :: b :: a :: p)
                 (fun U ↦ (msgT a (etaQ N U) j).2 (b :: a :: p)) U)⁻¹ := fun U ↦ by
@@ -294,7 +294,7 @@ theorem msg_law (N : ℕ) (s : ℝ) : ∀ j : ℕ,
           (fun b hb ↦ hL b (mem_erase.1 hb).1 (mem_erase.1 hb).1) f
         rw [hc1] at h
         exact h
-      · rw [if_neg ha]
+      · rw [ite_eq_right ha]
         have ho : o ∈ univ.erase a := mem_erase.2 ⟨Ne.symm ha, mem_univ o⟩
         have key : ∀ U, (msgT o (etaQ N U) (j + 1)).1 (a :: p)
             = ((msgT o (etaQ N U) j).2 (o :: a :: p)
@@ -349,7 +349,7 @@ theorem msg_law (N : ℕ) (s : ℝ) : ∀ j : ℕ,
           (mC_inter o N j _ _) h _
           ((Eb_congr s _ fun U _ ↦ by rw [mC_insert o N j le_rfl]).trans
             ((ihC b (o :: p) (Red.cons (mem_erase.1 hb).1 hred)
-              ⟨i + 1, by simp; omega, by omega⟩ h).trans (if_neg (mem_erase.1 hb).1)))) f
+              ⟨i + 1, by simp; omega, by omega⟩ h).trans (ite_eq_right (mem_erase.1 hb).1)))) f
       rw [hc1] at h
       exact h
     · -- nonpartner symbols
@@ -366,7 +366,7 @@ theorem msg_law (N : ℕ) (s : ℝ) : ∀ j : ℕ,
         congr 1
         rw [sum_filter, ← add_sum_erase _ _ ho]
         congr 1
-        · rw [if_pos (by simp [etaQ, hx o (Ne.symm ha)]), mC_insert o N j le_rfl]
+        · rw [ite_eq_left (by simp [etaQ, hx o (Ne.symm ha)]), mC_insert o N j le_rfl]
         · refine sum_congr rfl fun b hb ↦ ?_
           have hbo : b ≠ o := (mem_erase.1 hb).1
           rw [etaQ_insert N U (by simp [hbo]), mC_insert o N j (by simp)]
@@ -391,12 +391,12 @@ theorem msg_law (N : ℕ) (s : ℝ) : ∀ j : ℕ,
         (fun h ↦ by
           rw [Eb_sub s (subQ_subset N _) (fun U ↦ (msgT o (etaQ N U) j).1 (o :: a :: p))
             (fun U ↦ (mC_inter o N j _ _ U).symm) h]
-          exact (hCl o (Ne.symm ha) h).trans (if_pos rfl))
+          exact (hCl o (Ne.symm ha) h).trans (ite_eq_left rfl))
         (fun b hb h ↦ th_law N s (hx b (mem_erase.1 (mem_erase.1 hb).2).1) List.suffix_rfl
           (mC_inter o N j _ _) h _
           ((Eb_congr s _ fun U _ ↦ by rw [mC_insert o N j le_rfl]).trans
             ((hCl b (mem_erase.1 (mem_erase.1 hb).2).1 h).trans
-              (if_neg (mem_erase.1 hb).1)))) f
+              (ite_eq_right (mem_erase.1 hb).1)))) f
       rw [hc2 a ha] at h
       exact h
 

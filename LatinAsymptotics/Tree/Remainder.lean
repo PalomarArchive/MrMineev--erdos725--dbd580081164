@@ -141,11 +141,11 @@ noncomputable def Fr (lam : ℝ) (ν : Measure ℝ≥0∞) : ℝ :=
 theorem Ulaw_prob {lam : ℝ} (h : 0 ≤ lam) (ν : Measure ℝ≥0∞) [IsProbabilityMeasure ν] :
     IsProbabilityMeasure (Ulaw lam ν) :=
   have := csum_prob h ν
-  Measure.isProbabilityMeasure_map (measurable_iv lam).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_iv lam).aemeasurable).2 inferInstance
 
 theorem Jlaw_prob (lam : ℝ) (ν : Measure ℝ≥0∞) [IsProbabilityMeasure ν] :
     IsProbabilityMeasure (Jlaw lam ν) :=
-  Measure.isProbabilityMeasure_map (measurable_iv lam).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_iv lam).aemeasurable).2 inferInstance
 
 theorem Psi_real {lam : ℝ} (h : 0 < lam) {ν ν' : Measure ℝ≥0∞} (hν : GoodLaw ν) (hν' : GoodLaw ν') :
     IntegrableOn (fun τ ↦ lap (Ulaw lam ν') τ * (1 - lap (csum lam ν) τ) / τ) (Ioi 0) ∧

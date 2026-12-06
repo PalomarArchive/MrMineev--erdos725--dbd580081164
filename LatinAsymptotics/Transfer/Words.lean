@@ -189,11 +189,11 @@ theorem mem_finalSet_iff_act {η : List I → Bool} {N : ℕ} : ∀ (k : ℕ) (�
         = (η (b :: a :: p) && act o η p && (decide (a = o) || η (o :: a :: p))) := rfl
     rw [hR, union_subset_iff, hp, hA]
     by_cases hb : b = o ∨ a = o
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       simp only [hτ, true_and, empty_subset, and_true, Bool.and_eq_true, Bool.or_eq_true,
         decide_eq_true_eq]
       rcases hb with rfl | rfl <;> tauto
-    · rw [if_neg hb, singleton_subset_iff]
+    · rw [ite_eq_right hb, singleton_subset_iff]
       push Not at hb
       have hq : o :: a :: p ∈ Lset N :=
         mem_Lset.2 ⟨Red.cons (Ne.symm hb.2) hred.tail, i, hi, by

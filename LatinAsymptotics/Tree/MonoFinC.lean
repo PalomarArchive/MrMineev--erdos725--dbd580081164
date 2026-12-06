@@ -62,7 +62,7 @@ theorem ae_csum_ne_top (mu : ℝ) (κ : Measure ℝ≥0∞) [IsProbabilityMeasur
     (measurable_one.indicator (measurableSet_singleton _))
   rw [lintegral_indicator_one (measurableSet_singleton _)] at this
   rw [this]
-  refine ENNReal.tsum_eq_zero.2 fun k ↦ mul_eq_zero.2 (Or.inr ?_)
+  refine tsum_eq_zero_iff.2 fun k ↦ mul_eq_zero.2 (Or.inr ?_)
   unfold sumI
   have hmeas : Measurable fun y : Fin k → ℝ≥0∞ ↦ ({∞} : Set ℝ≥0∞).indicator (1 : ℝ≥0∞ → ℝ≥0∞) (∑ i, y i) :=
     (measurable_one.indicator (measurableSet_singleton _)).comp (measurable_finSum k)
@@ -99,7 +99,7 @@ theorem score_marg {κU κD : Measure (ℝ≥0∞ × ℝ≥0∞)} [IsProbability
         + ENNReal.ofReal lam * ∫⁻ z, ∫⁻ m, ∫⁻ t, elog (m.1 / (z.1 + t))
             ∂csum lam (κD.map Prod.fst) ∂κD ∂κU := by
   set Db := κD.map Prod.snd with hDb
-  have : IsProbabilityMeasure Db := Measure.isProbabilityMeasure_map measurable_snd.aemeasurable
+  have : IsProbabilityMeasure Db := (Measure.isProbabilityMeasure_map_iff measurable_snd.aemeasurable).2 inferInstance
   have hDb' : ∀ᵐ x ∂Db, x ≠ ∞ :=
     (ae_map_iff measurable_snd.aemeasurable
       (measurableSet_singleton (∞ : ℝ≥0∞)).compl).2 hD

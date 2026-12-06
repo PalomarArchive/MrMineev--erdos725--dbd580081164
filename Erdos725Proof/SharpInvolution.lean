@@ -255,7 +255,7 @@ theorem shSwap_spec {G : Graph n} {a b : Fin n} {σ τ : Perm (Fin n)} (hcf : Is
   obtain ⟨g1, g2, g3, g4, g5, g6⟩ := shGood_swap (k := k) hcf h1 h2 hg _ rfl
   have e : shSwap G a b (σ, τ)
       = (σ, τ * swap ((zeta σ τ ^ Nat.find h) a) ((zeta σ τ ^ Nat.find h) b)) := by
-    simp only [shSwap, dif_pos h]
+    simp only [shSwap, dite_eq_left h]
   rw [e]
   set τ' := τ * swap ((zeta σ τ ^ Nat.find h) a) ((zeta σ τ ^ Nat.find h) b) with hτ'
   have h' : ∃ j, j < 4 ∧ ShGood G a b σ τ' j := ⟨_, hj4, g2⟩
@@ -265,7 +265,7 @@ theorem shSwap_spec {G : Graph n} {a b : Fin n} {σ τ : Perm (Fin n)} (hcf : Is
   refine ⟨rfl, g1, fun hR' ↦ hR' _ hj4 g2, g4, ?_, g6⟩
   have e' : shSwap G a b (σ, τ')
       = (σ, τ' * swap ((zeta σ τ' ^ Nat.find h') a) ((zeta σ τ' ^ Nat.find h') b)) := by
-    simp only [shSwap, dif_pos h']
+    simp only [shSwap, dite_eq_left h']
   rw [e', hfind, g5]
 
 /-- On `𝒜`, for a switch `(a, b, x, y)`: `M₁(a) ≠ M₂(b)` and `M₁(b) ≠ M₂(a)`. -/

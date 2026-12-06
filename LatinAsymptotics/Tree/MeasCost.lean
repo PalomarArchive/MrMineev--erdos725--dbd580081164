@@ -132,19 +132,23 @@ theorem ML_of : ∀ (k : ℕ) (α : Type) [MeasurableSpace α] (Φ : α × ℕ �
       ((((measurable_const.add ((mc.add ms).mul mx.inv)).inv).ennreal_toReal).add mw))))
 
 /-- The four families of Poisson message laws are measurable in the rate. -/
-theorem msgLawP_MF : ∀ j : ℕ,
+theorem msgLawP_MF (j : ℕ) :
     MF (fun a ↦ (msgLawP |a| j).cp) ∧ MF (fun a ↦ (msgLawP |a| j).cc) ∧
-      MF (fun a ↦ (msgLawP |a| j).sp) ∧ MF (fun a ↦ (msgLawP |a| j).sn)
-  | 0 => by
+      MF (fun a ↦ (msgLawP |a| j).sp) ∧ MF (fun a ↦ (msgLawP |a| j).sn) := by
+  induction j with
+  | zero =>
     have : MF fun (_ : ℝ) (f : ℝ≥0∞ → ℝ) ↦ f 1 :=
       ⟨fun _ ↦ .dirac 1, fun α _ g F hg hF hb ↦ hF.comp (measurable_id.prodMk measurable_const)⟩
     exact ⟨this, this, this, this⟩
-  | j + 1 => by
-    obtain ⟨hcp, hcc, hsp, hsn⟩ := msgLawP_MF j
+  | succ j ih =>
+    obtain ⟨hcp, hcc, hsp, hsn⟩ := ih
     have hi : Measurable fun p : ℝ≥0∞ × ℝ≥0∞ ↦ (p.1 + p.2)⁻¹ :=
       (measurable_fst.add measurable_snd).inv
-    exact ⟨hsn.poSum.map measurable_inv, hsp.bind hsn.poSum hi, hcc.poSum.map measurable_inv,
-      hcp.bind hcc.poSum hi⟩
+    have h1 := hsn.poSum.map measurable_inv
+    have h2 := hsp.bind hsn.poSum hi
+    have h3 := hcc.poSum.map measurable_inv
+    have h4 := hcp.bind hcc.poSum hi
+    exact ⟨h1, h2, h3, h4⟩
 
 theorem measurable_costP (r m : ℕ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
     Measurable fun a : ℝ ↦ costP r m ε |a| := by

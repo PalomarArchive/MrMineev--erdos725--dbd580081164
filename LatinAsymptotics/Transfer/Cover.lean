@@ -201,7 +201,7 @@ theorem Colouring.cavGuess_eq {u : C} {B : Finset C} (hu : u ∉ B) (r m : ℕ) 
       = ∑ b ∈ availT o (κ.ans u B), (cavWT o (κ.ans u B) r b).toReal := by
     rw [κ.avail_eq o hu, sum_image (fun x _ y _ e ↦ κ.inj u _ _ e), κ.availT_eq]
     exact sum_congr rfl fun b _ ↦ by rw [κ.cavW_eq o hu]
-  simp only [BGraph.cavGuess, if_pos hmem, guessT, BGraph.cavP, κ.card_avail o hu, hsum,
+  simp only [BGraph.cavGuess, ite_eq_left hmem, guessT, BGraph.cavP, κ.card_avail o hu, hsum,
     κ.cavW_eq o hu]
 
 end LatinAsymptotics

@@ -14,7 +14,7 @@ theorem exists_ofReal {x : ℝ≥0∞} (hx : x ≠ ∞) : ∃ a : ℝ, 0 ≤ a �
 
 theorem elog_ofReal {x : ℝ} (hx : 0 ≤ x) :
     elog (ENNReal.ofReal x) = ENNReal.ofReal (Real.log (1 + x)) := by
-  rw [elog, if_neg ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hx]
+  rw [elog, ite_eq_right ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hx]
 
 section
 variable {lam h a c l z t t' : ℝ}

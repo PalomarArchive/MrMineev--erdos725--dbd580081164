@@ -60,7 +60,7 @@ theorem perm_count (X : Rect n n) (k : Fin n) (E : Finset (Fin K × Fin K))
       ≤ if p ∈ D then n.factorial * (n - k) ^ j else 0 := by
     intro p
     by_cases hp : p ∈ D
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       obtain ⟨hj, hm⟩ := hD p hp
       have := card_perm_rows k p.1 (E.image (erow X p.1 p.2)) hm
       rw [hj] at this
@@ -70,7 +70,7 @@ theorem perm_count (X : Rect n n) (k : Fin n) (E : Finset (Fin K × Fin K))
       refine mem_filter.2 ⟨mem_univ _, h, fun a ha ↦ ?_⟩
       obtain ⟨e, he, rfl⟩ := mem_image.1 ha
       exact h' e he
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       have : (univ.filter fun π ↦ r π p) = ∅ := filter_eq_empty_iff.2 fun π _ h ↦ hp h.2.1
       rw [this]; simp
   calc n ^ (j + 1) * _ ≤ n ^ (j + 1) * ∑ π : Equiv.Perm (Fin n), (univ.filter fun p ↦ r π p).card :=

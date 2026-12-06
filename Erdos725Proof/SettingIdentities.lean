@@ -119,7 +119,7 @@ theorem sum_link_rule (J : ℕ) {c c' s h : Fin n} (hc : J ≤ c.val) (hc' : J �
     · rw [add_zero]
       exact cnt_link_free hc hc' hs (by omega) hc hc' hs hh hcc (fun e ↦ h1 e.symm) hcc hsh
   have h1 := sum_congr rfl hsum
-  rw [sum_add_distrib, sum_ite_eq' univ s, if_pos (mem_univ _), sum_cnt_link, sum_ite,
+  rw [sum_add_distrib, sum_ite_eq' univ s, ite_eq_left (mem_univ _), sum_cnt_link, sum_ite,
     sum_const, sum_const, smul_eq_mul, smul_eq_mul] at h1
   have hlt : (univ.filter fun g : Fin n ↦ g.val < J).card = J := by
     rw [Fin.card_filter_val_lt]

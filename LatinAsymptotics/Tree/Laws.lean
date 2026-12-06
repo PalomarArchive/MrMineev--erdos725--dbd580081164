@@ -26,7 +26,7 @@ instance parentU_prob {lam : ℝ} [Fact (0 ≤ lam)] (κD : Measure E) [IsProbab
   refine ⟨?_⟩
   rw [parentU, Measure.sum_apply _ MeasurableSet.univ]
   have : ∀ k, (poWe lam k • (iid κD k).map (g k)) Set.univ = poWe lam k := fun k ↦ by
-    rw [Measure.smul_apply, Measure.map_apply (hg.out k) MeasurableSet.univ]
+    rw [smul_apply, Measure.map_apply (hg.out k) MeasurableSet.univ]
     simp
   simp_rw [this]
   exact poWe_tsum Fact.out
@@ -40,7 +40,7 @@ instance parentD_prob {lam : ℝ} [Fact (0 ≤ lam)] (κU κD : Measure E) [IsPr
       fun p ↦ g (k + 1) (Fin.cons p.1 p.2)) Set.univ = poWe lam k := fun k ↦ by
     have hm : Measurable fun p : E × (Fin k → E) ↦ g (k + 1) (Fin.cons p.1 p.2) :=
       (hg.out _).comp (measurable_finCons k)
-    rw [Measure.smul_apply, Measure.map_apply hm MeasurableSet.univ]
+    rw [smul_apply, Measure.map_apply hm MeasurableSet.univ]
     simp
   simp_rw [this]
   exact poWe_tsum Fact.out

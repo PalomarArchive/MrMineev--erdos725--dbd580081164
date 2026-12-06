@@ -143,7 +143,7 @@ theorem gurvitsG_succ_le (k : ℕ) : gurvitsG (k + 1) ≤ gurvitsG k := by
       (fun i ↦ if i = Fin.last j then (1 : ℝ) else ((j : ℝ) + 1) / j)
       (fun i _ ↦ by split_ifs <;> positivity) univ_nonempty
     rw [Fin.prod_univ_castSucc, Fin.sum_univ_castSucc] at h1
-    simp only [Fin.castSucc_ne_last, if_false, if_true, prod_const, sum_const, card_univ,
+    simp only [Fin.castSucc_ne_last, ite_false, ite_true, prod_const, sum_const, card_univ,
       Fintype.card_fin, nsmul_eq_mul, mul_one] at h1
     have e : ((j : ℝ) * (((j : ℝ) + 1) / j) + 1) / ((j + 1 : ℕ) : ℝ) = ((j : ℝ) + 2) / (j + 1) := by
       push_cast

@@ -1,5 +1,5 @@
 import LatinAsymptotics.Tree.Indep
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 
 /-!
 # The laws of the messages on the tree of words

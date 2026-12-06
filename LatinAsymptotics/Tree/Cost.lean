@@ -242,7 +242,7 @@ theorem costP_le {lam : ℝ} (hlam : 0 < lam) {ε : ℝ} (hε0 : 0 < ε) (hε1 :
     filter_upwards [hU0 (r + 1)] with u hu
     have hg : scl lam r * x ≠ 0 ∧ (scl lam (r + 1) * u)⁻¹ ≠ ∞ :=
       ⟨mul_ne_zero hs0 hx, ENNReal.inv_ne_top.2 (mul_ne_zero hs0' hu)⟩
-    simp only [hh, if_pos hg]
+    simp only [hh, ite_eq_left hg]
     rw [scl_inv hlam, psi_scale hs0 hs1]
   rw [s2, s3] at s1
   refine s1.trans (le_of_eq ?_)

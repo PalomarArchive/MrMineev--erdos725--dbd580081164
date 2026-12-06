@@ -165,7 +165,7 @@ theorem containing_succ_bounds {S : Matrix ι ι ℝ} (hS : ∀ i j, 0 ≤ S i j
   have hτe : ∀ j, τ (e j).1 = (e j).2 := by
     intro j
     have h : ∃ j', (e j').1 = (e j).1 := ⟨j, rfl⟩
-    simp only [hτ, dif_pos h]
+    simp only [hτ, dite_eq_left h]
     rw [hrow h.choose_spec]
   have hag : agree Z τ = containing e j₀.val := by
     ext π

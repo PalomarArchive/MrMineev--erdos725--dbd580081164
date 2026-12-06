@@ -96,7 +96,7 @@ theorem Consistent.parentZ {κU κD : Measure E} [IsProbabilityMeasure κU]
     simp only [not_not]
     rw [← lintegral_indicator_one hm,
       lintegral_parentDZ lam κU κD ζ hg (measurable_one.indicator hm)]
-    refine ENNReal.tsum_eq_zero.2 fun k ↦ mul_eq_zero_of_right _ ?_
+    refine tsum_eq_zero_iff.2 fun k ↦ mul_eq_zero_of_right _ ?_
     have hmm : Measurable fun q : (E × (Fin k → E)) × Z ↦
         ({x | L' x = ∞} : Set E').indicator (1 : E' → ℝ≥0∞)
           (g (k + 1) (Fin.cons q.1.1 q.1.2) q.2) :=
@@ -132,11 +132,11 @@ theorem Consistent.parentZ {κU κD : Measure E} [IsProbabilityMeasure κU]
         · simp [Set.indicator, h0, htop]
         · have : ∀ z, g k y z ∈ s ∩ {x | L' x ≠ ∞} ↔ g k y z ∈ s := fun z ↦ by
             simp [htop, h0]
-          simp only [Set.indicator, h0, if_false, mul_one]
+          simp only [Set.indicator, h0, ite_false, mul_one]
           refine lintegral_congr fun z ↦ ?_
           by_cases hz : g k y z ∈ s
-          · rw [if_pos hz, if_pos ((this z).2 hz)]
-          · rw [if_neg hz, if_neg fun hh ↦ hz ((this z).1 hh)]
+          · rw [ite_eq_left hz, ite_eq_left ((this z).2 hz)]
+          · rw [ite_eq_right hz, ite_eq_right fun hh ↦ hz ((this z).1 hh)]
     have e2 : ∀ k, ∫⁻ x, ∫⁻ y, ∫⁻ z, s.indicator L' (g (k + 1) (Fin.cons x y) z) ∂ζ
           ∂iid κD k ∂κU
         = ∫⁻ x, ∫⁻ y, (∫⁻ z, s.indicator 1 (g (k + 1) (Fin.cons x y) z) ∂ζ)

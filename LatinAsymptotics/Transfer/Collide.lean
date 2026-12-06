@@ -138,7 +138,7 @@ theorem need_closed : ∀ (m : ℕ) (τ : List I), τ.length = m → τ.length %
           rw [mem_singleton] at hv
           subst hv
           refine ⟨o, a, p, rfl, Red.cons (Ne.symm h.2) hred.tail, ?_⟩
-          rw [par_cons_cons, if_pos (Or.inl rfl)]
+          rw [par_cons_cons, ite_eq_left (Or.inl rfl)]
           exact hpm
 
 /-- The trace of a word: the columns it visits. -/

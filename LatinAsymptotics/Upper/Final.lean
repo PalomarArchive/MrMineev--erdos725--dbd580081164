@@ -120,7 +120,7 @@ theorem log_L_le_final (hn : 0 < n) {C : ℝ} (hC : 0 ≤ C)
   have hD : ∀ k, D k → a1 k = 1 ∧ 4 ≤ n - (k : ℕ) := by
     intro k hk
     refine ⟨?_, hd₀.trans (not_lt.1 hk.1)⟩
-    simp only [ha1, rowA1, if_neg hk.1, if_pos hk.2]
+    simp only [ha1, rowA1, ite_eq_right hk.1, ite_eq_left hk.2]
   refine (log_L_le_frame_dense hn hI a1 a2 h0 h12 h2 mid' hmidpos hr D hD).trans ?_
   have hrow : ∀ k : Fin n,
       (if D k then denseRow n (n - k) else frameRow C mid' a1 a2 k)
@@ -144,39 +144,39 @@ theorem log_L_le_final (hn : 0 < n) {C : ℝ} (hC : 0 ≤ C)
     by_cases hs : n - (k : ℕ) < d₀
     · -- a small row
       have hDk : ¬ D k := fun h ↦ h.1 hs
-      have e1 : a1 k = 0 := by simp only [ha1, rowA1, if_pos hs]
-      have e2 : a2 k = 1 := by simp only [ha2, rowA2, if_pos hs]
+      have e1 : a1 k = 0 := by simp only [ha1, rowA1, ite_eq_left hs]
+      have e2 : a2 k = 1 := by simp only [ha2, rowA2, ite_eq_left hs]
       have em : mid' k = fun M ↦ (leftover M.1).nbrGuess := by
-        simp only [hmid', rowMid, if_pos hs]
-      rw [if_neg hDk]
+        simp only [hmid', rowMid, ite_eq_left hs]
+      rw [ite_eq_right hDk]
       unfold frameRow
       rw [midCost_nbrGuess hn mid' a1 a2 k em e1 e2, e1, e2]
       simp only [integral_same, sub_self, mul_zero, zero_mul, zero_div, zero_add, add_zero]
       have hle : (((n - k : ℕ) : ℕ) : ℝ) ≤ d₀ := by exact_mod_cast hs.le
-      rw [if_pos hle]
+      rw [ite_eq_left hle]
       linarith
     · by_cases hde : η * n ≤ ((n - k : ℕ) : ℝ)
       · -- a dense row
         have hDk : D k := ⟨hs, hde⟩
-        rw [if_pos hDk]
+        rw [ite_eq_left hDk]
         have := denseRow_le hη hd1 hdn hde
         linarith
       · -- a sparse row
         have hDk : ¬ D k := fun h ↦ hde h.2
         have e1 : a1 k = 1 - Λ / ((n - k : ℕ) : ℝ) := by
-          simp only [ha1, rowA1, if_neg hs, if_neg hde]
+          simp only [ha1, rowA1, ite_eq_right hs, ite_eq_right hde]
         have e2 : a2 k = 1 - θ / ((n - k : ℕ) : ℝ) := by
-          simp only [ha2, rowA2, if_neg hs, if_neg hde]
-        have em : mid' k = mid k := by simp only [hmid', rowMid, if_neg hs]
+          simp only [ha2, rowA2, ite_eq_right hs, ite_eq_right hde]
+        have em : mid' k = mid k := by simp only [hmid', rowMid, ite_eq_right hs]
         have hc := hcost k (not_lt.1 hs) (not_le.1 hde)
         rw [← midCost_congr (mid := mid') (a1 := a1) (a2 := a2) k em e1 e2] at hc
-        rw [if_neg hDk]
+        rw [ite_eq_right hDk]
         unfold frameRow
         rw [e1, e2, sub_sub_cancel]
         have hsp := sparseRow_le (n := n) (d := n - k) hC (hd₀.trans (not_lt.1 hs)) hdn hθ0 hθ1 hθδ
           hΛ hΛδ (hbig k hs).1 hc
         have hle : (((n - k : ℕ) : ℕ) : ℝ) ≤ η * n := (not_le.1 hde).le
-        rw [if_pos hle]
+        rw [ite_eq_left hle]
         linarith
   refine (sum_le_sum fun k _ ↦ hrow k).trans ?_
   rw [sum_rows (rowG n d₀ C η δ)]

@@ -60,10 +60,10 @@ theorem symSwap_apply {R : PRect m n} (hR : IsLatin R) {h h' v x : Fin n} {r0 : 
   rw [symSwap, pathSwap_eq (isLatin_inv hR) (inv_apply_eq.mpr h0)]
   by_cases hr : r ∈ chainRows (inv R) h h' r0
   · obtain ⟨hx1, hx2⟩ := hx hr
-    simp only [inv, swapOn, if_pos hr, mul_inv_rev, Equiv.swap_inv, _root_.inv_inv,
+    simp only [inv, swapOn, ite_eq_left hr, mul_inv_rev, Equiv.swap_inv, _root_.inv_inv,
       Equiv.Perm.coe_mul, Function.comp_apply]
     exact Equiv.swap_apply_of_ne_of_ne hx1 hx2
-  · simp only [inv, swapOn, if_neg hr, _root_.inv_inv]
+  · simp only [inv, swapOn, ite_eq_right hr, _root_.inv_inv]
 
 theorem symSwap_mem_Om {J : ℕ} {R : PRect m n} (hR : R ∈ Om m n J) {h h' v : Fin n}
     (hh : J ≤ h.val) (hh' : J ≤ h'.val) (h1 : Occ v h R) (h2 : ¬ Occ v h' R) :

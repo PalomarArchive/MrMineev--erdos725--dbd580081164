@@ -150,7 +150,7 @@ theorem prob_sum_ge_le (hp0 : ∀ i ω, 0 ≤ p i ω) (hp1 : ∀ i, ∑ ω, p i 
         exact Finset.sum_congr rfl fun _ _ => by ring
     _ ≤ Real.exp (-4 * s ^ 2) * ∏ i, Real.exp (2 * s ^ 2 * a i ^ 2) :=
         mul_le_mul_of_nonneg_left
-          (Finset.prod_le_prod (fun i _ => Finset.sum_nonneg fun ω _ =>
+          (Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun ω _ =>
             mul_nonneg (hp0 i ω) (Real.exp_pos _).le) fun i _ => hoeff i) (Real.exp_pos _).le
     _ = Real.exp (-4 * s ^ 2 + 2 * s ^ 2 * ∑ i, a i ^ 2) := by
         rw [← Real.exp_sum, ← Real.exp_add, Finset.mul_sum]
@@ -249,8 +249,8 @@ theorem prob_opNorm_ge_le (hq0 : ∀ e ω, 0 ≤ q e ω) (hq1 : ∀ e, ∑ ω, q
         rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
       rw [e1]
-      exact mul_le_one₀ (sum_sq_le_one_of_mem_net hc1) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-        (sum_sq_le_one_of_mem_net hc2)
+      exact (mul_le_mul (sum_sq_le_one_of_mem_net hc1) (sum_sq_le_one_of_mem_net hc2)
+        (Finset.sum_nonneg fun _ _ => sq_nonneg _) zero_le_one).trans (mul_one 1).le
     refine (prob_sum_ge_le hq0 hq1 hX hmean ha (by positivity)).trans (le_of_eq ?_)
     congr 1
     ring

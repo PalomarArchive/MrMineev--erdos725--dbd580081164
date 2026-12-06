@@ -90,7 +90,7 @@ theorem bethe_pt' {θ Λ h ε0 K : ℝ} (hθ : 0 < θ) (hh : 0 < h) (hh1 : h ≤
     have t3 : 0 ≤ h / ε0 * dW lam h := by positivity
     have t4 : 0 ≤ 2 * h ^ 2 * (1 + 1 / θ) := by positivity
     by_cases hcase : dW lam h ≤ ε0
-    · rw [if_pos hcase] at B
+    · rw [ite_eq_left hcase] at B
       have m1 : lam * (h * Astar lam * c) ≤ lam * (Gs (lam + h) - Gs lam + K * √ε0 * dW lam h) :=
         mul_le_mul_of_nonneg_left B hlam.le
       have m2 : lam * (K * √ε0 * dW lam h) ≤ Λ * (K * √ε0 * dW lam h) :=

@@ -192,11 +192,11 @@ theorem sum_Qc_sq {m : ℕ} (hm : 4 ≤ m) (hmN : m ≤ n * n) :
         simp only [mem_insert, mem_singleton] at hx ⊢
         tauto
       by_cases hmeet : π'.1 = π.1 ∨ π'.1 = π.2 ∨ π'.2 = π.1 ∨ π'.2 = π.2
-      · rw [if_pos hmeet]
+      · rw [ite_eq_left hmeet]
         by_cases hsw : π' = π ∨ π' = π.swap
-        · rw [if_pos hsw]
+        · rw [ite_eq_left hsw]
           exact (cInc_anti h2 (hT4.trans hm) hmN).trans (by omega)
-        · rw [if_neg hsw]
+        · rw [ite_eq_right hsw]
           have h3 : 3 ≤ ({π.1, π.2, π'.1, π'.2} : Graph n).card := by
             have hx : ∃ x, (x = π'.1 ∨ x = π'.2) ∧ x ≠ π.1 ∧ x ≠ π.2 := by
               by_contra hcon
@@ -230,7 +230,7 @@ theorem sum_Qc_sq {m : ℕ} (hm : 4 ≤ m) (hmN : m ≤ n * n) :
             · tauto
             · rcases hx with h | h <;> simp [h]
           exact (cInc_anti h3 (hT4.trans hm) hmN).trans (by omega)
-      · rw [if_neg hmeet]
+      · rw [ite_eq_right hmeet]
         push Not at hmeet
         obtain ⟨m1, m2, m3, m4⟩ := hmeet
         have hc : ({π.1, π.2, π'.1, π'.2} : Graph n).card = 4 := by

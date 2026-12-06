@@ -44,7 +44,7 @@ theorem treeE_eq_Eb (s : ℝ) : ∀ (t : DTree V ℝ) (Q : Finset V), Fresh Q t 
     have e1 : Eb s (Q.erase τ) (fun U ↦ eval (fun σ ↦ decide (σ ∈ insert τ U)) (node τ t0 t1))
         = Eb s (Q.erase τ) (fun U ↦ eval (fun σ ↦ decide (σ ∈ U)) t1) := by
       refine Eb_congr s _ fun U _ ↦ ?_
-      simp only [eval, mem_insert, true_or, decide_true, if_true]
+      simp only [eval, mem_insert, true_or, decide_true, ite_true]
       refine eval_congr_fresh ht.2.2 fun σ hσ ↦ ?_
       have : σ ≠ τ := (mem_erase.1 hσ).1
       simp [this]
@@ -52,7 +52,7 @@ theorem treeE_eq_Eb (s : ℝ) : ∀ (t : DTree V ℝ) (Q : Finset V), Fresh Q t 
         = Eb s (Q.erase τ) (fun U ↦ eval (fun σ ↦ decide (σ ∈ U)) t0) := by
       refine Eb_congr s _ fun U hU ↦ ?_
       have : τ ∉ U := fun h ↦ (mem_erase.1 (hU h)).1 rfl
-      simp only [eval, this, decide_false, Bool.false_eq_true, if_false]
+      simp only [eval, this, decide_false, Bool.false_eq_true, ite_false]
     rw [e1, e0]
     ring
 

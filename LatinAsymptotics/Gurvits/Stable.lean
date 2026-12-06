@@ -32,8 +32,9 @@ theorem eval_slice (p : MvPolynomial (Fin (m + 1)) ℝ) (y : Fin m → ℂ) (t :
   | C a => simp [finSuccEquiv_apply]
   | add p q hp hq => simp only [map_add, Polynomial.map_add, Polynomial.eval_add, hp, hq]
   | mul_X p i hp =>
-    rw [map_mul, Polynomial.map_mul, Polynomial.eval_mul, hp, map_mul]
-    congr 1
+    rw [map_mul (finSuccEquiv ℝ m), Polynomial.map_mul, Polynomial.eval_mul, hp,
+      map_mul (aeval (Fin.cons t y : Fin (m + 1) → ℂ))]
+    refine congrArg (aeval (Fin.cons t y : Fin (m + 1) → ℂ) p * ·) ?_
     refine Fin.cases ?_ (fun j ↦ ?_) i
     · simp [finSuccEquiv_X_zero]
     · simp [finSuccEquiv_X_succ]

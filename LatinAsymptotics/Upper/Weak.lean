@@ -265,15 +265,15 @@ theorem log_L_le_weak (hn : 0 < n) {C : ℝ} (hC : 0 ≤ C)
     have hx2 : 0 ≤ (9 + 3 * C) * Real.log n := mul_nonneg (by linarith) hlogn
     simp only [hG]
     by_cases hs : n - (k : ℕ) < 4
-    · have e1 : weakA1 n k = 0 := by unfold weakA1; rw [if_pos hs]
-      have e2 : weakA2 n k = 1 := by unfold weakA2; rw [if_pos hs]
+    · have e1 : weakA1 n k = 0 := by unfold weakA1; rw [ite_eq_left hs]
+      have e2 : weakA2 n k = 1 := by unfold weakA2; rw [ite_eq_left hs]
       rw [midCost_nbrGuess hn mid (weakA1 n) (weakA2 n) k rfl e1 e2, e1, e2]
       simp only [integral_same, sub_self, mul_zero, zero_mul, zero_div, zero_add, add_zero]
       have hle : (((n - k : ℕ) : ℕ) : ℝ) ≤ 4 := by exact_mod_cast hs.le
-      rw [if_pos hle]
+      rw [ite_eq_left hle]
       linarith
-    · have e1 : weakA1 n k = 1 - 1 / 2 / ((n - k : ℕ) : ℝ) := by unfold weakA1; rw [if_neg hs]
-      have e2 : weakA2 n k = 1 - 1 / 2 / ((n - k : ℕ) : ℝ) := by unfold weakA2; rw [if_neg hs]
+    · have e1 : weakA1 n k = 1 - 1 / 2 / ((n - k : ℕ) : ℝ) := by unfold weakA1; rw [ite_eq_right hs]
+      have e2 : weakA2 n k = 1 - 1 / 2 / ((n - k : ℕ) : ℝ) := by unfold weakA2; rw [ite_eq_right hs]
       rw [midCost_eq_zero mid _ _ k (e1.trans e2.symm), e1, e2, sub_sub_cancel, add_zero]
       have h := weakRow_le (n := n) (d := n - k) hC (not_lt.1 hs) (Nat.sub_le _ _)
       have hx3 : 0 ≤ (if (((n - k : ℕ) : ℕ) : ℝ) ≤ 4 then (n : ℝ) else 0) := by

@@ -1,4 +1,4 @@
-import FormalConjectures.ErdosProblems.«725»
+import Erdos725Def
 
 /-!
 # Second-order asymptotics of the number of Latin squares

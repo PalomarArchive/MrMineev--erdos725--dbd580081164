@@ -95,7 +95,7 @@ theorem mix_pb_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (Z O : Finset V) {L 
     have hr0 : r0 ≤ 0 := by
       refine h0.trans (le_of_eq ?_)
       unfold pb
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h ↦ hσL (List.mem_toFinset.1 (h hm))
     have a0 : (1 - s) * r0 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hs1' hr0
     by_cases hsub : Z \ O ⊆ (σ :: L).toFinset
@@ -106,14 +106,14 @@ theorem mix_pb_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (Z O : Finset V) {L 
         have := card_pos.2 ⟨σ, hm⟩; omega
       have a1 := mul_le_mul_of_nonneg_left hr1 hs0
       have : pb s Z (σ :: L) O = s * s ^ ((Z \ O).card - 1) := by
-        unfold pb; rw [if_pos hsub]
+        unfold pb; rw [ite_eq_left hsub]
         conv_lhs => rw [hc, pow_succ]
         rw [mul_comm]
       linarith
     · have hr1 : r1 ≤ 0 := by
         refine h1.trans (le_of_eq ?_)
         unfold pb
-        rw [if_neg]
+        rw [ite_eq_right]
         intro h
         apply hsub
         intro x hx
@@ -152,11 +152,11 @@ theorem reach_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (τ : V) : ∀ (L
     · simp only [reach]
       by_cases e : σ = τ
       · subst e
-        rw [if_pos rfl, reach_run_eq_zero s L _ hσL, reach_run_eq_zero s L _ hσL]
+        rw [ite_eq_left rfl, reach_run_eq_zero s L _ hσL, reach_run_eq_zero s L _ hσL]
         unfold pb
         rw [sdiff_eq_empty_iff_subset.2 hc]
         simp
-      · rw [if_neg e, zero_add]
+      · rw [ite_eq_right e, zero_add]
         exact mix_pb_le hs0 hs1 _ _ hσO hσL (reach_run_le hs0 hs1 τ L O hnd' hO0)
           (reach_run_le hs0 hs1 τ L _ hnd' hO1)
     · exact (reach_run_le hs0 hs1 τ L O hnd' hO0).trans (pb_le_cons hs0 _ _ _ _)
@@ -185,11 +185,11 @@ theorem reach1_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (τ : V) :
             · exact h1
             · exact absurd (hc h1) h2
           · rintro rfl; exact ⟨Or.inl rfl, hσO⟩
-        rw [if_pos rfl, reach1_run_eq_zero s L _ hσL, reach1_run_eq_zero s L _ hσL]
+        rw [ite_eq_left rfl, reach1_run_eq_zero s L _ hσL, reach1_run_eq_zero s L _ hσL]
         unfold pb
         rw [hset]
         simp
-      · rw [if_neg e, zero_add]
+      · rw [ite_eq_right e, zero_add]
         exact mix_pb_le hs0 hs1 _ _ hσO hσL (reach1_run_le hs0 hs1 τ L O hnd' hO0)
           (reach1_run_le hs0 hs1 τ L _ hnd' hO1)
     · exact (reach1_run_le hs0 hs1 τ L O hnd' hO0).trans (pb_le_cons hs0 _ _ _ _)
@@ -214,7 +214,7 @@ theorem hit_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (τ' τ : V) :
     · simp only [hit]
       by_cases e : σ = τ'
       · subst e
-        rw [if_pos rfl, hit_run_eq_zero s τ L _ hσL, hit_run_eq_zero s τ L _ hσL]
+        rw [ite_eq_left rfl, hit_run_eq_zero s τ L _ hσL, hit_run_eq_zero s τ L _ hσL]
         have h1 := reach1_run_le (Req := Req) hs0 hs1 τ L O hnd' hO0
         have h2 := reach_run_le (Req := Req) hs0 hs1 τ L (insert σ O) hnd' hO1
         have e1 : insert τ (Req τ) \ O = (Req τ ∪ Req σ ∪ {τ}) \ O := by
@@ -247,8 +247,8 @@ theorem hit_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (τ' τ : V) :
           unfold pb
           rw [e2, card_insert_of_notMem hn, List.toFinset_cons]
           by_cases hsub : Req τ \ insert σ O ⊆ L.toFinset
-          · rw [if_pos hsub, if_pos (insert_subset_insert _ hsub), pow_succ, mul_comm]
-          · rw [if_neg hsub, mul_zero]
+          · rw [ite_eq_left hsub, ite_eq_left (insert_subset_insert _ hsub), pow_succ, mul_comm]
+          · rw [ite_eq_right hsub, mul_zero]
             split_ifs
             · positivity
             · exact le_rfl
@@ -258,7 +258,7 @@ theorem hit_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (τ' τ : V) :
           have := pb_nonneg hs0 (insert τ (Req τ)) L O
           nlinarith
         linarith
-      · rw [if_neg e, zero_add]
+      · rw [ite_eq_right e, zero_add]
         have i0 := hit_run_le hs0 hs1 τ' τ L O hnd' hO0
         have i1 := hit_run_le hs0 hs1 τ' τ L _ hnd' hO1
         have b0 := mix_pb_le hs0 hs1 (Req τ ∪ Req τ' ∪ {τ'}) O hσO hσL
@@ -282,12 +282,12 @@ theorem eval_run (η : V → Bool) : ∀ (L : List V) (O : Finset V),
   | τ :: L, O => by
     simp only [run, runSet]
     by_cases hc : Req τ ⊆ O
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       simp only [eval]
       by_cases hη : η τ = true
-      · rw [if_pos hη, if_pos ⟨hc, hη⟩]; exact eval_run η L _
-      · rw [if_neg hη, if_neg fun h ↦ hη h.2]; exact eval_run η L _
-    · rw [if_neg hc, if_neg fun h ↦ hc h.1]; exact eval_run η L _
+      · rw [ite_eq_left hη, ite_eq_left ⟨hc, hη⟩]; exact eval_run η L _
+      · rw [ite_eq_right hη, ite_eq_right fun h ↦ hη h.2]; exact eval_run η L _
+    · rw [ite_eq_right hc, ite_eq_right fun h ↦ hc h.1]; exact eval_run η L _
 
 theorem subset_runSet (η : V → Bool) : ∀ (L : List V) (O : Finset V), O ⊆ runSet Req η L O
   | [], _ => Subset.rfl
@@ -338,7 +338,7 @@ theorem mem_runSet (η : V → Bool) : ∀ (L : List V) (O : Finset V),
         · exact subset_insert _ _
     simp only [runSet]
     by_cases hc : Req τ ⊆ O ∧ η τ = true
-    · rw [if_pos hc, mem_runSet η L _ hp' hs' x]
+    · rw [ite_eq_left hc, mem_runSet η L _ hp' hs' x]
       simp only [mem_insert, List.mem_cons]
       constructor
       · rintro ((rfl | h) | ⟨h1, h2, h3⟩)
@@ -349,7 +349,7 @@ theorem mem_runSet (η : V → Bool) : ∀ (L : List V) (O : Finset V),
         · exact Or.inl (Or.inr h)
         · exact Or.inl (Or.inl rfl)
         · exact Or.inr ⟨h1, h2, h3⟩
-    · rw [if_neg hc, mem_runSet η L _ hp' hs' x]
+    · rw [ite_eq_right hc, mem_runSet η L _ hp' hs' x]
       simp only [List.mem_cons]
       constructor
       · rintro (h | ⟨h1, h2, h3⟩)

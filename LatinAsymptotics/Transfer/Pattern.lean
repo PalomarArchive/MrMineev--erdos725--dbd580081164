@@ -158,7 +158,7 @@ theorem exists_exchange (P : Pattern K) {g : Fin K × Fin K}
     have hmem : s(x, y) ∈ H'.edgeSet := p.edges_subset_edgeSet hep
     have hnb : ¬ H'.IsBridge s(x, y) := fun hbr ↦
       (SimpleGraph.isBridge_iff_forall_cycle_notMem hmem).1 hbr p hp hep
-    have hconn := (P.conn.mono (le_sup_left : H ≤ H')).connected_delete_edge_of_not_isBridge hnb
+    have hconn := (P.conn.mono (le_sup_left : H ≤ H')).preconnected.connected_deleteEdges_of_not_isBridge hnb
     have hHxy : H.Adj x y := by
       rcases hmem with h | h
       · exact h

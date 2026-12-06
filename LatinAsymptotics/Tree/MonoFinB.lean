@@ -18,7 +18,7 @@ theorem tsum_planted_sum (κU κD : Measure E) [IsProbabilityMeasure κU] [IsPro
     (hF : Measurable fun p : E × ℝ≥0∞ ↦ F p.1 p.2) :
     ∑' k, poWe lam k * ∫⁻ z, ∫⁻ y, F z (∑ i, s (y i)) ∂iid κD k ∂κU
       = ∫⁻ z, ∫⁻ t, F z t ∂csum lam (κD.map s) ∂κU := by
-  have : IsProbabilityMeasure (κD.map s) := Measure.isProbabilityMeasure_map hs.aemeasurable
+  have : IsProbabilityMeasure (κD.map s) := (Measure.isProbabilityMeasure_map_iff hs.aemeasurable).2 inferInstance
   have hFz : ∀ z, Measurable (F z) := fun z ↦ hF.comp measurable_prodMk_left
   have e : ∀ k z, ∫⁻ y, F z (∑ i, s (y i)) ∂iid κD k = sumI (κD.map s) k (F z) := fun k z ↦
     (sumI_map κD hs k (hFz z)).symm
@@ -33,7 +33,7 @@ theorem tsum_planted_ind (κU κD : Measure E) [IsProbabilityMeasure κU] [IsPro
     ∑' k, poWe lam k * ∫⁻ z, ∫⁻ y, ∑ i : Fin k, ψ z (y i) (∑ l ∈ univ.erase i, s (y l))
         ∂iid κD k ∂κU
       = ENNReal.ofReal lam * ∫⁻ z, ∫⁻ m, ∫⁻ t, ψ z m t ∂csum lam (κD.map s) ∂κD ∂κU := by
-  have : IsProbabilityMeasure (κD.map s) := Measure.isProbabilityMeasure_map hs.aemeasurable
+  have : IsProbabilityMeasure (κD.map s) := (Measure.isProbabilityMeasure_map_iff hs.aemeasurable).2 inferInstance
   have := csum_prob h (κD.map s)
   have hA : ∀ k : ℕ, Measurable fun z ↦ ∫⁻ y, ∑ i : Fin k,
       ψ z (y i) (∑ l ∈ univ.erase i, s (y l)) ∂iid κD k := fun k ↦ by
@@ -134,7 +134,6 @@ theorem T4_cons : T4 (Fin.cons z y) Z
 
 end cons
 
-set_option maxHeartbeats 1600000 in
 /-- The planted-family inequality, summed over the Poisson number of kept children. -/
 theorem score_sum {κU κD : Measure (ℝ≥0∞ × ℝ≥0∞)} [IsProbabilityMeasure κU]
     [IsProbabilityMeasure κD] (hc : Consistent κU κD Prod.fst) (hU : ∀ᵐ z ∂κU, z.2 ≠ 0)
@@ -191,15 +190,27 @@ theorem score_sum {κU κD : Measure (ℝ≥0∞ × ℝ≥0∞)} [IsProbabilityM
         hf.comp ((measurable_pi_apply l).comp measurable_snd)
     have g3 : Measurable fun p : (ℝ≥0∞ × ℝ≥0∞) × (Fin k → ℝ≥0∞ × ℝ≥0∞) ↦
         F3 p.1 (∑ i, (p.2 i).1) :=
-      mF3.comp (measurable_fst.prodMk (hsumf univ Prod.fst measurable_fst))
+      by
+      have a := hsumf univ Prod.fst measurable_fst
+      have b := (measurable_fst (α := ℝ≥0∞ × ℝ≥0∞) (β := Fin k → ℝ≥0∞ × ℝ≥0∞)).prodMk a
+      exact mF3.comp b
     have g1 : Measurable fun p : (ℝ≥0∞ × ℝ≥0∞) × (Fin k → ℝ≥0∞ × ℝ≥0∞) ↦
         F1 p.1 (∑ i, (p.2 i).2) :=
-      mF1.comp (measurable_fst.prodMk (hsumf univ Prod.snd measurable_snd))
+      by
+      clear_value F1 F3 F4 ψ2 ψ4
+      have a := hsumf univ Prod.snd measurable_snd
+      have b := (measurable_fst (α := ℝ≥0∞ × ℝ≥0∞) (β := Fin k → ℝ≥0∞ × ℝ≥0∞)).prodMk a
+      exact mF1.comp b
     have g4 : Measurable fun p : (ℝ≥0∞ × ℝ≥0∞) × (Fin k → ℝ≥0∞ × ℝ≥0∞) ↦
         ∑ i : Fin k, ψ4 p.1 (p.2 i) (∑ l ∈ univ.erase i, (p.2 l).2) :=
-      Finset.measurable_sum _ fun i _ ↦ mψ4.comp (measurable_fst.prodMk
-        (((measurable_pi_apply i).comp measurable_snd).prodMk
-          (hsumf (univ.erase i) Prod.snd measurable_snd)))
+      by
+      clear_value F1 F3 F4 ψ2 ψ4
+      refine Finset.measurable_sum _ fun i _ ↦ ?_
+      have a := hsumf (univ.erase i) Prod.snd measurable_snd
+      have b : Measurable fun p : (ℝ≥0∞ × ℝ≥0∞) × (Fin k → ℝ≥0∞ × ℝ≥0∞) ↦ p.2 i :=
+        (measurable_pi_apply i).comp measurable_snd
+      have c := (measurable_fst (α := ℝ≥0∞ × ℝ≥0∞) (β := Fin k → ℝ≥0∞ × ℝ≥0∞)).prodMk (b.prodMk a)
+      exact mψ4.comp c
     have eL : ∀ z (y : Fin k → ℝ≥0∞ × ℝ≥0∞),
         ∫⁻ Z, (T3 (Fin.cons z y) + T4 (Fin.cons z y) Z) ∂ζ
           = F3 z (∑ i, (y i).1) + (∑ i : Fin k, ψ4 z (y i) (∑ l ∈ univ.erase i, (y l).2)
@@ -222,8 +233,8 @@ theorem score_sum {κU κD : Measure (ℝ≥0∞ × ℝ≥0∞)} [IsProbabilityM
     have R := lintegral2_add κU (iid κD k) g1 (fun p ↦
         ∑ i : Fin k, ψ2 p.1 (p.2 i) (∑ l ∈ univ.erase i, (p.2 l).1))
     exact L.ge.trans (hs'.trans R.le)
-  rw [← E1, ← E2, ← E3, ← E4, ← E5, ← ENNReal.tsum_add, ← ENNReal.tsum_add, ← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum fun k ↦ ?_
+  rw [← E1, ← E2, ← E3, ← E4, ← E5, ← tsum_add, ← tsum_add, ← tsum_add]
+  refine tsum_le_tsum fun k ↦ ?_
   rw [← mul_add, ← mul_add, ← mul_add]
   exact mul_le_mul_right (key k) _
 

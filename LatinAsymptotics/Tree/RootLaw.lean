@@ -106,11 +106,11 @@ theorem Eb_thinO (s : ℝ) {V : Finset ι} {x : ι} (hx : x ∈ V)
   rw [Eb_erase s hx, ← hL]
   congr 1
   · congr 1
-    exact Eb_congr s _ fun U _ ↦ by rw [if_pos (mem_insert_self x U)]
+    exact Eb_congr s _ fun U _ ↦ by rw [ite_eq_left (mem_insert_self x U)]
   · congr 1
     rw [← Eb_const s (V.erase x) (h none)]
     refine Eb_congr s _ fun U hU ↦ ?_
-    rw [if_neg fun hxU ↦ (mem_erase.1 (hU hxU)).1 rfl]
+    rw [ite_eq_right fun hxU ↦ (mem_erase.1 (hU hxU)).1 rfl]
 
 end
 
@@ -131,7 +131,7 @@ theorem filter_list {κ : Type*} [DecidableEq κ] (M : κ → ℝ≥0∞) (P : �
     have haS : a ∉ l.toFinset.filter P := by simp [ha]
     by_cases hP : P a
     · have e1 : (a :: l).toFinset.filter P = insert a (l.toFinset.filter P) := by
-        rw [List.toFinset_cons, filter_insert, if_pos hP]
+        rw [List.toFinset_cons, filter_insert, ite_eq_left hP]
       have e2 : ((a :: l).filterMap fun b ↦ if P b then some (M b) else none)
           = M a :: l.filterMap fun b ↦ if P b then some (M b) else none := by
         simp [hP]
@@ -148,7 +148,7 @@ theorem filter_list {κ : Type*} [DecidableEq κ] (M : κ → ℝ≥0∞) (P : �
         rw [erase_insert_of_ne (Ne.symm hba), sum_insert (fun h ↦ haS (mem_of_mem_erase h)),
           add_assoc]
     · have e1 : (a :: l).toFinset.filter P = l.toFinset.filter P := by
-        rw [List.toFinset_cons, filter_insert, if_neg hP]
+        rw [List.toFinset_cons, filter_insert, ite_eq_right hP]
       have e2 : ((a :: l).filterMap fun b ↦ if P b then some (M b) else none)
           = l.filterMap fun b ↦ if P b then some (M b) else none := by
         simp [hP]
@@ -182,8 +182,8 @@ theorem costT_eq (η : List I → Bool) (r m : ℕ) (ε : ℝ) :
   rw [hav, card_insert_of_notMem hoS, h1]
   by_cases hm : ((univ.erase o).toList.filterMap fun b ↦
       if η [o, b] = true then some ((msgT o η r).2 [b]) else none).length + 1 ≤ m
-  · rw [if_pos hm, if_pos hm, if_pos hm, sum_insert hoS, erase_insert hoS, h2, h4]
-  · rw [if_neg hm, if_neg hm]
+  · rw [ite_eq_left hm, ite_eq_left hm, ite_eq_left hm, sum_insert hoS, erase_insert hoS, h2, h4]
+  · rw [ite_eq_right hm, ite_eq_right hm]
 
 /-- **The tree cost as a functional of the message laws.** -/
 theorem treeCost_law {d : ℕ} (o : Fin d) {N r : ℕ} (hr : r + 2 ≤ 2 * N) (m : ℕ) (ε s : ℝ) :

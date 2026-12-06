@@ -27,7 +27,7 @@ theorem pathSwap_eq (hR : IsLatin R) {r : Fin m} {g : Fin n} (hr : R r c = g) :
     pathSwap c c' g R = swapOn (chainRows R c c' r) c c' R := by
   have h : ∃ r, R r c = g := ⟨r, hr⟩
   have h1 : h.choose = r := hR c (h.choose_spec.trans hr.symm)
-  simp only [pathSwap, dif_pos h, h1]
+  simp only [pathSwap, dite_eq_left h, h1]
 
 theorem pathSwap_inv (Z : PRect m n → Prop) (hZ : ∀ T R, Z (swapOn T c c' R) ↔ Z R)
     (g : Fin n) (R : PRect m n) : Z (pathSwap c c' g R) ↔ Z R := by

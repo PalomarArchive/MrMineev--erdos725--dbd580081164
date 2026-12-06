@@ -109,12 +109,13 @@ theorem q_fst {lam mu : ℝ} (h : 0 ≤ lam) (hm : 0 ≤ mu) : ∀ j,
         e2, lintegral_nuD_succ h j hf, ← e1, lintegral_map hF measurable_fst]
       simp
 
-theorem q_snd {lam mu : ℝ} (h : 0 ≤ lam) (hm : 0 ≤ mu) : ∀ j,
+theorem q_snd {lam mu : ℝ} (h : 0 ≤ lam) (hm : 0 ≤ mu) (j : ℕ) :
     (qU lam mu j).map Prod.snd = nuU (lam + mu) j
-      ∧ (qD lam mu j).map Prod.snd = nuD (lam + mu) j
-  | 0 => ⟨Measure.map_dirac' measurable_snd _, Measure.map_dirac' measurable_snd _⟩
-  | j + 1 => by
-    obtain ⟨e1, e2⟩ := q_snd h hm j
+      ∧ (qD lam mu j).map Prod.snd = nuD (lam + mu) j := by
+  induction j with
+  | zero => exact ⟨Measure.map_dirac' measurable_snd _, Measure.map_dirac' measurable_snd _⟩
+  | succ j ih =>
+    obtain ⟨e1, e2⟩ := ih
     obtain ⟨h1, h2⟩ := q_prob h hm j
     have := (nu_prob (add_nonneg h hm) j).2
     have := csum_prob hm (nuD (lam + mu) j)
@@ -132,7 +133,8 @@ theorem q_snd {lam mu : ℝ} (h : 0 ≤ lam) (hm : 0 ≤ mu) : ∀ j,
           (hf.comp (measurable_const.div (measurable_fst.add measurable_snd)))
           (fun k y z ↦ rfl),
         e2, lintegral_nuU_succ (lam + mu) j hf]
-      exact lintegral_csum_add h hm _ hf'
+      have key := lintegral_csum_add h hm (nuD (lam + mu) j) hf'
+      exact key
     · refine measure_ext_lintegral fun f hf ↦ ?_
       have hH : Measurable fun p : (ℝ≥0∞ × ℝ≥0∞) × ℝ≥0∞ × ℝ≥0∞ ↦
           f (ENNReal.ofReal (lam + mu) / (p.1.2 + (p.2.1 + p.2.2))) :=
@@ -152,7 +154,8 @@ theorem q_snd {lam mu : ℝ} (h : 0 ≤ lam) (hm : 0 ≤ mu) : ∀ j,
       refine lintegral_congr fun x ↦ ?_
       have hx : Measurable fun t : ℝ≥0∞ ↦ f (ENNReal.ofReal (lam + mu) / (x.2 + t)) :=
         hf.comp (measurable_const.div (measurable_const.add measurable_id))
-      exact lintegral_csum_add h hm _ hx
+      have key := lintegral_csum_add h hm (nuD (lam + mu) j) hx
+      exact key
 
 /-- Monotonicity in the rate: `V_φ` is non-increasing in `λ` for convex `φ`. -/
 theorem Vphi_anti {lam mu : ℝ} (h : 0 < lam) (hm : 0 ≤ mu) {φ φ' : ℝ → ℝ} (hφ : Measurable φ)

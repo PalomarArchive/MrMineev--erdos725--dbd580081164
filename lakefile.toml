@@ -6,9 +6,12 @@ autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
-name = "formal_conjectures"
-git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos725Def"
 
 [[lean_lib]]
 name = "LatinAsymptotics"

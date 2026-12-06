@@ -118,18 +118,18 @@ theorem badBound_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : List I �
       have h1 := (DTree.reach_run_le (Req := Req o) hs0 hs1 τ _ ∅ hnd hO).trans
         (DTree.pb_le_pow hs0 _ _ _)
       rw [sdiff_empty] at h1
-      simp only [e, if_true, collW, hne, ne_eq, not_false_eq_true, and_self]
+      simp only [e, ite_true, collW, hne, ne_eq, not_false_eq_true, and_self]
       have : (need o τ ∪ need o []).card - 1 = (Req o τ).card := by
         have : need o ([] : List I) = ∅ := rfl
         rw [this, union_empty, card_need_of_mem_Lset o hτ]; rfl
       rw [this]
       exact h1
-    · simp only [e, if_false]
+    · simp only [e, ite_false]
       exact collW_nonneg o hs0 φ _
   have hB : (∑ τ ∈ Lset N, if (fun c ↦ if c = φ [] then some true else none) (φ τ) = some false
       then DTree.reach1 s τ (DTree.run (Req o) (Llist o N) ∅) else 0) = 0 := by
     refine sum_eq_zero fun τ _ ↦ ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     simp only
     split_ifs <;> simp
   have hC : (∑ τ' ∈ Lset N, ∑ τ ∈ Lset N, if φ τ' = φ τ
@@ -139,7 +139,7 @@ theorem badBound_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : List I �
     refine sum_le_sum fun τ' hτ' ↦ sum_le_sum fun τ hτ ↦ ?_
     have hn := collW_nonneg o hs0 φ (τ', τ)
     by_cases e : φ τ' = φ τ
-    · rw [if_pos e]
+    · rw [ite_eq_left e]
       by_cases e2 : τ' = τ
       · rw [e2, DTree.hit_run_self s τ _ _ hnd]
         have := collW_nonneg o hs0 φ (τ, τ)
@@ -168,9 +168,9 @@ theorem badBound_run_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : List I �
           rw [hneed hτ', hneed hτ] at hy
           simp only [mem_erase, mem_union, mem_insert, mem_singleton] at hy ⊢
           tauto)
-        simp only [collW, ne_eq, e2, not_false_eq_true, e, and_self, if_true]
+        simp only [collW, ne_eq, e2, not_false_eq_true, e, and_self, ite_true]
         linarith
-    · rw [if_neg e]; linarith
+    · rw [ite_eq_right e]; linarith
   unfold DTree.badBound
   rw [hB, add_zero]
   have hdisj : Disjoint (Lset (I := I) N ×ˢ Lset N) (Lset (I := I) N ×ˢ ({[]} : Finset (List I))) := by

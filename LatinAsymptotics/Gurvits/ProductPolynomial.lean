@@ -87,7 +87,7 @@ theorem prodPoly_cap {A : Matrix (Fin n) (Fin n) ℝ} (hA : A ∈ doublyStochast
         refine prod_congr rfl fun j _ ↦ Real.rpow_sum_of_pos (hx j) _ _
     _ = ∏ i, ∏ j, x j ^ A i j := prod_comm
     _ ≤ ∏ i, ∑ j, A i j * x j := by
-        refine prod_le_prod (fun i _ ↦ prod_nonneg fun j _ ↦ Real.rpow_nonneg (hx j).le _) ?_
+        refine prod_le_prod₀ (fun i _ ↦ prod_nonneg fun j _ ↦ Real.rpow_nonneg (hx j).le _) ?_
         intro i _
         exact Real.geom_mean_le_arith_mean_weighted univ (fun j ↦ A i j) x
           (fun j _ ↦ nonneg_of_mem_doublyStochastic hA) (sum_row_of_mem_doublyStochastic hA i)

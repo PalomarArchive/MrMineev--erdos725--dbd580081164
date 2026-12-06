@@ -45,7 +45,7 @@ theorem sum_cnt_link_occ (J : ℕ) {c c' v s h : Fin n} (hc : J ≤ c.val) (hc' 
     rw [sum_comm, mul_sum]
     refine sum_congr rfl fun R hR ↦ ?_
     by_cases hl : Link R c c' s h
-    · simp only [hl, true_and, if_true, mul_one]
+    · simp only [hl, true_and, ite_true, mul_one]
       rw [← card_filter]
       exact card_filter_occ (mem_Om.mp hR).1 s
     · simp [hl]
@@ -60,19 +60,19 @@ theorem sum_cnt_link_occ (J : ℕ) {c c' v s h : Fin n} (hc : J ≤ c.val) (hc' 
     · subst h1
       have e : cnt (m := m) J (fun R ↦ Link R x c' s h ∧ Occ x s R) = T :=
         cnt_congr fun R _ ↦ ⟨fun a ↦ a.1, fun a ↦ ⟨a, a.occ_left⟩⟩
-      rw [e, if_pos rfl, if_neg hcc, if_neg (by omega), if_pos rfl]; omega
+      rw [e, ite_eq_left rfl, ite_eq_right hcc, ite_eq_right (by omega), ite_eq_left rfl]; omega
     · by_cases h2 : x = c'
       · subst h2
         have e : cnt (m := m) J (fun R ↦ Link R c x s h ∧ Occ x s R) = 0 := by
           rw [cnt_eq, card_eq_zero, filter_eq_empty_iff]
           exact fun R _ a ↦ a.1.not_occ a.2
-        rw [e, if_neg h1, if_pos rfl, if_neg (by omega), if_neg h1]; omega
-      · rw [if_neg h1, if_neg h2, if_neg h1]
+        rw [e, ite_eq_right h1, ite_eq_left rfl, ite_eq_right (by omega), ite_eq_right h1]; omega
+      · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h1]
         by_cases h3 : x.val < J
-        · rw [if_pos h3, hUM x h3]
-        · rw [if_neg h3, cnt_link_occ_free (by omega) hv h1 h2 hvc hvc']
+        · rw [ite_eq_left h3, hUM x h3]
+        · rw [ite_eq_right h3, cnt_link_occ_free (by omega) hv h1 h2 hvc hvc']
   have h1 := sum_congr rfl hterm
-  simp only [sum_add_distrib, sum_ite_eq', mem_univ, if_true] at h1
+  simp only [sum_add_distrib, sum_ite_eq', mem_univ, ite_true] at h1
   rw [hsum, sum_ite, sum_const, sum_const, smul_eq_mul, smul_eq_mul] at h1
   have hlt : (univ.filter fun g : Fin n ↦ g.val < J).card = J := by
     rw [Fin.card_filter_val_lt]

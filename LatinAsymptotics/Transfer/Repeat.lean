@@ -58,8 +58,8 @@ theorem posC_par_of_ne {b a : I} (p : List I) (hb : b ≠ o) :
     posC ρ u (par o (b :: a :: p)) = (ρ o).symm (ρ a (posC ρ u p)) := by
   rw [par_cons_cons]
   by_cases ha : a = o
-  · rw [if_pos (Or.inr ha), ha, Equiv.symm_apply_apply]
-  · rw [if_neg (by tauto)]; rfl
+  · rw [ite_eq_left (Or.inr ha), ha, Equiv.symm_apply_apply]
+  · rw [ite_eq_right (by tauto)]; rfl
 
 omit [DecidableEq C] in
 theorem wedge_eq (v : List I) : wedge ρ o u v = (posC ρ u (par o v), posC ρ u v) ∨
@@ -76,10 +76,10 @@ theorem wedge_late {b a : I} {p : List I} (hred : Red (b :: a :: p)) :
   · subst hb
     have hp : par b (b :: a :: p) = p := by simp [par]
     refine ⟨a, fun h ↦ hba h.symm, ?_⟩
-    simp only [List.head?_cons, if_true, hp]
+    simp only [List.head?_cons, ite_true, hp]
     simp [posC]
   · refine ⟨b, hb, ?_⟩
-    rw [if_neg (by simpa using hb)]
+    rw [ite_eq_right (by simpa using hb)]
     simp only [posC_par_of_ne ρ o u p hb]
     simp [posC]
 
@@ -126,7 +126,7 @@ theorem wedge_ne (hinj : ∀ c i j, ρ i c = ρ j c → i = j)
   unfold wedge at he
   simp only [List.head?_cons, Option.some.injEq] at he
   by_cases hb : b = o <;> by_cases hb' : b' = o
-  · rw [if_pos hb, if_pos hb'] at he
+  · rw [ite_eq_left hb, ite_eq_left hb'] at he
     have e1 : par o (b :: a :: p) = p := by simp [par, hb]
     have e1' : par o (b' :: a' :: p') = p' := by simp [par, hb']
     rw [e1] at hpar
@@ -141,7 +141,7 @@ theorem wedge_ne (hinj : ∀ c i j, ρ i c = ρ j c → i = j)
     subst this
     rw [hb, ← hb'] at hl
     exact hl hw
-  · rw [if_pos hb, if_neg hb'] at he
+  · rw [ite_eq_left hb, ite_eq_right hb'] at he
     have e1 : par o (b :: a :: p) = p := by simp [par, hb]
     rw [e1] at hpar he
     obtain ⟨h1, h2⟩ := Prod.mk.inj he
@@ -155,7 +155,7 @@ theorem wedge_ne (hinj : ∀ c i j, ρ i c = ρ j c → i = j)
     have h5 : ρ b' (posC ρ u (b' :: a' :: p')) = ρ a' (posC ρ u p') := by simp [posC]
     rw [← h5] at h4
     exact (List.isChain_cons_cons.1 hra).1 (hinj _ _ _ h4).symm
-  · rw [if_neg hb, if_pos hb'] at he
+  · rw [ite_eq_right hb, ite_eq_left hb'] at he
     have e1' : par o (b' :: a' :: p') = p' := by simp [par, hb']
     rw [e1'] at hpw he
     obtain ⟨h1, h2⟩ := Prod.mk.inj he
@@ -172,7 +172,7 @@ theorem wedge_ne (hinj : ∀ c i j, ρ i c = ρ j c → i = j)
       have h3 : posC ρ u (b :: a' :: p') = (ρ b).symm (ρ a' (posC ρ u p')) := rfl
       rw [h3, Equiv.eq_symm_apply] at h1
       exact hba (hinj _ _ _ h1.symm).symm
-  · rw [if_neg hb, if_neg hb'] at he
+  · rw [ite_eq_right hb, ite_eq_right hb'] at he
     obtain ⟨h1, h2⟩ := Prod.mk.inj he
     have hp := hinjA hpw hpar h2
     have key : a' = a ∧ p' = p := by

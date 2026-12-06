@@ -53,7 +53,7 @@ theorem frullani_enn {x b : ℝ≥0∞} (hx : x ≠ 0) (hb : b ≠ ∞) :
   · simp [fru]
   have hxr : 0 < x.toReal := ENNReal.toReal_pos hx hx'
   have hne : b / x ≠ ∞ := ENNReal.div_ne_top hb hx
-  rw [elog, if_neg hne, ENNReal.toReal_div, ← frullani hxr ENNReal.toReal_nonneg]
+  rw [elog, ite_eq_right hne, ENNReal.toReal_div, ← frullani hxr ENNReal.toReal_nonneg]
   refine setLIntegral_congr_fun measurableSet_Ioi fun τ hτ ↦ ?_
   have hτ' : (0 : ℝ) < τ := hτ
   have h1 : Real.exp (-τ * b.toReal) ≤ 1 := Real.exp_le_one_iff.2 (by

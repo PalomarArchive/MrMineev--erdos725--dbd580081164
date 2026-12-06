@@ -65,8 +65,8 @@ theorem sum_swv (S : Fin (k + 1) × Fin n × Fin n) :
     show (if _ then _ else _) = (if _ then _ else _) - (if _ then _ else _)
     rw [sw_sw S Q]
     by_cases hc : Erdos725.IsLatinRectangle Q ∧ Erdos725.IsLatinRectangle (sw S Q)
-    · rw [if_pos hc, if_pos hc, if_pos hc.symm]
-    · rw [if_neg hc, if_neg hc, if_neg (fun h ↦ hc h.symm), sub_zero]
+    · rw [ite_eq_left hc, ite_eq_left hc, ite_eq_left hc.symm]
+    · rw [ite_eq_right hc, ite_eq_right hc, ite_eq_right (fun h ↦ hc h.symm), sub_zero]
   simp only [h, sum_sub_distrib]
   have : ∑ Q, F (sw S Q) = ∑ Q, F Q := e
   rw [this, sub_self]
@@ -81,8 +81,8 @@ theorem sum_rect_swv (S : Fin (k + 1) × Fin n × Fin n) :
   rw [← h]
   refine sum_congr rfl fun Q _ ↦ ?_
   by_cases hQ : Erdos725.IsLatinRectangle Q
-  · rw [if_pos hQ]
-  · rw [if_neg hQ, swv, if_neg (fun h ↦ hQ h.1)]
+  · rw [ite_eq_left hQ]
+  · rw [ite_eq_right hQ, swv, ite_eq_right (fun h ↦ hQ h.1)]
 
 /- ### One rectangle -/
 
@@ -175,11 +175,11 @@ theorem swv_ge (S : Fin (k + 1) × Fin n × Fin n) (hi : S.1 ≠ 0) :
   swap
   · have hD : S ∉ Dset Q := fun h ↦ hv ((mem_Dset Q).1 h).2.1
     have hsw : swv S Q.1 = 0 := by
-      rw [swv, if_neg (fun h : Erdos725.IsLatinRectangle Q.1 ∧
+      rw [swv, ite_eq_right (fun h : Erdos725.IsLatinRectangle Q.1 ∧
         Erdos725.IsLatinRectangle (sw S Q.1) ↦ hv h.2)]
-    rw [hsw, if_neg hD]
+    rw [hsw, ite_eq_right hD]
     split_ifs <;> nlinarith
-  have hsw : swv S Q.1 = swWt Q.1 - swWt (sw S Q.1) := by rw [swv, if_pos ⟨Q.2, hv⟩]
+  have hsw : swv S Q.1 = swWt Q.1 - swWt (sw S Q.1) := by rw [swv, ite_eq_left ⟨Q.2, hv⟩]
   rw [hsw]
   have hT := Tn_sw Q S hi
   have h4 := card_Pt_swap_le (tau Q S.1) S.2.1 S.2.2
@@ -201,12 +201,12 @@ theorem swv_ge (S : Fin (k + 1) × Fin n × Fin n) (hi : S.1 ≠ 0) :
       unfold swWt
       rw [← pow_succ]
       exact pow_le_pow_right₀ (by norm_num) (by omega)
-    rw [if_pos hD, if_neg hC]
+    rw [ite_eq_left hD, ite_eq_right hC]
     linarith
-  · rw [if_neg hD]
+  · rw [ite_eq_right hD]
     by_cases hC : S ∈ Cset Q
-    · rw [if_pos hC]; linarith
-    · rw [if_neg hC]
+    · rw [ite_eq_left hC]; linarith
+    · rw [ite_eq_right hC]
       have hC' : ¬ (tau Q S.1 (tau Q S.1 S.2.2) = S.2.1 ∨
           tau Q S.1 (tau Q S.1 S.2.1) = S.2.2) := fun h ↦ hC ((mem_Cset Q).2 ⟨hi, h⟩)
       rw [not_or] at hC'

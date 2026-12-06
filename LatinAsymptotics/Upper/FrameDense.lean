@@ -64,7 +64,7 @@ theorem log_L_le_frame_dense (hn : 0 < n) {C : ℝ}
   by_cases hk : D k
   · obtain ⟨ha1, hd⟩ := hD k hk
     have ha2 : a2 k = 1 := le_antisymm (h2 k) (ha1 ▸ h12 k)
-    rw [if_pos hk]
+    rw [ite_eq_left hk]
     have hc := hcyc k
     have hm : ∑ X : Rect n n, ∑ u, ∫ x in (a1 k)..(a2 k),
         (mid k (trunc X k k.2.le)).costAt (X.1 k) u x = 0 := by
@@ -77,7 +77,7 @@ theorem log_L_le_frame_dense (hn : 0 < n) {C : ℝ}
     unfold denseRow
     simp only [sub_self]
     linarith
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     unfold frameRow
     rw [add_mul, add_mul]
     refine add_le_add (add_le_add ?_ ?_) (hcyc k)

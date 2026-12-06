@@ -22,9 +22,9 @@ noncomputable def baseMap (lam : ℝ) (k : ℕ) (y : Fin k → ℝ≥0∞) : ℝ
   (1, ellMap lam k y)
 
 theorem measurable_pairMap (lam : ℝ) (k : ℕ) : Measurable (pairMap lam k) :=
-  ((measurable_ellMap lam k).comp (measurable_pi_lambda _ fun i ↦
+  ((measurable_ellMap lam k).comp (Measurable.of_eval fun i ↦
     measurable_fst.comp (measurable_pi_apply i))).prodMk
-  ((measurable_ellMap lam k).comp (measurable_pi_lambda _ fun i ↦
+  ((measurable_ellMap lam k).comp (Measurable.of_eval fun i ↦
     measurable_snd.comp (measurable_pi_apply i)))
 
 theorem measurable_baseMap (lam : ℝ) (k : ℕ) : Measurable (baseMap lam k) :=
@@ -78,7 +78,7 @@ theorem parentU_const {E E' : Type*} [MeasurableSpace E] [MeasurableSpace E'] {l
     parentU lam κ (fun _ _ ↦ c) = Measure.dirac c := by
   refine Measure.ext fun s hs ↦ ?_
   rw [parentU, Measure.sum_apply _ hs]
-  simp only [Measure.smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
+  simp only [smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
   rw [ENNReal.tsum_mul_right, poWe_tsum h, one_mul]
 
 theorem parentD_const {E E' : Type*} [MeasurableSpace E] [MeasurableSpace E'] {lam : ℝ}
@@ -86,7 +86,7 @@ theorem parentD_const {E E' : Type*} [MeasurableSpace E] [MeasurableSpace E'] {l
     (c : E') : parentD lam κU κD (fun _ _ ↦ c) = Measure.dirac c := by
   refine Measure.ext fun s hs ↦ ?_
   rw [parentD, Measure.sum_apply _ hs]
-  simp only [Measure.smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
+  simp only [smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
   rw [ENNReal.tsum_mul_right, poWe_tsum h, one_mul]
 
 theorem pi_snd {lam : ℝ} (h : 0 ≤ lam) : ∀ j,

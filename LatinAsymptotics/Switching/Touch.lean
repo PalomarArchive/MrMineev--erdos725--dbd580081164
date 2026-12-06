@@ -110,7 +110,7 @@ theorem sum_cnt_le {J : ℕ} (Z : PRect m n → Prop) (P : Fin n → PRect m n �
   rw [sum_comm, mul_sum]
   refine sum_le_sum fun R hR ↦ ?_
   by_cases hZ : Z R
-  · simp only [hZ, true_and, if_true, mul_one]
+  · simp only [hZ, true_and, ite_true, mul_one]
     rw [← card_filter]
     exact hk R hR
   · simp [hZ]

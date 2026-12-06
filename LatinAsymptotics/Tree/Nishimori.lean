@@ -156,13 +156,13 @@ theorem nishimori_core (κU κD : Measure E) [IsProbabilityMeasure κU] [IsProba
       simp only [G]
       by_cases h0 : ∑ i, L (y i) = 0
       · simp [h0]
-      · rw [if_neg h0, mul_one, mul_left_comm, ENNReal.mul_div_cancel h0 hy, mul_comm]
+      · rw [ite_eq_right h0, mul_one, mul_left_comm, ENNReal.mul_div_cancel h0 hy, mul_comm]
     rw [e2, e3, e4, e5]
     ring
   simp_rw [key]
   rw [tsum_eq_zero_add' (f := fun k ↦ poWe lam k
-    * ∫⁻ y, F k y * (if ∑ i, L (y i) = 0 then 0 else 1) ∂iid κD k) ENNReal.summable]
-  simp only [Finset.univ_eq_empty, Finset.sum_empty, if_true, mul_zero, lintegral_zero, zero_add]
+    * ∫⁻ y, F k y * (if ∑ i, L (y i) = 0 then 0 else 1) ∂iid κD k) CompleteLattice.summable]
+  simp only [Finset.univ_eq_empty, Finset.sum_empty, ite_true, mul_zero, lintegral_zero, zero_add]
   refine tsum_congr fun k ↦ ?_
   rw [← mul_assoc, ← mul_assoc, mul_assoc (poWe lam k), poWe_succ hlam]
 

@@ -94,9 +94,9 @@ theorem decompCount_eq_mass {G : Graph n} {a b x y : Fin n} (ha : (a, x) ∈ G) 
     intro i
     rw [card_eq_sum_row (filter_subset _ _) hb]
     simp_rw [key]
-    rw [← add_sum_erase univ _ (mem_univ i), if_pos rfl]
+    rw [← add_sum_erase univ _ (mem_univ i), ite_eq_left rfl]
     congr 1
-    rw [sum_congr rfl (fun j hj ↦ if_neg (ne_of_mem_erase hj).symm), sum_const,
+    rw [sum_congr rfl (fun j hj ↦ ite_eq_right (ne_of_mem_erase hj).symm), sum_const,
       card_erase_of_mem (mem_univ i), card_univ, Fintype.card_fin, smul_eq_mul]
     simp
   rw [decompCount, card_eq_sum_row (subset_refl _) ha, sum_congr rfl (fun i _ ↦ hrow i), sum_const,
@@ -142,16 +142,16 @@ theorem mass_evB_typeI (k : ℕ) (G : Graph n) (a b x y : Fin n) :
     rintro σ τ ⟨⟨h1, h2⟩, hT⟩ hcf
     have hT' : ¬ (τ⁻¹ * σ).SameCycle b a := fun h ↦ hT (Perm.sameCycle_comm.mp h)
     refine ⟨⟨⟨?_, ?_⟩, ?_⟩, cflip_isConfig hcf b, (cflip_rest G σ τ b).symm⟩
-    · rw [cflip_fst_apply, if_neg hT']; exact h1
-    · rw [cflip_fst_apply, if_pos Perm.SameCycle.rfl]; exact h2
+    · rw [cflip_fst_apply, ite_eq_right hT']; exact h1
+    · rw [cflip_fst_apply, ite_eq_left Perm.SameCycle.rfl]; exact h2
     · rwa [typeII_cflip_right]
   · refine mass_le_mass (fun ω ↦ cflip b ω.1 ω.2) (fun ω ↦ cflip b ω.1 ω.2)
       (fun σ τ _ _ ↦ cflip_cflip b σ τ) ?_
     rintro σ τ ⟨⟨h1, h2⟩, hT⟩ hcf
     have hT' : ¬ (τ⁻¹ * σ).SameCycle b a := fun h ↦ hT (Perm.sameCycle_comm.mp h)
     refine ⟨⟨⟨?_, ?_⟩, ?_⟩, cflip_isConfig hcf b, (cflip_rest G σ τ b).symm⟩
-    · rw [cflip_fst_apply, if_neg hT']; exact h1
-    · rw [cflip_snd_apply, if_pos Perm.SameCycle.rfl]; exact h2
+    · rw [cflip_fst_apply, ite_eq_right hT']; exact h1
+    · rw [cflip_snd_apply, ite_eq_left Perm.SameCycle.rfl]; exact h2
     · rwa [typeII_cflip_right]
 
 /-- `wt(ℬ) = u + w`. -/
@@ -303,19 +303,19 @@ theorem pflip_spec {G : Graph n} {a b x y : Fin n} (hs : Switchable G a b x y)
     simp only [Perm.mul_apply]
     rw [cflip_snd_apply, Perm.mul_apply, swap_apply_self]
   have ha1 : σ' a = y := by
-    rw [hσ', if_pos Perm.SameCycle.rfl, swap_apply_left, hB2]
+    rw [hσ', ite_eq_left Perm.SameCycle.rfl, swap_apply_left, hB2]
   have ha2 : τ' a = τ a := by
-    rw [hτ', swap_apply_left, if_neg hCb]
+    rw [hτ', swap_apply_left, ite_eq_right hCb]
   have hb1 : σ' b = σ b := by
-    rw [hσ', if_neg hCb]
+    rw [hσ', ite_eq_right hCb]
   have hb2 : τ' b = x := by
-    rw [hτ', swap_apply_right, if_pos Perm.SameCycle.rfl, hB1]
+    rw [hτ', swap_apply_right, ite_eq_left Perm.SameCycle.rfl, hB1]
   have hoth : ∀ c, c ≠ a → c ≠ b → (σ' c = τ c ∧ τ' c = σ c) ∨ (σ' c = σ c ∧ τ' c = τ c) := by
     intro c hc hc'
     rw [hσ', hτ', swap_apply_of_ne_of_ne hc hc']
     by_cases hC : ζ'.SameCycle a c
-    · rw [if_pos hC, if_pos hC]; exact Or.inl ⟨rfl, rfl⟩
-    · rw [if_neg hC, if_neg hC]; exact Or.inr ⟨rfl, rfl⟩
+    · rw [ite_eq_left hC, ite_eq_left hC]; exact Or.inl ⟨rfl, rfl⟩
+    · rw [ite_eq_right hC, ite_eq_right hC]; exact Or.inr ⟨rfl, rfl⟩
   have hτa : τ a ≠ x := fun e ↦ hcf.ne a (hB1.trans e.symm)
   have hσb : σ b ≠ y := fun e ↦ hcf.ne b (e.trans hB2.symm)
   have hτa' : τ a ≠ y := fun e ↦ h3 (e ▸ hcf.snd a)

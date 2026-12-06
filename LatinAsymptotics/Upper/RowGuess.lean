@@ -78,7 +78,7 @@ theorem BGraph.rowGuess_cost (G : BGraph C S) {σ : C → S} (hσ : Function.Inj
   have hZ : 0 < G.Z u B σ := by
     refine lt_of_lt_of_le (inv_pos.2 hM') ?_
     exact single_le_sum (f := fun w ↦ (G.unrev B w : ℝ)⁻¹) (fun w _ ↦ by positivity) hmem
-  have hρ : G.rowGuess.ρ u B σ (σ u) = (G.unrev B (σ u) : ℝ)⁻¹ / G.Z u B σ := if_pos hmem
+  have hρ : G.rowGuess.ρ u B σ (σ u) = (G.unrev B (σ u) : ℝ)⁻¹ / G.Z u B σ := ite_eq_left hmem
   rw [hρ]
   refine ⟨div_pos (inv_pos.2 hM') hZ, ?_⟩
   rw [Real.log_div (inv_pos.2 hM').ne' hZ.ne', Real.log_inv]

@@ -96,7 +96,7 @@ theorem cnt_link_step (J : ℕ) (hJ : J < n) {c c' s h : Fin n} (hc : J + 1 ≤ 
           (fun e ↦ h2 e.symm))
     have h1 := sum_le_sum hsum
     rw [sum_ite, sum_const, sum_const, smul_eq_mul, smul_eq_mul, sum_add_distrib,
-      sum_ite_eq' univ s, if_pos (mem_univ _), sum_cnt_link] at h1
+      sum_ite_eq' univ s, ite_eq_left (mem_univ _), sum_cnt_link] at h1
     have hlt : (univ.filter fun g : Fin n ↦ g.val < J + 1).card = J + 1 := by
       rw [Fin.card_filter_val_lt]; omega
     have hge : (univ.filter fun g : Fin n ↦ ¬ g.val < J + 1).card = n - (J + 1) := by

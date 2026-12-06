@@ -85,7 +85,7 @@ theorem sum_cnt_overlap (J : ℕ) {c c' s : Fin n} (hc : J ≤ c.val) (hc' : J �
     rw [sum_comm, mul_sum]
     refine sum_congr rfl fun R hR ↦ ?_
     by_cases h : Occ c s R
-    · simp only [h, true_and, if_true, mul_one]
+    · simp only [h, true_and, ite_true, mul_one]
       rw [← card_filter]
       exact card_filter_occ (mem_Om.mp hR).1 s
     · simp [h]
@@ -104,7 +104,7 @@ theorem sum_cnt_overlap (J : ℕ) {c c' s : Fin n} (hc : J ≤ c.val) (hc' : J �
     · rw [hPM v h2]
     · rw [cnt_overlap_free (by omega) hc' h1 hcc.symm]
   have h1 := sum_congr rfl hterm
-  simp only [sum_add_distrib, sum_ite_eq', mem_univ, if_true] at h1
+  simp only [sum_add_distrib, sum_ite_eq', mem_univ, ite_true] at h1
   rw [hsum, sum_ite, sum_const, sum_const, smul_eq_mul, smul_eq_mul] at h1
   have hlt : (univ.filter fun g : Fin n ↦ g.val < J).card = J := by
     rw [Fin.card_filter_val_lt]

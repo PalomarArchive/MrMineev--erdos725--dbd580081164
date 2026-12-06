@@ -56,7 +56,7 @@ theorem Eb_eval_eq_graphE (x : ℝ) (φ : W → C) : ∀ (t : DTree W ℝ) (h : 
       rw [← Eb_eval_eq_graphE x φ t0 _ _ h0, ← Eb_eval_eq_graphE x φ t1 _ _ h1]
       congr 2
       · refine Eb_congr x _ fun U hU ↦ ?_
-        rw [if_neg (by simp)]
+        rw [ite_eq_right (by simp)]
         congr 1
         funext τ'
         by_cases e : φ τ' = φ τ
@@ -64,7 +64,7 @@ theorem Eb_eval_eq_graphE (x : ℝ) (φ : W → C) : ∀ (t : DTree W ℝ) (h : 
         · simp [e]
       · refine Eb_congr x _ fun U hU ↦ ?_
         have hU' : φ τ ∉ U := fun h' ↦ (mem_erase.1 (hU h')).1 rfl
-        rw [if_pos (by simp [hU', hh])]
+        rw [ite_eq_left (by simp [hU', hh])]
         congr 1
         funext τ'
         by_cases e : φ τ' = φ τ
@@ -72,12 +72,12 @@ theorem Eb_eval_eq_graphE (x : ℝ) (φ : W → C) : ∀ (t : DTree W ℝ) (h : 
         · simp [Function.update_of_ne e]
     · rw [graphE_node_false t0 t1 hh, ← Eb_eval_eq_graphE x φ t0 h V hV]
       refine Eb_congr x _ fun U _ ↦ ?_
-      rw [if_neg (by simp [hh])]
+      rw [ite_eq_right (by simp [hh])]
     · rw [graphE_node_true t0 t1 hh, ← Eb_eval_eq_graphE x φ t1 h V hV]
       refine Eb_congr x _ fun U hU ↦ ?_
       have hU' : φ τ ∉ U := fun h' ↦ by
         have := (hV _).2 (hU h'); rw [hh] at this; exact absurd this (by simp)
-      rw [if_pos (by simp [hU', hh])]
+      rw [ite_eq_left (by simp [hU', hh])]
 
 /-- The graph model for the column `u`: the other columns are revealed with probability `x`. -/
 theorem Eb_eval_root [Fintype C] (x : ℝ) (φ : W → C) (u : C) (t : DTree W ℝ) :

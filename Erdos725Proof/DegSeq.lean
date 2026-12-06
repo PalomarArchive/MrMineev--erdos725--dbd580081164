@@ -74,9 +74,9 @@ theorem colDeg_insert {G : Graph n} {a v : Fin n} (h : (a, v) ∉ G) :
   simp only [colDeg, colCells, Pi.add_apply]
   by_cases hc : a = c
   · subst hc
-    rw [filter_insert, if_pos rfl, card_insert_of_notMem (by simp [h])]
+    rw [filter_insert, ite_eq_left rfl, card_insert_of_notMem (by simp [h])]
     simp
-  · rw [filter_insert, if_neg hc, Pi.single_eq_of_ne' hc]
+  · rw [filter_insert, ite_eq_right hc, Pi.single_eq_of_ne' hc]
     simp
 
 theorem symDeg_insert {G : Graph n} {a v : Fin n} (h : (a, v) ∉ G) :
@@ -86,9 +86,9 @@ theorem symDeg_insert {G : Graph n} {a v : Fin n} (h : (a, v) ∉ G) :
   simp only [symDeg, symCells, Pi.add_apply]
   by_cases hc : v = c
   · subst hc
-    rw [filter_insert, if_pos rfl, card_insert_of_notMem (by simp [h])]
+    rw [filter_insert, ite_eq_left rfl, card_insert_of_notMem (by simp [h])]
     simp
-  · rw [filter_insert, if_neg hc, Pi.single_eq_of_ne' hc]
+  · rw [filter_insert, ite_eq_right hc, Pi.single_eq_of_ne' hc]
     simp
 
 /-- `G` has column degrees `s` and symbol degrees `t`. -/

@@ -160,18 +160,18 @@ theorem buildFun_injective {H : Graph n} (hH : IsMatching H)
   classical
   rintro (c | i) (c' | i') h
   · by_cases hc : CoversCol H c <;> by_cases hc' : CoversCol H c' <;>
-      simp only [buildFun, dif_pos, dif_neg, hc, hc', not_false_eq_true, Sum.inl.injEq,
+      simp only [buildFun, dite_eq_left, dite_eq_right, hc, hc', not_false_eq_true, Sum.inl.injEq,
         Sum.inr.injEq, reduceCtorEq] at h
     · have := hH.2 (mem_coe.mpr hc.choose_spec.1) (mem_coe.mpr hc'.choose_spec.1) h
       rw [← hc.choose_spec.2, ← hc'.choose_spec.2, this]
     · have := h1 h
       simpa using this
   · by_cases hc : CoversCol H c <;>
-      simp only [buildFun, dif_pos, dif_neg, hc, not_false_eq_true, Sum.inl.injEq,
+      simp only [buildFun, dite_eq_left, dite_eq_right, hc, not_false_eq_true, Sum.inl.injEq,
         reduceCtorEq] at h
     exact ((e2 i').2 ⟨_, hc.choose_spec.1, h⟩).elim
   · by_cases hc : CoversCol H c' <;>
-      simp only [buildFun, dif_pos, dif_neg, hc, not_false_eq_true, Sum.inl.injEq,
+      simp only [buildFun, dite_eq_left, dite_eq_right, hc, not_false_eq_true, Sum.inl.injEq,
         reduceCtorEq] at h
     exact ((e2 i).2 ⟨_, hc.choose_spec.1, h.symm⟩).elim
   · simp only [buildFun, Sum.inl.injEq] at h
@@ -190,7 +190,7 @@ theorem build_adm {G H : Graph n} (hHG : H ⊆ G) (hH : IsMatching H)
   classical
   refine ⟨fun c s h ↦ ?_, fun i j h ↦ ?_⟩
   · by_cases hc : CoversCol H c <;>
-      simp only [build, Equiv.ofBijective_apply, buildFun, dif_pos, dif_neg, hc,
+      simp only [build, Equiv.ofBijective_apply, buildFun, dite_eq_left, dite_eq_right, hc,
         not_false_eq_true, Sum.inl.injEq, reduceCtorEq] at h
     have h3 : hc.choose = (c, s) := Prod.ext hc.choose_spec.2 h
     exact hHG (h3 ▸ hc.choose_spec.1)
@@ -205,7 +205,7 @@ theorem proj_build {H : Graph n} (hH : IsMatching H)
   constructor
   · intro h
     by_cases hc : CoversCol H c <;>
-      simp only [build, Equiv.ofBijective_apply, buildFun, dif_pos, dif_neg, hc,
+      simp only [build, Equiv.ofBijective_apply, buildFun, dite_eq_left, dite_eq_right, hc,
         not_false_eq_true, Sum.inl.injEq, reduceCtorEq] at h
     have h3 : hc.choose = (c, s) := Prod.ext hc.choose_spec.2 h
     exact h3 ▸ hc.choose_spec.1
@@ -222,7 +222,7 @@ theorem build_injective {H : Graph n} (hH : IsMatching H) :
   have h1 : e1 = e1' := by
     ext ⟨c, hc⟩
     have := congrArg (fun π : Equiv.Perm (Fin n ⊕ Fin u) ↦ π (.inl c)) h
-    simp only [build, Equiv.ofBijective_apply, buildFun, hc, dif_neg, not_false_eq_true,
+    simp only [build, Equiv.ofBijective_apply, buildFun, hc, dite_eq_right, not_false_eq_true,
       Sum.inr.injEq] at this
     rw [this]
   have h2 : e2 = e2' := by

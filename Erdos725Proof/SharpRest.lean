@@ -45,7 +45,7 @@ theorem ShD.nodup_map {α : Type*} {ζ : Perm α} {a b : α} {j : ℕ} (hD : ShD
   rintro ⟨i, β⟩ hi ⟨i', β'⟩ hi' e
   have h1 : i ≤ j := hj _ hi
   have h2 : i' ≤ j := hj _ hi'
-  cases β <;> cases β' <;> simp only [cond_true, cond_false] at e
+  cases β <;> cases β' <;> simp only [Bool.cond_true, Bool.cond_false] at e
   · by_contra hne
     exact hD.ne_bb h1 h2 (fun h ↦ hne (by rw [h])) e
   · exact absurd e.symm (hD.ne_ab h2 h1)

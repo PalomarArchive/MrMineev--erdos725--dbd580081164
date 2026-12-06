@@ -80,7 +80,6 @@ theorem rJ_rec {J : ℕ} (hJ : J + 1 < n) (hm0 : 0 < m) (hm : m < n) :
   rw [abar_rec hn3 hJ hm]
   unfold wJ tp rho taub cardOm
   field_simp
-  try ring
 
 /-- **Lemma `lem:tau`, ungrouped (T)-form.** For `J ≤ n − 3`,
 `n·(n−1)²·tp_{J+1} = md + (J+1)·(−d·tp_J + n·up_J − n(n−1)·dp_J)/ā_J`. -/
@@ -382,7 +381,6 @@ theorem dp_zero (hm : m < n) :
         / ((Om m n 0).card : ℝ) := by
     unfold dp tp vp vq wp up cardOm
     field_simp
-    try ring
   rw [← sub_eq_zero, e, div_eq_zero_iff]
   left
   unfold cW cU cV cV' cT

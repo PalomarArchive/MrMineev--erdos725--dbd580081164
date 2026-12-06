@@ -48,13 +48,13 @@ theorem pow_le_rowBound (n d : ℕ) :
     ((d : ℝ) * Real.exp (-1)) ^ n ≤ LatinAsymptotics.rowBound n d := by
   unfold LatinAsymptotics.rowBound
   calc ((d : ℝ) * Real.exp (-1)) ^ n = ∏ _i : Fin n, ((d : ℝ) * Real.exp (-1)) := by simp
-    _ ≤ _ := prod_le_prod (fun _ _ ↦ by positivity) fun i _ ↦
+    _ ≤ _ := prod_le_prod₀ (fun _ _ ↦ by positivity) fun i _ ↦
         mul_le_mul_of_nonneg_left (exp_neg_one_le_gurvitsG _) (by positivity)
 
 /-- `L(m, n) ≥ ∏_{k < m} ((n - k)/e)^n`. -/
 theorem prod_le_L (n m : ℕ) (hm : m ≤ n) :
     ∏ k ∈ range m, (((n - k : ℕ) : ℝ) * Real.exp (-1)) ^ n ≤ (Erdos725.L m n : ℝ) :=
-  (prod_le_prod (fun _ _ ↦ by positivity) fun _ _ ↦ pow_le_rowBound _ _).trans
+  (prod_le_prod₀ (fun _ _ ↦ by positivity) fun _ _ ↦ pow_le_rowBound _ _).trans
     (LatinAsymptotics.L_ge_prod_aux n m hm)
 
 theorem sum_log_succ (m : ℕ) :

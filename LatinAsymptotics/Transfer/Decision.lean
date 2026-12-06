@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Decision trees: comparison of a pulled-back Bernoulli field with an independent one
@@ -273,7 +273,7 @@ theorem bad_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : V → C) (Q : Fin
           = ∑ τ' ∈ Q, if σ = τ' then ∑ τ ∈ Q, (if φ τ' = φ τ then
               (1 - s) * reach1 s τ t0 + s * reach s τ t1 else 0) else 0 := by
         rw [Finset.sum_ite_eq Q σ]
-        simp only [hσQ, if_true]
+        simp only [hσQ, ite_true]
         rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun τ _ ↦ ?_
         split_ifs <;> simp
@@ -281,13 +281,13 @@ theorem bad_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : V → C) (Q : Fin
       refine Finset.sum_congr rfl fun τ' _ ↦ ?_
       rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       by_cases hσ : σ = τ'
-      · rw [if_pos hσ, ← Finset.sum_add_distrib]
+      · rw [ite_eq_left hσ, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun τ _ ↦ ?_
-        simp only [hit, if_pos hσ]
+        simp only [hit, ite_eq_left hσ]
         split_ifs <;> simp
-      · rw [if_neg hσ, zero_add]
+      · rw [ite_eq_right hσ, zero_add]
         refine Finset.sum_congr rfl fun τ _ ↦ ?_
-        simp only [hit, if_neg hσ]
+        simp only [hit, ite_eq_right hσ]
         split_ifs <;> simp
     simp only [badBound, bad]
     rw [eA, eB, eC]
@@ -296,7 +296,7 @@ theorem bad_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : V → C) (Q : Fin
     have nR : 0 ≤ ∑ τ ∈ Q, (if φ σ = φ τ then reach s τ t1 else 0) :=
       Finset.sum_nonneg fun τ _ ↦ by split_ifs; exacts [reach_nonneg hs0 hs1 τ t1, le_rfl]
     rcases hh : h (φ σ) with _ | _ | _
-    · simp only [reduceCtorEq, if_false, zero_add]
+    · simp only [reduceCtorEq, ite_false, zero_add]
       -- the updated histories
       have u0 := i0 (Function.update h (φ σ) (some false))
       have u1 := i1 (Function.update h (φ σ) (some true))
@@ -334,7 +334,7 @@ theorem bad_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : V → C) (Q : Fin
       have := mul_le_mul_of_nonneg_left u0 hs1'
       have := mul_le_mul_of_nonneg_left u1 hs0
       linarith
-    · simp only [reduceCtorEq, if_false, if_true, zero_add, Option.some.injEq]
+    · simp only [reduceCtorEq, ite_false, ite_true, zero_add, Option.some.injEq]
       have u0 := i0 h
       simp only [badBound] at u0
       have := mul_le_mul_of_nonneg_left u0 hs1'
@@ -344,7 +344,7 @@ theorem bad_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (φ : V → C) (Q : Fin
       have := mul_nonneg hs1' nR1
       have := mul_nonneg hs0 nR
       linarith
-    · simp only [if_true, Option.some.injEq, Bool.true_eq_false, if_false, zero_add]
+    · simp only [ite_true, Option.some.injEq, Bool.true_eq_false, ite_false, zero_add]
       have := mul_nonneg hs1' (nA h t0)
       have := mul_nonneg hs0 (nA h t1)
       have := mul_nonneg hs1' (nB h t0)

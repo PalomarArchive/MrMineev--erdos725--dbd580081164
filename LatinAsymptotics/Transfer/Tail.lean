@@ -31,10 +31,10 @@ theorem leaf_split (r m : ℕ) (ε : ℝ) (O : Finset (List I)) :
       = leafMain o r m ε O + leafTail o m O := by
   unfold leafMain leafTail
   by_cases h : availCard o O ≤ m
-  · rw [if_pos h, if_pos h, add_zero]
-  · rw [if_neg h, if_neg h, zero_add]
+  · rw [ite_eq_left h, ite_eq_left h, add_zero]
+  · rw [ite_eq_right h, ite_eq_right h, zero_add]
     have h' : ¬ (availT o fun τ ↦ decide (τ ∈ O)).card ≤ m := h
-    rw [guessT, if_neg h', one_div, Real.log_inv, neg_neg]
+    rw [guessT, ite_eq_right h', one_div, Real.log_inv, neg_neg]
     rfl
 
 theorem availCard_pos (O : Finset (List I)) : 0 < availCard o O :=
@@ -62,7 +62,7 @@ theorem leafMain_bdd (r : ℕ) {m : ℕ} (hm : 0 < m) {ε : ℝ} (hε0 : 0 < ε)
     0 ≤ leafMain o r m ε O ∧ leafMain o r m ε O ≤ Real.log (m / ε) := by
   unfold leafMain
   by_cases h : availCard o O ≤ m
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     set η : List I → Bool := fun τ ↦ decide (τ ∈ O) with hη
     have hA : 0 < (availT o η).card := availCard_pos o O
     have hA' : (1 : ℝ) ≤ (availT o η).card := by exact_mod_cast hA
@@ -73,7 +73,7 @@ theorem leafMain_bdd (r : ℕ) {m : ℕ} (hm : 0 < m) {ε : ℝ} (hε0 : 0 < ε)
     have hg : guessT o η r m ε = (1 - ε) * ((cavWT o η r o).toReal
         / max 1 (∑ b ∈ availT o η, (cavWT o η r b).toReal)) + ε / (availT o η).card := by
       have h' : (availT o η).card ≤ m := h
-      rw [guessT, if_pos h']
+      rw [guessT, ite_eq_left h']
     have ho : o ∈ availT o η := by simp [availT]
     have hw : (cavWT o η r o).toReal ≤ ∑ b ∈ availT o η, (cavWT o η r b).toReal :=
       single_le_sum (f := fun b ↦ (cavWT o η r b).toReal)
@@ -103,7 +103,7 @@ theorem leafMain_bdd (r : ℕ) {m : ℕ} (hm : 0 < m) {ε : ℝ} (hε0 : 0 < ε)
     have h4 : Real.log (ε / m) = -Real.log (m / ε) := by
       rw [← Real.log_inv, inv_div]
     linarith
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     push Not at h
     refine ⟨le_rfl, Real.log_nonneg ?_⟩
     have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm

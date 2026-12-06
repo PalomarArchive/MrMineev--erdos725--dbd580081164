@@ -50,7 +50,7 @@ theorem wt_rel {a : ι → ℝ≥0∞} {i0 : ι} (hfin : ∀ i, i ≠ i0 → a i
         = (1 - wt a i0 i) * elog (wt a i0 i / (1 - wt a i0 i)) := by
   have hs : ∑ l ∈ univ.erase i, a l + a i = ∑ l, a l := sum_erase_add univ a (mem_univ i)
   by_cases h : 0 < ∑ l, a l ∧ ∑ l, a l < ∞
-  · have e1 : wt a i0 i = a i / ∑ l, a l := by unfold wt; rw [if_pos h]
+  · have e1 : wt a i0 i = a i / ∑ l, a l := by unfold wt; rw [ite_eq_left h]
     have e2 : 1 - wt a i0 i = (∑ l ∈ univ.erase i, a l) / ∑ l, a l := by
       symm
       refine ENNReal.eq_sub_of_add_eq ?_ ?_
@@ -60,13 +60,13 @@ theorem wt_rel {a : ι → ℝ≥0∞} {i0 : ι} (hfin : ∀ i, i ≠ i0 → a i
       · rw [e1, ENNReal.div_add_div_same, hs, ENNReal.div_self h.1.ne' h.2.ne]
     rw [e2, e1, div_div_cancel' h.1.ne' h.2.ne, div_div_cancel' h.1.ne' h.2.ne]
     exact ⟨rfl, rfl⟩
-  · have e1 : wt a i0 i = if i = i0 then 1 else 0 := by unfold wt; rw [if_neg h]
+  · have e1 : wt a i0 i = if i = i0 then 1 else 0 := by unfold wt; rw [ite_eq_right h]
     have hA : ∑ l, a l = 0 ∨ ∑ l, a l = ∞ := by
       by_contra hc
       push Not at hc
       exact h ⟨pos_iff_ne_zero.2 hc.1, lt_top_iff_ne_top.2 hc.2⟩
     by_cases hi : i = i0
-    · rw [e1, if_pos hi]
+    · rw [e1, ite_eq_left hi]
       rcases hA with hA | hA
       · have h1 : a i = 0 := (sum_eq_zero_iff.1 hA) i (mem_univ i)
         have h2 : ∑ l ∈ univ.erase i, a l = 0 := by
@@ -77,7 +77,7 @@ theorem wt_rel {a : ι → ℝ≥0∞} {i0 : ι} (hfin : ∀ i, i ≠ i0 → a i
           by_contra hc
           exact hfin l (fun e ↦ hc (by rw [hi, ← e]; exact hl)) hl
         simp [h1]
-    · rw [e1, if_neg hi]
+    · rw [e1, ite_eq_right hi]
       rcases hA with hA | hA
       · have h1 : a i = 0 := (sum_eq_zero_iff.1 hA) i (mem_univ i)
         simp [h1]

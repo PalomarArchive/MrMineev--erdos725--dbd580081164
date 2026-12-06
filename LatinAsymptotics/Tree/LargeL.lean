@@ -234,12 +234,12 @@ theorem Gs_large {lam : ℝ} (h : 1 ≤ lam) :
     refine (Gd_zero_le h0).trans ?_
     calc ∑' k : ℕ, poWe lam (k + 1) * ENNReal.ofReal (Bq lam (lam / (k + 1 : ℕ)))
         ≤ ∑' k : ℕ, poWe lam (k + 1) * ENNReal.ofReal (RB lam (k + 1)) :=
-          ENNReal.tsum_le_tsum fun k ↦ by
+          tsum_le_tsum fun k ↦ by
             gcongr
             exact Bq_le h0 k
       _ ≤ ∑' k : ℕ, poWe lam k * ENNReal.ofReal (RB lam k) := by
           rw [tsum_eq_zero_add' (f := fun k : ℕ ↦ poWe lam k * ENNReal.ofReal (RB lam k))
-            ENNReal.summable]
+            CompleteLattice.summable]
           exact le_add_self
       _ = ∑' k : ℕ, ENNReal.ofReal (poW lam k * RB lam k) :=
           tsum_congr fun k ↦ (ENNReal.ofReal_mul (poW_nonneg h0.le k)).symm

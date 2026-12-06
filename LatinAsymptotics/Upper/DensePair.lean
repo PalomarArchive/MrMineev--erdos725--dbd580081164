@@ -18,11 +18,11 @@ theorem Eb_ite_mem (s : ℝ) {V : Finset ι} {x : ι} (hx : x ∈ V) (F : Finset
       = s * Eb s (V.erase x) (fun U ↦ F (insert x U)) := by
   rw [Eb_erase s hx]
   have h0 : Eb s (V.erase x) (fun U ↦ if x ∈ U then F U else 0) = 0 := by
-    rw [Eb_congr s _ (g := fun _ ↦ (0 : ℝ)) (fun U hU ↦ if_neg fun h ↦ (mem_erase.1 (hU h)).1 rfl),
+    rw [Eb_congr s _ (g := fun _ ↦ (0 : ℝ)) (fun U hU ↦ ite_eq_right fun h ↦ (mem_erase.1 (hU h)).1 rfl),
       Eb_const]
   have h1 : Eb s (V.erase x) (fun U ↦ if x ∈ insert x U then F (insert x U) else 0)
       = Eb s (V.erase x) (fun U ↦ F (insert x U)) :=
-    Eb_congr s _ fun U _ ↦ if_pos (mem_insert_self x U)
+    Eb_congr s _ fun U _ ↦ ite_eq_left (mem_insert_self x U)
   rw [h0, h1]; ring
 
 theorem inter_insert_of_notMem {x : ι} {U I : Finset ι} (hx : x ∉ I) :

@@ -118,7 +118,7 @@ theorem sum_Wt_le (K : ℕ) (Z : PRect m n → Prop) (B : Fin n → PRect m n �
   refine sum_le_sum fun R hR ↦ ?_
   have hR' := (mem_filter.1 hR).2
   by_cases hZ : Z R
-  · simp only [hZ, true_and, if_true]
+  · simp only [hZ, true_and, ite_true]
     rw [← sum_filter, sum_const, nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hk R hR' hZ) (mK_nonneg _ _)
   · simp [hZ]
@@ -169,7 +169,7 @@ theorem Wt_not_occ (K : ℕ) (c s : Fin n) :
     simp_rw [Wt_eq_ite]
     rw [sum_comm, mul_sum]
     refine sum_congr rfl fun R hR ↦ ?_
-    rw [if_pos trivial]
+    rw [ite_eq_left trivial]
     refine (sum_ite_const_zero univ (fun x ↦ ¬ Occ c x R) (mK K R)).trans ?_
     rw [card_not_occ (mem_filter.1 hR).2]
   rw [← hsum, sum_congr rfl fun s' _ ↦ hsame s', sum_const, card_univ, Fintype.card_fin,

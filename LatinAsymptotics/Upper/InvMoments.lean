@@ -38,7 +38,7 @@ theorem binE_invProd_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
       | zero => simpa [h] using invProd_nonneg r 0
       | succ m =>
         refine le_of_eq ?_
-        simp only [h, Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, invProd]
+        simp only [h, Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel, invProd]
         rw [prod_range_succ']
         have hp : (∏ i ∈ range r, ((m : ℝ) + ((i + 1 : ℕ) : ℝ) + 1)) ≠ 0 :=
           (prod_pos fun i _ ↦ by positivity).ne'
