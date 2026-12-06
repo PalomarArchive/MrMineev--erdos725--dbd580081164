@@ -21,6 +21,7 @@ import Erdos725Proof.BinomialModel
 import Erdos725Proof.DegSeqRealisable
 import Erdos725Proof.ENear
 import Erdos725Proof.DegSeqPRec
+import Erdos725Proof.DegSeqRatio
 import Erdos725Proof.Half
 import Erdos725Proof.Identities
 import Erdos725Proof.Matchings
