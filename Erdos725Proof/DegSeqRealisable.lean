@@ -199,4 +199,156 @@ theorem degCount_pos_remove {s t : Fin n → ℕ} {Δ : ℕ} {a v : Fin n} (hs :
     have := degCount_pos_transfer (b := w) hb hs (by omega) hN
     rwa [e2, degCount_swap] at this
 
+/-- The circulant graph `{(a, a + j) : j < d}` is `d`-regular. -/
+theorem degCount_const_pos {d : ℕ} (hd : d ≤ n) :
+    0 < degCount (fun _ : Fin n ↦ d) (fun _ ↦ d) := by
+  classical
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · refine card_pos.mpr ⟨∅, mem_degGraphs.mpr ⟨?_, ?_⟩⟩ <;> exact funext fun a ↦ a.elim0
+  have : NeZero n := ⟨hn.ne'⟩
+  have hcard : (univ.filter fun j : Fin n ↦ j.val < d).card = d := by
+    have : (univ.filter fun j : Fin n ↦ j.val < d).card = (range d).card := by
+      refine card_nbij' (fun j ↦ j.val) (fun i ↦ Fin.ofNat n i) ?_ ?_ ?_ ?_
+      · intro j hj; simpa using hj
+      · intro i hi
+        have hi' : i < d := by simpa using hi
+        simp [Fin.ofNat, Nat.mod_eq_of_lt (lt_of_lt_of_le hi' hd), hi']
+      · intro j _; exact Fin.ext (by simp [Fin.ofNat, Nat.mod_eq_of_lt j.isLt])
+      · intro i hi
+        have hi' : i < d := by simpa using hi
+        simp [Fin.ofNat, Nat.mod_eq_of_lt (lt_of_lt_of_le hi' hd)]
+    rw [this, card_range]
+  set G : Graph n := univ.filter fun p ↦ (p.2 - p.1).val < d with hG
+  refine card_pos.mpr ⟨G, mem_degGraphs.mpr ⟨funext fun a ↦ ?_, funext fun v ↦ ?_⟩⟩
+  · rw [colDeg_eq_card_filter, ← hcard]
+    refine card_nbij' (fun v ↦ v - a) (fun j ↦ j + a) ?_ ?_ ?_ ?_
+    · intro v hv; simpa [hG] using hv
+    · intro j hj; simpa [hG] using hj
+    · intro v _; simp
+    · intro j _; simp
+  · rw [symDeg_eq_card_filter, ← hcard]
+    refine card_nbij' (fun a ↦ v - a) (fun j ↦ v - j) ?_ ?_ ?_ ?_
+    · intro a ha; simpa [hG] using ha
+    · intro j hj; simpa [hG] using hj
+    · intro a _; simp
+    · intro j _; simp
+
+/-- Total distance of a sequence from the constant `d`. -/
+def devSum (d : ℕ) (f : Fin n → ℕ) : ℕ := ∑ c, ((f c - d) + (d - f c))
+
+theorem devSum_eq_zero {d : ℕ} {f : Fin n → ℕ} (h : devSum d f = 0) : f = fun _ ↦ d := by
+  funext c
+  have := (sum_eq_zero_iff.mp h) c (mem_univ c)
+  omega
+
+theorem sum_add_single (f : Fin n → ℕ) (a : Fin n) :
+    ∑ c, (f + Pi.single a 1 : Fin n → ℕ) c = ∑ c, f c + 1 := by
+  simp only [Pi.add_apply, sum_add_distrib, sum_pi_single', mem_univ, if_true]
+
+theorem sum_sub_single {f : Fin n → ℕ} {a : Fin n} (h : 1 ≤ f a) :
+    ∑ c, (f - Pi.single a 1 : Fin n → ℕ) c + 1 = ∑ c, f c := by
+  rw [← sum_add_single, sub_single_add_single h]
+
+theorem devSum_sub_single {d : ℕ} {f : Fin n → ℕ} {a : Fin n} (h : d < f a) :
+    devSum d (f - Pi.single a 1) + 1 = devSum d f := by
+  unfold devSum
+  rw [← add_sum_erase univ _ (mem_univ a), ← add_sum_erase univ (fun c ↦ (f c - d) + (d - f c))
+    (mem_univ a)]
+  have : ∑ c ∈ univ.erase a, (((f - Pi.single a 1 : Fin n → ℕ) c - d)
+      + (d - (f - Pi.single a 1 : Fin n → ℕ) c)) = ∑ c ∈ univ.erase a, ((f c - d) + (d - f c)) :=
+    sum_congr rfl fun c hc ↦ by simp [(mem_erase.mp hc).1]
+  rw [this]
+  simp only [Pi.sub_apply, Pi.single_eq_same]
+  omega
+
+theorem devSum_add_single {d : ℕ} {f : Fin n → ℕ} {a : Fin n} (h : f a < d) :
+    devSum d (f + Pi.single a 1) + 1 = devSum d f := by
+  unfold devSum
+  rw [← add_sum_erase univ _ (mem_univ a), ← add_sum_erase univ (fun c ↦ (f c - d) + (d - f c))
+    (mem_univ a)]
+  have : ∑ c ∈ univ.erase a, (((f + Pi.single a 1 : Fin n → ℕ) c - d)
+      + (d - (f + Pi.single a 1 : Fin n → ℕ) c)) = ∑ c ∈ univ.erase a, ((f c - d) + (d - f c)) :=
+    sum_congr rfl fun c hc ↦ by simp [(mem_erase.mp hc).1]
+  rw [this]
+  simp only [Pi.add_apply, Pi.single_eq_same]
+  omega
+
+theorem sub_single_le (f : Fin n → ℕ) (a c : Fin n) : (f - Pi.single a 1 : Fin n → ℕ) c ≤ f c := by
+  simp
+
+theorem le_add_single (f : Fin n → ℕ) (a c : Fin n) : f c ≤ (f + Pi.single a 1 : Fin n → ℕ) c := by
+  simp
+
+theorem sub_single_ge {lo d : ℕ} {f : Fin n → ℕ} {a : Fin n} (hlo : ∀ c, lo ≤ f c) (hd : lo ≤ d)
+    (h : d < f a) (c : Fin n) : lo ≤ (f - Pi.single a 1 : Fin n → ℕ) c := by
+  by_cases hc : c = a
+  · subst hc; simp; omega
+  · simpa [hc] using hlo c
+
+theorem add_single_le {hi d : ℕ} {f : Fin n → ℕ} {a : Fin n} (hhi : ∀ c, f c ≤ hi) (hd : d ≤ hi)
+    (h : f a < d) (c : Fin n) : (f + Pi.single a 1 : Fin n → ℕ) c ≤ hi := by
+  by_cases hc : c = a
+  · subst hc; simp; omega
+  · simpa [hc] using hhi c
+
+theorem le_sum_of_le {lo : ℕ} {f : Fin n → ℕ} (hlo : ∀ c, lo ≤ f c) : n * lo ≤ ∑ c, f c := by
+  have := card_nsmul_le_sum univ f lo fun c _ ↦ hlo c
+  simpa using this
+
+/-- **Realisability** (in place of LW Lemma 2.7). Every balanced pair of sequences with entries
+in `[lo, hi]` is the degree sequence of a bipartite graph, if `6 hi² + 2 < n lo` and `hi ≤ n`. -/
+theorem degCount_pos_of_box {lo hi : ℕ} (hlh : lo ≤ hi) (hn : hi ≤ n)
+    (hbig : 6 * (hi * hi) + 2 < n * lo) :
+    ∀ (k : ℕ) (s t : Fin n → ℕ), (∀ c, lo ≤ s c) → (∀ c, s c ≤ hi) → (∀ c, lo ≤ t c) →
+      (∀ c, t c ≤ hi) → ∑ c, s c = ∑ c, t c → devSum lo s + devSum lo t = k →
+      0 < degCount s t := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k IH =>
+  intro s t hs1 hs2 ht1 ht2 hbal hk
+  -- with `d = lo` every entry is `≥ d`
+  by_cases hs : ∃ a, lo < s a
+  · obtain ⟨a, ha⟩ := hs
+    have ht : ∃ v, lo < t v := by
+      by_contra hno
+      have : t = fun _ ↦ lo := funext fun c ↦ le_antisymm (not_lt.mp fun h ↦ hno ⟨c, h⟩) (ht1 c)
+      have hlt : ∑ c, t c < ∑ c, s c := by
+        rw [this]
+        exact sum_lt_sum (fun c _ ↦ hs1 c) ⟨a, mem_univ a, ha⟩
+      omega
+    obtain ⟨v, hv⟩ := ht
+    obtain ⟨s₀, hs₀⟩ : ∃ s₀, s₀ = s - Pi.single a 1 := ⟨_, rfl⟩
+    obtain ⟨t₀, ht₀⟩ : ∃ t₀, t₀ = t - Pi.single v 1 := ⟨_, rfl⟩
+    have ha1 : 1 ≤ s a := by omega
+    have hv1 : 1 ≤ t v := by omega
+    have es : s₀ + Pi.single a 1 = s := hs₀ ▸ sub_single_add_single ha1
+    have et : t₀ + Pi.single v 1 = t := ht₀ ▸ sub_single_add_single hv1
+    have hs₀hi : ∀ c, s₀ c ≤ hi := fun c ↦ hs₀ ▸ (sub_single_le s a c).trans (hs2 c)
+    have ht₀hi : ∀ c, t₀ c ≤ hi := fun c ↦ ht₀ ▸ (sub_single_le t v c).trans (ht2 c)
+    have hs₀lo : ∀ c, lo ≤ s₀ c := hs₀ ▸ sub_single_ge hs1 le_rfl ha
+    have ht₀lo : ∀ c, lo ≤ t₀ c := ht₀ ▸ sub_single_ge ht1 le_rfl hv
+    have h1 : ∑ c, s₀ c + 1 = ∑ c, s c := hs₀ ▸ sum_sub_single ha1
+    have h2 : ∑ c, t₀ c + 1 = ∑ c, t c := ht₀ ▸ sum_sub_single hv1
+    have h3 : devSum lo s₀ + 1 = devSum lo s := hs₀ ▸ devSum_sub_single ha
+    have h4 : devSum lo t₀ + 1 = devSum lo t := ht₀ ▸ devSum_sub_single hv
+    have := IH (devSum lo s₀ + devSum lo t₀) (by omega) s₀ t₀ hs₀lo hs₀hi ht₀lo ht₀hi
+      (by omega) rfl
+    have hlow := le_sum_of_le hs₀lo
+    have := degCount_pos_add hs₀hi ht₀hi (by omega) this a v
+    rwa [es, et] at this
+  · have hsc : s = fun _ ↦ lo :=
+      funext fun c ↦ le_antisymm (not_lt.mp fun h ↦ hs ⟨c, h⟩) (hs1 c)
+    have htc : t = fun _ ↦ lo := by
+      by_contra hne
+      have : ∃ v, lo < t v := by
+        by_contra hno
+        exact hne (funext fun c ↦ le_antisymm (not_lt.mp fun h ↦ hno ⟨c, h⟩) (ht1 c))
+      obtain ⟨v, hv⟩ := this
+      have hlt : ∑ c, s c < ∑ c, t c := by
+        rw [hsc]
+        exact sum_lt_sum (fun c _ ↦ ht1 c) ⟨v, mem_univ v, hv⟩
+      omega
+    rw [hsc, htc]
+    exact degCount_const_pos (hlh.trans hn)
+
 end Erdos725Proof
