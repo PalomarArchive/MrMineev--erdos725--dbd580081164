@@ -1,0 +1,146 @@
+import Erdos725Proof.ComparePaths
+import Erdos725Proof.SubsetMoments
+
+/-!
+# The masses of the good set
+
+`W1` is the finite set of good sequences.  Almost all graphs with `nd` cells have both degree
+sequences in `W1` (`massN_ge`), and the ideal weights of `W1 ×ˢ W1` add up to
+$\binom{n^2}{nd}^2(1+o(1))$ (`massL_le`, `massL_ge`).
+-/
+
+open Finset Real
+
+namespace Erdos725Proof
+
+variable {n : ℕ}
+
+open Classical in
+/-- The good sequences, as a finite set. -/
+noncomputable def W1 (n lo hi d : ℕ) : Finset (Fin n → ℕ) :=
+  (Fintype.piFinset fun _ ↦ Icc lo hi).filter fun s ↦ ∑ c, s c = n * d ∧ sig d s ≤ 2 * n * d
+
+theorem mem_W1 {lo hi d : ℕ} {s : Fin n → ℕ} : s ∈ W1 n lo hi d ↔ Good1 n lo hi d s := by
+  classical
+  simp only [W1, mem_filter, Fintype.mem_piFinset, mem_Icc, Good1, InBox]
+
+/-- The variance bound of `sum_sig_sq`. -/
+noncomputable def V0 (n d : ℕ) : ℝ := (((d : ℝ) + 1) / (n + 1)) ^ 2 + (4 * d + 2) / n
+
+theorem V0_nonneg (n d : ℕ) : 0 ≤ V0 n d := by unfold V0; positivity
+
+/-- Sums over sequences weighted by $\prod_a\binom n{s_a}$ are sums over graphs. -/
+theorem sum_prod_choose_mul (D : Finset (Fin n → ℕ)) (f : (Fin n → ℕ) → ℝ) :
+    ∑ s ∈ D, ((∏ a, n.choose (s a) : ℕ) : ℝ) * f s
+      = ∑ G ∈ (univ : Finset (Graph n)).filter (fun G ↦ colDeg G ∈ D), f (colDeg G) := by
+  classical
+  rw [← sum_fiberwise_of_maps_to (g := fun G : Graph n ↦ colDeg G) (t := D)
+    (fun G hG ↦ (mem_filter.mp hG).2)]
+  refine sum_congr rfl fun s hs ↦ ?_
+  have h1 : ((univ : Finset (Graph n)).filter (fun G ↦ colDeg G ∈ D)).filter (fun G ↦ colDeg G = s)
+      = univ.filter fun G : Graph n ↦ colDeg G = s := by
+    ext G
+    simp only [mem_filter, mem_univ, true_and]
+    exact ⟨fun h ↦ h.2, fun h ↦ ⟨h ▸ hs, h⟩⟩
+  rw [h1, ← card_colDeg_eq s, sum_congr rfl (fun G hG ↦ by rw [(mem_filter.mp hG).2] :
+    ∀ G ∈ univ.filter (fun G : Graph n ↦ colDeg G = s), f (colDeg G) = f s), sum_const,
+    nsmul_eq_mul]
+
+variable {lo hi d : ℕ}
+
+/-- Graphs with column degrees in `W1` have `nd` cells. -/
+theorem filter_W1_subset :
+    (univ : Finset (Graph n)).filter (fun G ↦ colDeg G ∈ W1 n lo hi d)
+      ⊆ powersetCard (n * d) (univ : Graph n) := by
+  intro G hG
+  rw [mem_powersetCard]
+  refine ⟨subset_univ _, ?_⟩
+  rw [← sum_colDeg]
+  exact (mem_W1.mp (mem_filter.mp hG).2).2.1
+
+/-- The graphs with `nd` cells whose column degrees are not good. -/
+noncomputable def badCol (n lo hi d : ℕ) : Finset (Graph n) :=
+  (powersetCard (n * d) (univ : Graph n)).filter fun G ↦ colDeg G ∉ W1 n lo hi d
+
+theorem filter_W1_eq :
+    (univ : Finset (Graph n)).filter (fun G ↦ colDeg G ∈ W1 n lo hi d)
+      = powersetCard (n * d) (univ : Graph n) \ badCol n lo hi d := by
+  ext G
+  simp only [badCol, mem_sdiff, mem_filter, mem_univ, true_and, not_and, not_not]
+  exact ⟨fun h ↦ ⟨filter_W1_subset (mem_filter.mpr ⟨mem_univ _, h⟩), fun _ ↦ h⟩,
+    fun h ↦ h.2 h.1⟩
+
+theorem card_powersetCard_graph (m : ℕ) :
+    (powersetCard m (univ : Graph n)).card = (n * n).choose m := by
+  rw [card_powersetCard, card_univ, Fintype.card_prod, Fintype.card_fin]
+
+/-- Chebyshev: few graphs have $\sigma^2>2nd$. -/
+theorem card_sig_gt (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) :
+    (((powersetCard (n * d) (univ : Graph n)).filter
+        fun G ↦ 2 * (n : ℝ) * d < sig d (colDeg G)).card : ℝ)
+      ≤ ((n * n).choose (n * d) : ℝ) * V0 n d := by
+  classical
+  have hnd : (0 : ℝ) < ((n : ℝ) * d) ^ 2 := by
+    have h1 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    have h2 : (2 : ℝ) ≤ d := by exact_mod_cast hd
+    positivity
+  have h1 := sum_sig_sq hn hd hdn
+  have h2 : ∑ G ∈ (powersetCard (n * d) (univ : Graph n)).filter
+        (fun G ↦ 2 * (n : ℝ) * d < sig d (colDeg G)), ((n : ℝ) * d) ^ 2
+      ≤ ∑ G ∈ powersetCard (n * d) (univ : Graph n), (sig d (colDeg G) - (n : ℝ) * d) ^ 2 := by
+    refine (sum_le_sum fun G hG ↦ ?_).trans
+      (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun _ _ _ ↦ sq_nonneg _)
+    have := (mem_filter.mp hG).2
+    exact pow_le_pow_left₀ (by positivity) (by linarith) 2
+  rw [sum_const, nsmul_eq_mul] at h2
+  have h3 := h2.trans h1
+  refine le_of_mul_le_mul_right ?_ hnd
+  unfold V0
+  linarith
+
+/-- The bound for the bad graphs, given the tail bound `τ` for one column. -/
+theorem card_badCol_le (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) {τ : ℝ}
+    (hτ : ∀ a : Fin n, (((powersetCard (n * d) (univ : Graph n)).filter
+        fun G ↦ colDeg G a < lo ∨ hi < colDeg G a).card : ℝ)
+      ≤ ((n * n).choose (n * d) : ℝ) * τ) :
+    ((badCol n lo hi d).card : ℝ) ≤ ((n * n).choose (n * d) : ℝ) * (n * τ + V0 n d) := by
+  classical
+  set Ω := powersetCard (n * d) (univ : Graph n)
+  have hsub : badCol n lo hi d ⊆ (univ.biUnion fun a : Fin n ↦
+        Ω.filter fun G ↦ colDeg G a < lo ∨ hi < colDeg G a)
+      ∪ Ω.filter (fun G ↦ 2 * (n : ℝ) * d < sig d (colDeg G)) := by
+    intro G hG
+    obtain ⟨hGΩ, hbad⟩ := mem_filter.mp hG
+    rw [mem_W1] at hbad
+    have hsum : ∑ c, colDeg G c = n * d := by rw [sum_colDeg]; exact (mem_powersetCard.mp hGΩ).2
+    rw [mem_union, mem_biUnion]
+    by_cases hbox : InBox lo hi (colDeg G)
+    · right
+      rw [mem_filter]
+      refine ⟨hGΩ, ?_⟩
+      by_contra h
+      exact hbad ⟨hbox, hsum, not_lt.mp h⟩
+    · left
+      unfold InBox at hbox
+      push Not at hbox
+      obtain ⟨a, ha⟩ := hbox
+      refine ⟨a, mem_univ a, mem_filter.mpr ⟨hGΩ, ?_⟩⟩
+      by_cases h : lo ≤ colDeg G a
+      · exact Or.inr (ha h)
+      · exact Or.inl (not_le.mp h)
+  have h1 := (card_le_card hsub).trans (card_union_le _ _)
+  have h2 := card_biUnion_le (s := (univ : Finset (Fin n)))
+    (t := fun a : Fin n ↦ Ω.filter fun G ↦ colDeg G a < lo ∨ hi < colDeg G a)
+  have h3 : ((∑ a : Fin n, (Ω.filter fun G ↦ colDeg G a < lo ∨ hi < colDeg G a).card : ℕ) : ℝ)
+      ≤ n * (((n * n).choose (n * d) : ℝ) * τ) := by
+    push_cast
+    refine (sum_le_sum fun a _ ↦ hτ a).trans ?_
+    simp
+  have h4 := card_sig_gt (n := n) hn hd hdn
+  have h5 : ((badCol n lo hi d).card : ℝ) ≤ ((∑ a : Fin n,
+      (Ω.filter fun G ↦ colDeg G a < lo ∨ hi < colDeg G a).card : ℕ) : ℝ)
+      + ((Ω.filter (fun G ↦ 2 * (n : ℝ) * d < sig d (colDeg G))).card : ℝ) := by
+    exact_mod_cast h1.trans (Nat.add_le_add_right h2 _)
+  linarith
+
+end Erdos725Proof
