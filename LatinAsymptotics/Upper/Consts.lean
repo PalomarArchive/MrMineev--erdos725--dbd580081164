@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.RowBound
+module
+
+public import LatinAsymptotics.Upper.RowBound
+
+@[expose] public section
 
 /-!
 # The constants of the row bound (Section 6 of the paper), elementary part

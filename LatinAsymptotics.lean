@@ -1,200 +1,204 @@
-import LatinAsymptotics.Statement
-import LatinAsymptotics.RowExtension
-import LatinAsymptotics.Gurvits.Univariate
-import LatinAsymptotics.Gurvits.Capacity
-import LatinAsymptotics.Gurvits.RealRooted
-import LatinAsymptotics.Gurvits.Stable
-import LatinAsymptotics.Gurvits.ProductPolynomial
-import LatinAsymptotics.ProductAsymptotics
-import LatinAsymptotics.LowerBound
-import LatinAsymptotics.Reduction
-import LatinAsymptotics.Intercalates
-import LatinAsymptotics.Upper.Entropy
-import LatinAsymptotics.Upper.Bernoulli
-import LatinAsymptotics.Upper.Sequential
-import LatinAsymptotics.Upper.RandomOrder
-import LatinAsymptotics.Upper.Beta
-import LatinAsymptotics.Upper.OrderGibbs
-import LatinAsymptotics.Upper.TimedRule
-import LatinAsymptotics.Upper.RowCost
-import LatinAsymptotics.Upper.BernoulliMore
-import LatinAsymptotics.Upper.RowGuess
-import LatinAsymptotics.Upper.RowBound
-import LatinAsymptotics.Upper.RowBoundMain
-import LatinAsymptotics.Upper.Leftover
-import LatinAsymptotics.Upper.PermCount
-import LatinAsymptotics.Upper.RowPerm
-import LatinAsymptotics.Upper.Exch
-import LatinAsymptotics.Upper.ExchQ
-import LatinAsymptotics.Upper.ExchQ0
-import LatinAsymptotics.Upper.MatchGuess
-import LatinAsymptotics.Upper.Russo
-import LatinAsymptotics.Upper.Trunc
-import LatinAsymptotics.Upper.CycleCount
-import LatinAsymptotics.Upper.AltCount
-import LatinAsymptotics.Upper.Consts
-import LatinAsymptotics.Upper.InvMoments
-import LatinAsymptotics.Upper.KappaBound
-import LatinAsymptotics.Upper.Assemble
-import LatinAsymptotics.Upper.RowSum
-import LatinAsymptotics.Upper.Frame
-import LatinAsymptotics.Upper.E1
-import LatinAsymptotics.Upper.Moments
-import LatinAsymptotics.Upper.PhiBound
-import LatinAsymptotics.Upper.ErrBound
-import LatinAsymptotics.Upper.DensePair
-import LatinAsymptotics.Upper.DenseConsts
-import LatinAsymptotics.Upper.DenseTerm
-import LatinAsymptotics.Upper.DenseRow
-import LatinAsymptotics.Upper.DenseCost
-import LatinAsymptotics.Upper.DenseSum
-import LatinAsymptotics.Upper.DensePos
-import LatinAsymptotics.Upper.DenseF
-import LatinAsymptotics.Upper.DenseG
-import LatinAsymptotics.Upper.DenseInt
-import LatinAsymptotics.Upper.FrameDense
-import LatinAsymptotics.Upper.EarlyInt
-import LatinAsymptotics.Upper.Crude
-import LatinAsymptotics.Upper.RowKinds
-import LatinAsymptotics.Upper.Final
-import LatinAsymptotics.Upper.Main
-import LatinAsymptotics.Upper.Weak
-import LatinAsymptotics.Upper.Uncond
-import LatinAsymptotics.Upper.Middle
-import LatinAsymptotics.Transfer.PatternCount
-import LatinAsymptotics.Transfer.Decision
-import LatinAsymptotics.Transfer.Guarded
-import LatinAsymptotics.Transfer.Cavity
-import LatinAsymptotics.Transfer.Cover
-import LatinAsymptotics.Transfer.Words
-import LatinAsymptotics.Transfer.GraphModel
-import LatinAsymptotics.Transfer.LatinCover
-import LatinAsymptotics.Transfer.Repeat
-import LatinAsymptotics.Transfer.CollideCount
-import LatinAsymptotics.Transfer.Assemble
-import LatinAsymptotics.Transfer.Tail
-import LatinAsymptotics.Transfer.TransferThm
-import LatinAsymptotics.Transfer.Reduce
-import LatinAsymptotics.Transfer.TreeModel
-import LatinAsymptotics.Tree.WordMsg
-import LatinAsymptotics.Tree.RootLaw
-import LatinAsymptotics.Tree.LawProp
-import LatinAsymptotics.Tree.Poisson
-import LatinAsymptotics.Tree.BinMix
-import LatinAsymptotics.Tree.PoSemi
-import LatinAsymptotics.Tree.PoBin
-import LatinAsymptotics.Tree.Close
-import LatinAsymptotics.Tree.PoCompare
-import LatinAsymptotics.Tree.PoLimit
-import LatinAsymptotics.Tree.Nishimori
-import LatinAsymptotics.Tree.Consistent
-import LatinAsymptotics.Tree.Laws
-import LatinAsymptotics.Tree.Bridge
-import LatinAsymptotics.Tree.Cost
-import LatinAsymptotics.Tree.ParentMap
-import LatinAsymptotics.Tree.Pair
-import LatinAsymptotics.Tree.Bayes
-import LatinAsymptotics.Tree.Mart
-import LatinAsymptotics.Tree.ParentZ
-import LatinAsymptotics.Tree.Compound
-import LatinAsymptotics.Tree.SumForm
-import LatinAsymptotics.Tree.MartGen
-import LatinAsymptotics.Tree.LamPair
-import LatinAsymptotics.Tree.MeasLam
-import LatinAsymptotics.Tree.Limit
-import LatinAsymptotics.Tree.WeakLim
-import LatinAsymptotics.Tree.LimLaws
-import LatinAsymptotics.Tree.Weak
-import LatinAsymptotics.Tree.ConvOrd
-import LatinAsymptotics.Tree.ConvBound
-import LatinAsymptotics.Tree.Frullani
-import LatinAsymptotics.Tree.Laplace
-import LatinAsymptotics.Tree.Bethe
-import LatinAsymptotics.Tree.Mecke
-import LatinAsymptotics.Tree.BetheF
-import LatinAsymptotics.Tree.KeyInt
-import LatinAsymptotics.Tree.Remainder
-import LatinAsymptotics.Tree.TestFun
-import LatinAsymptotics.Tree.LapClose
-import LatinAsymptotics.Tree.RemBound
-import LatinAsymptotics.Tree.DerivPt
-import LatinAsymptotics.Tree.Deriv
-import LatinAsymptotics.Tree.Scoring
-import LatinAsymptotics.Tree.ScoreE
-import LatinAsymptotics.Tree.ScoreP
-import LatinAsymptotics.Tree.Planted
-import LatinAsymptotics.Tree.MonoFinA
-import LatinAsymptotics.Tree.MonoFinB
-import LatinAsymptotics.Tree.MonoFinC
-import LatinAsymptotics.Tree.MonoFinD
-import LatinAsymptotics.Tree.KfLim
-import LatinAsymptotics.Tree.Mono
-import LatinAsymptotics.Tree.BethePt
-import LatinAsymptotics.Tree.BetheInt
-import LatinAsymptotics.Tree.MonoDepth
-import LatinAsymptotics.Tree.LargeL1
-import LatinAsymptotics.Tree.LargeL2
-import LatinAsymptotics.Tree.LargeL
-import LatinAsymptotics.Tree.DepthLim
-import LatinAsymptotics.Tree.DepthMeas
-import LatinAsymptotics.Tree.MeasCost
-import LatinAsymptotics.Tree.PoFinal
-import LatinAsymptotics.Inter.Bregman
-import LatinAsymptotics.Inter.Complete
-import LatinAsymptotics.Inter.Switch
-import LatinAsymptotics.Inter.Bound
-import LatinAsymptotics.Rectangles
-import LatinAsymptotics.RectanglesClosed
-import LatinAsymptotics.GodsilMcKay
-import LatinAsymptotics.Upper.RectQ
-import LatinAsymptotics.Upper.RectStep
-import LatinAsymptotics.RectSharp
-import LatinAsymptotics.Switching.Basic
-import LatinAsymptotics.Switching.Append
-import LatinAsymptotics.Switching.Symm
-import LatinAsymptotics.Switching.Swap
-import LatinAsymptotics.Switching.Chain
-import LatinAsymptotics.Switching.Link
-import LatinAsymptotics.Switching.Orbit
-import LatinAsymptotics.Switching.Transport
-import LatinAsymptotics.Switching.Count
-import LatinAsymptotics.Switching.Occupation
-import LatinAsymptotics.Switching.LinkCount
-import LatinAsymptotics.Switching.LinkLevel
-import LatinAsymptotics.Switching.Compare
-import LatinAsymptotics.Switching.SymSwitch
-import LatinAsymptotics.Switching.Touch
-import LatinAsymptotics.Switching.TouchCount
-import LatinAsymptotics.Switching.LinkBound
-import LatinAsymptotics.Switching.Overlap
-import LatinAsymptotics.Switching.TouchCongr
-import LatinAsymptotics.Switching.TouchLevel
-import LatinAsymptotics.Switching.Unroll
-import LatinAsymptotics.Switching.Ratio
-import LatinAsymptotics.Switching.TouchRatio
-import LatinAsymptotics.Switching.Rules
-import LatinAsymptotics.Switching.Canon
-import LatinAsymptotics.Switching.TauApprox
-import LatinAsymptotics.Switching.LogSum
-import LatinAsymptotics.Switching.RowRatio
-import LatinAsymptotics.Switching.Dense
-import LatinAsymptotics.Switching.LinkOcc
-import LatinAsymptotics.Switching.LinkOccLevel
-import LatinAsymptotics.Switching.LinkSym
-import LatinAsymptotics.Switching.SymSwapAct
-import LatinAsymptotics.Switching.SymLevel
-import LatinAsymptotics.Switching.SymLevel2
-import LatinAsymptotics.Switching.LinkSym2
-import LatinAsymptotics.Switching.LinkCol
-import LatinAsymptotics.Switching.ClosedForm
-import LatinAsymptotics.Switching.Second
-import LatinAsymptotics.Switching.TauSecond
-import LatinAsymptotics.Switching.Second2
-import LatinAsymptotics.Switching.LogSum2
-import LatinAsymptotics.Switching.LogSum3
-import LatinAsymptotics.Switching.LogSum4
-import LatinAsymptotics.Switching.RowFactor2
-import LatinAsymptotics.Switching.Row2
-import LatinAsymptotics.Switching.Closed2
+module
+
+public import LatinAsymptotics.Statement
+public import LatinAsymptotics.RowExtension
+public import LatinAsymptotics.Gurvits.Univariate
+public import LatinAsymptotics.Gurvits.Capacity
+public import LatinAsymptotics.Gurvits.RealRooted
+public import LatinAsymptotics.Gurvits.Stable
+public import LatinAsymptotics.Gurvits.ProductPolynomial
+public import LatinAsymptotics.ProductAsymptotics
+public import LatinAsymptotics.LowerBound
+public import LatinAsymptotics.Reduction
+public import LatinAsymptotics.Intercalates
+public import LatinAsymptotics.Upper.Entropy
+public import LatinAsymptotics.Upper.Bernoulli
+public import LatinAsymptotics.Upper.Sequential
+public import LatinAsymptotics.Upper.RandomOrder
+public import LatinAsymptotics.Upper.Beta
+public import LatinAsymptotics.Upper.OrderGibbs
+public import LatinAsymptotics.Upper.TimedRule
+public import LatinAsymptotics.Upper.RowCost
+public import LatinAsymptotics.Upper.BernoulliMore
+public import LatinAsymptotics.Upper.RowGuess
+public import LatinAsymptotics.Upper.RowBound
+public import LatinAsymptotics.Upper.RowBoundMain
+public import LatinAsymptotics.Upper.Leftover
+public import LatinAsymptotics.Upper.PermCount
+public import LatinAsymptotics.Upper.RowPerm
+public import LatinAsymptotics.Upper.Exch
+public import LatinAsymptotics.Upper.ExchQ
+public import LatinAsymptotics.Upper.ExchQ0
+public import LatinAsymptotics.Upper.MatchGuess
+public import LatinAsymptotics.Upper.Russo
+public import LatinAsymptotics.Upper.Trunc
+public import LatinAsymptotics.Upper.CycleCount
+public import LatinAsymptotics.Upper.AltCount
+public import LatinAsymptotics.Upper.Consts
+public import LatinAsymptotics.Upper.InvMoments
+public import LatinAsymptotics.Upper.KappaBound
+public import LatinAsymptotics.Upper.Assemble
+public import LatinAsymptotics.Upper.RowSum
+public import LatinAsymptotics.Upper.Frame
+public import LatinAsymptotics.Upper.E1
+public import LatinAsymptotics.Upper.Moments
+public import LatinAsymptotics.Upper.PhiBound
+public import LatinAsymptotics.Upper.ErrBound
+public import LatinAsymptotics.Upper.DensePair
+public import LatinAsymptotics.Upper.DenseConsts
+public import LatinAsymptotics.Upper.DenseTerm
+public import LatinAsymptotics.Upper.DenseRow
+public import LatinAsymptotics.Upper.DenseCost
+public import LatinAsymptotics.Upper.DenseSum
+public import LatinAsymptotics.Upper.DensePos
+public import LatinAsymptotics.Upper.DenseF
+public import LatinAsymptotics.Upper.DenseG
+public import LatinAsymptotics.Upper.DenseInt
+public import LatinAsymptotics.Upper.FrameDense
+public import LatinAsymptotics.Upper.EarlyInt
+public import LatinAsymptotics.Upper.Crude
+public import LatinAsymptotics.Upper.RowKinds
+public import LatinAsymptotics.Upper.Final
+public import LatinAsymptotics.Upper.Main
+public import LatinAsymptotics.Upper.Weak
+public import LatinAsymptotics.Upper.Uncond
+public import LatinAsymptotics.Upper.Middle
+public import LatinAsymptotics.Transfer.PatternCount
+public import LatinAsymptotics.Transfer.Decision
+public import LatinAsymptotics.Transfer.Guarded
+public import LatinAsymptotics.Transfer.Cavity
+public import LatinAsymptotics.Transfer.Cover
+public import LatinAsymptotics.Transfer.Words
+public import LatinAsymptotics.Transfer.GraphModel
+public import LatinAsymptotics.Transfer.LatinCover
+public import LatinAsymptotics.Transfer.Repeat
+public import LatinAsymptotics.Transfer.CollideCount
+public import LatinAsymptotics.Transfer.Assemble
+public import LatinAsymptotics.Transfer.Tail
+public import LatinAsymptotics.Transfer.TransferThm
+public import LatinAsymptotics.Transfer.Reduce
+public import LatinAsymptotics.Transfer.TreeModel
+public import LatinAsymptotics.Tree.WordMsg
+public import LatinAsymptotics.Tree.RootLaw
+public import LatinAsymptotics.Tree.LawProp
+public import LatinAsymptotics.Tree.Poisson
+public import LatinAsymptotics.Tree.BinMix
+public import LatinAsymptotics.Tree.PoSemi
+public import LatinAsymptotics.Tree.PoBin
+public import LatinAsymptotics.Tree.Close
+public import LatinAsymptotics.Tree.PoCompare
+public import LatinAsymptotics.Tree.PoLimit
+public import LatinAsymptotics.Tree.Nishimori
+public import LatinAsymptotics.Tree.Consistent
+public import LatinAsymptotics.Tree.Laws
+public import LatinAsymptotics.Tree.Bridge
+public import LatinAsymptotics.Tree.Cost
+public import LatinAsymptotics.Tree.ParentMap
+public import LatinAsymptotics.Tree.Pair
+public import LatinAsymptotics.Tree.Bayes
+public import LatinAsymptotics.Tree.Mart
+public import LatinAsymptotics.Tree.ParentZ
+public import LatinAsymptotics.Tree.Compound
+public import LatinAsymptotics.Tree.SumForm
+public import LatinAsymptotics.Tree.MartGen
+public import LatinAsymptotics.Tree.LamPair
+public import LatinAsymptotics.Tree.MeasLam
+public import LatinAsymptotics.Tree.Limit
+public import LatinAsymptotics.Tree.WeakLim
+public import LatinAsymptotics.Tree.LimLaws
+public import LatinAsymptotics.Tree.Weak
+public import LatinAsymptotics.Tree.ConvOrd
+public import LatinAsymptotics.Tree.ConvBound
+public import LatinAsymptotics.Tree.Frullani
+public import LatinAsymptotics.Tree.Laplace
+public import LatinAsymptotics.Tree.Bethe
+public import LatinAsymptotics.Tree.Mecke
+public import LatinAsymptotics.Tree.BetheF
+public import LatinAsymptotics.Tree.KeyInt
+public import LatinAsymptotics.Tree.Remainder
+public import LatinAsymptotics.Tree.TestFun
+public import LatinAsymptotics.Tree.LapClose
+public import LatinAsymptotics.Tree.RemBound
+public import LatinAsymptotics.Tree.DerivPt
+public import LatinAsymptotics.Tree.Deriv
+public import LatinAsymptotics.Tree.Scoring
+public import LatinAsymptotics.Tree.ScoreE
+public import LatinAsymptotics.Tree.ScoreP
+public import LatinAsymptotics.Tree.Planted
+public import LatinAsymptotics.Tree.MonoFinA
+public import LatinAsymptotics.Tree.MonoFinB
+public import LatinAsymptotics.Tree.MonoFinC
+public import LatinAsymptotics.Tree.MonoFinD
+public import LatinAsymptotics.Tree.KfLim
+public import LatinAsymptotics.Tree.Mono
+public import LatinAsymptotics.Tree.BethePt
+public import LatinAsymptotics.Tree.BetheInt
+public import LatinAsymptotics.Tree.MonoDepth
+public import LatinAsymptotics.Tree.LargeL1
+public import LatinAsymptotics.Tree.LargeL2
+public import LatinAsymptotics.Tree.LargeL
+public import LatinAsymptotics.Tree.DepthLim
+public import LatinAsymptotics.Tree.DepthMeas
+public import LatinAsymptotics.Tree.MeasCost
+public import LatinAsymptotics.Tree.PoFinal
+public import LatinAsymptotics.Inter.Bregman
+public import LatinAsymptotics.Inter.Complete
+public import LatinAsymptotics.Inter.Switch
+public import LatinAsymptotics.Inter.Bound
+public import LatinAsymptotics.Rectangles
+public import LatinAsymptotics.RectanglesClosed
+public import LatinAsymptotics.GodsilMcKay
+public import LatinAsymptotics.Upper.RectQ
+public import LatinAsymptotics.Upper.RectStep
+public import LatinAsymptotics.RectSharp
+public import LatinAsymptotics.Switching.Basic
+public import LatinAsymptotics.Switching.Append
+public import LatinAsymptotics.Switching.Symm
+public import LatinAsymptotics.Switching.Swap
+public import LatinAsymptotics.Switching.Chain
+public import LatinAsymptotics.Switching.Link
+public import LatinAsymptotics.Switching.Orbit
+public import LatinAsymptotics.Switching.Transport
+public import LatinAsymptotics.Switching.Count
+public import LatinAsymptotics.Switching.Occupation
+public import LatinAsymptotics.Switching.LinkCount
+public import LatinAsymptotics.Switching.LinkLevel
+public import LatinAsymptotics.Switching.Compare
+public import LatinAsymptotics.Switching.SymSwitch
+public import LatinAsymptotics.Switching.Touch
+public import LatinAsymptotics.Switching.TouchCount
+public import LatinAsymptotics.Switching.LinkBound
+public import LatinAsymptotics.Switching.Overlap
+public import LatinAsymptotics.Switching.TouchCongr
+public import LatinAsymptotics.Switching.TouchLevel
+public import LatinAsymptotics.Switching.Unroll
+public import LatinAsymptotics.Switching.Ratio
+public import LatinAsymptotics.Switching.TouchRatio
+public import LatinAsymptotics.Switching.Rules
+public import LatinAsymptotics.Switching.Canon
+public import LatinAsymptotics.Switching.TauApprox
+public import LatinAsymptotics.Switching.LogSum
+public import LatinAsymptotics.Switching.RowRatio
+public import LatinAsymptotics.Switching.Dense
+public import LatinAsymptotics.Switching.LinkOcc
+public import LatinAsymptotics.Switching.LinkOccLevel
+public import LatinAsymptotics.Switching.LinkSym
+public import LatinAsymptotics.Switching.SymSwapAct
+public import LatinAsymptotics.Switching.SymLevel
+public import LatinAsymptotics.Switching.SymLevel2
+public import LatinAsymptotics.Switching.LinkSym2
+public import LatinAsymptotics.Switching.LinkCol
+public import LatinAsymptotics.Switching.ClosedForm
+public import LatinAsymptotics.Switching.Second
+public import LatinAsymptotics.Switching.TauSecond
+public import LatinAsymptotics.Switching.Second2
+public import LatinAsymptotics.Switching.LogSum2
+public import LatinAsymptotics.Switching.LogSum3
+public import LatinAsymptotics.Switching.LogSum4
+public import LatinAsymptotics.Switching.RowFactor2
+public import LatinAsymptotics.Switching.Row2
+public import LatinAsymptotics.Switching.Closed2
+
+@[expose] public section
 
 /-! Root module of the formalization of the Latin square asymptotics. -/

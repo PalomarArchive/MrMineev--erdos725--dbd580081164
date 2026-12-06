@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.E1
-import LatinAsymptotics.Upper.Moments
-import LatinAsymptotics.Upper.RowSum
+module
+
+public import LatinAsymptotics.Upper.E1
+public import LatinAsymptotics.Upper.Moments
+public import LatinAsymptotics.Upper.RowSum
+
+@[expose] public section
 
 /-!
 # The inequality `Φ_d(s) ≤ ln(ds) + 16/(ds)²` for `ds ≥ 4`

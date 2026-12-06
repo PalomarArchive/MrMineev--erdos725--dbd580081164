@@ -1,4 +1,8 @@
-import Erdos725Proof.Identities
+module
+
+public import Erdos725Proof.Identities
+
+@[expose] public section
 
 /-!
 # The pairing model for regular bipartite graphs

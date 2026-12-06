@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LinkLevel
+module
+
+public import LatinAsymptotics.Switching.LinkLevel
+
+@[expose] public section
 
 /-!
 # Comparison by a path switch

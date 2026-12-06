@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Orbit
+module
+
+public import LatinAsymptotics.Switching.Orbit
+
+@[expose] public section
 
 /-!
 # Transport of events under symmetries

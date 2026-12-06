@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Pair
+module
+
+public import LatinAsymptotics.Tree.Pair
+
+@[expose] public section
 
 /-!
 # The posterior probability of being matched to the parent

@@ -1,4 +1,8 @@
-import Erdos725Proof.SpectralMu
+module
+
+public import Erdos725Proof.SpectralMu
+
+@[expose] public section
 
 /-!
 # Section 8: the three exchangeability bounds behind Corollary `cor:four`

@@ -1,5 +1,9 @@
-import Erdos725Proof.BoundedRec
-import Erdos725Proof.SharpPattern
+module
+
+public import Erdos725Proof.BoundedRec
+public import Erdos725Proof.SharpPattern
+
+@[expose] public section
 
 /-!
 # The involution `swap_k` and the pairing step (Section 5)

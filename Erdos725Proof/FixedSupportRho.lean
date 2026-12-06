@@ -1,5 +1,9 @@
-import Erdos725Proof.FixedSupportDummy
-import Erdos725Proof.FixedSupportNS
+module
+
+public import Erdos725Proof.FixedSupportDummy
+public import Erdos725Proof.FixedSupportNS
+
+@[expose] public section
 
 /-!
 # The sequence `ρ_r` of Lemma `lem:M` (paper, Section 7)

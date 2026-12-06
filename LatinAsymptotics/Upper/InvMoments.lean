@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.Consts
+module
+
+public import LatinAsymptotics.Upper.Consts
+
+@[expose] public section
 
 /-!
 # Binomial inverse moments (Section 6 of the paper)

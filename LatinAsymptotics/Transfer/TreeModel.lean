@@ -1,4 +1,8 @@
-import LatinAsymptotics.Transfer.TransferThm
+module
+
+public import LatinAsymptotics.Transfer.TransferThm
+
+@[expose] public section
 
 /-!
 # The tree model as independent answers

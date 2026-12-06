@@ -1,7 +1,11 @@
-import Erdos725Proof.ThmCExact
-import Erdos725Proof.ThmCReal
-import LatinAsymptotics.Switching.RowFactor2
-import LatinAsymptotics.Switching.Closed2
+module
+
+public import Erdos725Proof.ThmCExact
+public import Erdos725Proof.ThmCReal
+public import LatinAsymptotics.Switching.RowFactor2
+public import LatinAsymptotics.Switching.Closed2
+
+@[expose] public section
 
 /-!
 # Section 9 of the paper: Theorem `thm:Crow`

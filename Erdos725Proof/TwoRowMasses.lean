@@ -1,4 +1,8 @@
-import Erdos725Proof.TwoRowCycle
+module
+
+public import Erdos725Proof.TwoRowCycle
+
+@[expose] public section
 
 /-!
 # The three masses (Lemma 3.2 and Corollary 3.3)

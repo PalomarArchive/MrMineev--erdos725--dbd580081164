@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.MonoFinC
-import LatinAsymptotics.Tree.LamPair
-import LatinAsymptotics.Tree.BetheF
+module
+
+public import LatinAsymptotics.Tree.MonoFinC
+public import LatinAsymptotics.Tree.LamPair
+public import LatinAsymptotics.Tree.BetheF
+
+@[expose] public section
 
 /-!
 # The finite-depth monotonicity inequality for the likelihood-ratio laws

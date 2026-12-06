@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.LargeL1
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+module
+
+public import LatinAsymptotics.Tree.LargeL1
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+
+@[expose] public section
 
 /-!
 # The depth-one Bethe functional as a Poisson sum

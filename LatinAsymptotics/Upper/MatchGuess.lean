@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Perm.Cycle.Factors
-import LatinAsymptotics.Upper.RowGuess
+module
+
+public import Mathlib.GroupTheory.Perm.Cycle.Factors
+public import LatinAsymptotics.Upper.RowGuess
+
+@[expose] public section
 
 /-!
 # Guessing the last columns of a row as one block (Proposition "trunc" of the paper)

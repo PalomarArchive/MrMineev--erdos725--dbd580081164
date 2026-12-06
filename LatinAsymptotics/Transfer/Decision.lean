@@ -1,5 +1,9 @@
-import Mathlib.Tactic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 /-!
 # Decision trees: comparison of a pulled-back Bernoulli field with an independent one

@@ -1,5 +1,9 @@
-import Erdos725Proof.Mass
-import Erdos725Proof.AssemblyInputs
+module
+
+public import Erdos725Proof.Mass
+public import Erdos725Proof.AssemblyInputs
+
+@[expose] public section
 
 /-!
 # The number of regular graphs, for fixed `n`

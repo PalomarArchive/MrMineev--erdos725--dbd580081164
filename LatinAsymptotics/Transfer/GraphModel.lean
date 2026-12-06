@@ -1,5 +1,9 @@
-import LatinAsymptotics.Transfer.Decision
-import LatinAsymptotics.Upper.BernoulliMore
+module
+
+public import LatinAsymptotics.Transfer.Decision
+public import LatinAsymptotics.Upper.BernoulliMore
+
+@[expose] public section
 
 /-!
 # The graph model is the Bernoulli model on the columns

@@ -1,5 +1,9 @@
-import Erdos725Proof.SpectralXp
-import Erdos725Proof.SettingIdentities
+module
+
+public import Erdos725Proof.SpectralXp
+public import Erdos725Proof.SettingIdentities
+
+@[expose] public section
 
 /-!
 # Section 8: the bounds under `μ_K` behind Corollary `cor:four`

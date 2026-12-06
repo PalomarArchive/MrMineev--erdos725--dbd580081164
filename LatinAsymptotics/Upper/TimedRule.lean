@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.OrderGibbs
+module
+
+public import LatinAsymptotics.Upper.OrderGibbs
+
+@[expose] public section
 
 /-!
 # Rules that depend on the time of the point

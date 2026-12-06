@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.Mono
-import LatinAsymptotics.Tree.RemBound
-import LatinAsymptotics.Tree.Deriv
+module
+
+public import LatinAsymptotics.Tree.Mono
+public import LatinAsymptotics.Tree.RemBound
+public import LatinAsymptotics.Tree.Deriv
+
+@[expose] public section
 
 /-!
 # The Bethe inequality: the pointwise difference inequality

@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.DenseCost
-import LatinAsymptotics.Upper.RowSum
+module
+
+public import LatinAsymptotics.Upper.DenseCost
+public import LatinAsymptotics.Upper.RowSum
+
+@[expose] public section
 
 /-!
 # Dense row bound, summed over the columns and over all Latin squares (Steps A–E)

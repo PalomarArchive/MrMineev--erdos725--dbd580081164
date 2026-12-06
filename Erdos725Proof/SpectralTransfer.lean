@@ -1,6 +1,10 @@
-import Erdos725Proof.SpectralGap
-import Erdos725Proof.FixedSupportFew
-import Erdos725Proof.Setting
+module
+
+public import Erdos725Proof.SpectralGap
+public import Erdos725Proof.FixedSupportFew
+public import Erdos725Proof.Setting
+
+@[expose] public section
 
 /-!
 # Section 8, Lemma `lem:T`: the transfer identity

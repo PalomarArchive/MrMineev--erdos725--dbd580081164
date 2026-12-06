@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.CycleCount
-import LatinAsymptotics.Upper.Trunc
+module
+
+public import LatinAsymptotics.Upper.CycleCount
+public import LatinAsymptotics.Upper.Trunc
+
+@[expose] public section
 
 /-!
 # Counting alternating cycles (a weak form of Lemma "altcount" and Corollary "alt")

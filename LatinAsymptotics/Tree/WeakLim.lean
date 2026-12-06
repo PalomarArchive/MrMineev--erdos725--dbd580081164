@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.Limit
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+module
+
+public import LatinAsymptotics.Tree.Limit
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+
+@[expose] public section
 
 /-!
 # The weak limit of the posterior law

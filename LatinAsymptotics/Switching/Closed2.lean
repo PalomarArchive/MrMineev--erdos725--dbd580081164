@@ -1,5 +1,9 @@
-import LatinAsymptotics.Switching.Row2
-import LatinAsymptotics.Switching.Dense
+module
+
+public import LatinAsymptotics.Switching.Row2
+public import LatinAsymptotics.Switching.Dense
+
+@[expose] public section
 
 /-!
 # The closed form for Latin rectangles

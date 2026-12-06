@@ -1,6 +1,10 @@
-import LatinAsymptotics.Switching.TouchLevel
-import LatinAsymptotics.Switching.Unroll
-import LatinAsymptotics.Inter.Bound
+module
+
+public import LatinAsymptotics.Switching.TouchLevel
+public import LatinAsymptotics.Switching.Unroll
+public import LatinAsymptotics.Inter.Bound
+
+@[expose] public section
 
 /-!
 # The link probability

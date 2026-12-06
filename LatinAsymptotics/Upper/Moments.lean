@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.InvMoments
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import LatinAsymptotics.Upper.InvMoments
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 /-!
 # Central moments of the binomial distribution and an upper bound for `E ln(1 + B)`

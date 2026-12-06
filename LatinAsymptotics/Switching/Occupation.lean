@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Count
+module
+
+public import LatinAsymptotics.Switching.Count
+
+@[expose] public section
 
 /-!
 # The occupation count

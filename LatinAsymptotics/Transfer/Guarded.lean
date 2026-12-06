@@ -1,4 +1,8 @@
-import LatinAsymptotics.Transfer.Decision
+module
+
+public import LatinAsymptotics.Transfer.Decision
+
+@[expose] public section
 
 /-!
 # Guarded programs

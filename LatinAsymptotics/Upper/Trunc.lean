@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.MatchGuess
-import LatinAsymptotics.Upper.Russo
+module
+
+public import LatinAsymptotics.Upper.MatchGuess
+public import LatinAsymptotics.Upper.Russo
+
+@[expose] public section
 
 /-!
 # The cost of the last block of columns (second part of Proposition "trunc")

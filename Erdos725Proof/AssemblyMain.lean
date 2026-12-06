@@ -1,5 +1,9 @@
-import Erdos725Proof.AssemblyUniform
-import Erdos725Proof.AssemblyComplete
+module
+
+public import Erdos725Proof.AssemblyUniform
+public import Erdos725Proof.AssemblyComplete
+
+@[expose] public section
 
 /-!
 # The final deduction: Erdős Problem 725 from the three inputs

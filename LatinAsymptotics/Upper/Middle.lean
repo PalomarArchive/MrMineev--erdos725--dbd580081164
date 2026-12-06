@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.Main
+module
+
+public import LatinAsymptotics.Upper.Main
+
+@[expose] public section
 
 /-!
 # Reduction of `MiddleBound` to a bound for each time

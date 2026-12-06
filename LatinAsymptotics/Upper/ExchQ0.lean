@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.ExchQ
-import LatinAsymptotics.Intercalates
+module
+
+public import LatinAsymptotics.Upper.ExchQ
+public import LatinAsymptotics.Intercalates
+
+@[expose] public section
 
 /-!
 # Exchangeability: the bound for `Q⁰` (Lemma "exch" of the paper), counting form

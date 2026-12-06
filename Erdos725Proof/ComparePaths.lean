@@ -1,4 +1,8 @@
-import Erdos725Proof.IdealWeight
+module
+
+public import Erdos725Proof.IdealWeight
+
+@[expose] public section
 
 /-!
 # Comparing the counts with the ideal weight along paths

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.LargeL2
+module
+
+public import LatinAsymptotics.Tree.LargeL2
+
+@[expose] public section
 
 /-!
 # The Bethe functional at large rate

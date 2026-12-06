@@ -1,5 +1,9 @@
-import Mathlib.Data.List.Permutation
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.List.Permutation
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # The set of points before a given point in a uniformly random order

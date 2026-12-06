@@ -1,6 +1,10 @@
-import LatinAsymptotics.Gurvits.Stable
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+module
+
+public import LatinAsymptotics.Gurvits.Stable
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+
+@[expose] public section
 
 /-!
 # The product polynomial of a doubly stochastic matrix

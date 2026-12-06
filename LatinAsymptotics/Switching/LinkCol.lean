@@ -1,5 +1,9 @@
-import LatinAsymptotics.Switching.LinkOcc
-import LatinAsymptotics.Switching.SymLevel2
+module
+
+public import LatinAsymptotics.Switching.LinkOcc
+public import LatinAsymptotics.Switching.SymLevel2
+
+@[expose] public section
 
 /-!
 # A link together with an arbitrary symbol in a third column

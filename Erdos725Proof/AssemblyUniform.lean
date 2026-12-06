@@ -1,4 +1,8 @@
-import Erdos725Proof.AssemblyAlgebra
+module
+
+public import Erdos725Proof.AssemblyAlgebra
+
+@[expose] public section
 
 /-!
 # From the paper forms of the inputs to the uniform forms

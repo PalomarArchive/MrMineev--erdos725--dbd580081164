@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Logic.Equiv.Fintype
+module
+
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Logic.Equiv.Fintype
+
+@[expose] public section
 
 /-!
 # Two-cycles of a permutation after a transposition

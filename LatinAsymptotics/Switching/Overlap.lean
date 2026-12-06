@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LinkBound
+module
+
+public import LatinAsymptotics.Switching.LinkBound
+
+@[expose] public section
 
 /-!
 # Overlap counts

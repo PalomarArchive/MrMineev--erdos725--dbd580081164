@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Link
+module
+
+public import LatinAsymptotics.Switching.Link
+
+@[expose] public section
 
 /-!
 # Links and the orbit computation

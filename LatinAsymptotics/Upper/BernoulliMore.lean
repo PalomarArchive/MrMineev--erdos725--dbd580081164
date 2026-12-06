@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.Bernoulli
+module
+
+public import LatinAsymptotics.Upper.Bernoulli
+
+@[expose] public section
 
 /-!
 # More on independent Bernoulli variables

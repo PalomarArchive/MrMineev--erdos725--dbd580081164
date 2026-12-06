@@ -1,4 +1,8 @@
-import LatinAsymptotics.Transfer.Pattern
+module
+
+public import LatinAsymptotics.Transfer.Pattern
+
+@[expose] public section
 
 /-!
 # Counting copies of a pattern in a random Latin square (Lemma "patcount" of the paper)

@@ -1,5 +1,9 @@
-import LatinAsymptotics.RectanglesClosed
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import LatinAsymptotics.RectanglesClosed
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # Latin rectangles and the Godsil–McKay formula

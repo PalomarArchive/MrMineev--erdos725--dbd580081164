@@ -1,6 +1,10 @@
-import LatinAsymptotics.Switching.TauApprox
-import LatinAsymptotics.Switching.LogSum
-import LatinAsymptotics.Switching.Append
+module
+
+public import LatinAsymptotics.Switching.TauApprox
+public import LatinAsymptotics.Switching.LogSum
+public import LatinAsymptotics.Switching.Append
+
+@[expose] public section
 
 /-!
 # The row ratio of Latin rectangles

@@ -1,5 +1,9 @@
-import Erdos725Proof.RegSwitchCount
-import Erdos725Proof.RegSum
+module
+
+public import Erdos725Proof.RegSwitchCount
+public import Erdos725Proof.RegSum
+
+@[expose] public section
 
 /-!
 # The number of simple pairings

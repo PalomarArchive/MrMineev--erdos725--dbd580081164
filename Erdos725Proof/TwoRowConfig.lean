@@ -1,4 +1,8 @@
-import Erdos725Proof.TwoRowSwitch
+module
+
+public import Erdos725Proof.TwoRowSwitch
+
+@[expose] public section
 
 /-!
 # Configurations: the first two rows of a decomposition

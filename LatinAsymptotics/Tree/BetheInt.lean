@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.BethePt
+module
+
+public import LatinAsymptotics.Tree.BethePt
+
+@[expose] public section
 
 /-!
 # The Bethe inequality, integrated over the rate

@@ -1,5 +1,9 @@
-import Erdos725Proof.DegSeqPRec
-import Erdos725Proof.ENear
+module
+
+public import Erdos725Proof.DegSeqPRec
+public import Erdos725Proof.ENear
+
+@[expose] public section
 
 /-!
 # The approximants for the low-density window

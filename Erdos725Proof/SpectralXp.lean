@@ -1,4 +1,8 @@
-import Erdos725Proof.SpectralInv
+module
+
+public import Erdos725Proof.SpectralInv
+
+@[expose] public section
 
 /-!
 # Section 8, Lemma `lem:Xp`: exchangeability over all vertices

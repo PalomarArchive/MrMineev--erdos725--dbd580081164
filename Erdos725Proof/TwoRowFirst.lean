@@ -1,4 +1,8 @@
-import Erdos725Proof.TwoRowMasses
+module
+
+public import Erdos725Proof.TwoRowMasses
+
+@[expose] public section
 
 /-!
 # Exchangeability of the rows and the first bound (Lemma 3.4 – Theorem 3.7)

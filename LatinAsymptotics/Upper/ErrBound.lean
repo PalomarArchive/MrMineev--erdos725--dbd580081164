@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.KappaBound
-import LatinAsymptotics.Upper.RowSum
+module
+
+public import LatinAsymptotics.Upper.KappaBound
+public import LatinAsymptotics.Upper.RowSum
+
+@[expose] public section
 
 /-!
 # The error term of the row bound: `errT C s d ≤ (9 + 3C)/s` for `ds ≥ 4`

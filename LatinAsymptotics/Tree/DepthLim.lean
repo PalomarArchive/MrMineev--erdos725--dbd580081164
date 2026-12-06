@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.LargeL
-import LatinAsymptotics.Tree.Cost
+module
+
+public import LatinAsymptotics.Tree.LargeL
+public import LatinAsymptotics.Tree.Cost
+
+@[expose] public section
 
 /-!
 # The truncated cost is at most the finite-depth logarithmic pairing

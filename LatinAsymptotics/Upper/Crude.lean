@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.EarlyInt
+module
+
+public import LatinAsymptotics.Upper.EarlyInt
+
+@[expose] public section
 
 /-!
 # The crude guess

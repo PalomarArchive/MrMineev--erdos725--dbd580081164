@@ -1,4 +1,8 @@
-import Erdos725Proof.BoundedRec
+module
+
+public import Erdos725Proof.BoundedRec
+
+@[expose] public section
 
 /-!
 # Bounded switch ratios (Section 4, Theorem 4.5)

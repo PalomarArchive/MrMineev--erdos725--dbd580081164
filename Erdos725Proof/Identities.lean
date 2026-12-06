@@ -1,4 +1,8 @@
-import LatinAsymptotics
+module
+
+public import LatinAsymptotics
+
+@[expose] public section
 
 /-!
 # Exact identities: Latin rectangles and decompositions of regular bipartite graphs

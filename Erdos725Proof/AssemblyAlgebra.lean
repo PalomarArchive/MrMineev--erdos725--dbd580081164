@@ -1,4 +1,8 @@
-import Erdos725Proof.AssemblyInputs
+module
+
+public import Erdos725Proof.AssemblyInputs
+
+@[expose] public section
 
 /-!
 # The algebraic identity of the final deduction

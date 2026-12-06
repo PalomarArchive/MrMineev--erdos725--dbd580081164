@@ -1,4 +1,8 @@
-import Erdos725Proof.Identities
+module
+
+public import Erdos725Proof.Identities
+
+@[expose] public section
 
 /-!
 # Perfect matchings of regular bipartite graphs: the permanent inputs of the paper

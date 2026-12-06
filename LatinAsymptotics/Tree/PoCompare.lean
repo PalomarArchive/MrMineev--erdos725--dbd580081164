@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Close
+module
+
+public import LatinAsymptotics.Tree.Close
+
+@[expose] public section
 
 /-!
 # The tree cost against the Poisson cost

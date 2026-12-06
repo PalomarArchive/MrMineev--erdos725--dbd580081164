@@ -1,5 +1,9 @@
-import Erdos725Proof.Identities
-import Erdos725Proof.Half
+module
+
+public import Erdos725Proof.Identities
+public import Erdos725Proof.Half
+
+@[expose] public section
 
 /-!
 # The inputs of the final deduction

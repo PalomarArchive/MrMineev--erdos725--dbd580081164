@@ -1,6 +1,10 @@
-import LatinAsymptotics.Switching.Second2
-import LatinAsymptotics.Switching.LogSum4
-import LatinAsymptotics.Switching.RowFactor2
+module
+
+public import LatinAsymptotics.Switching.Second2
+public import LatinAsymptotics.Switching.LogSum4
+public import LatinAsymptotics.Switching.RowFactor2
+
+@[expose] public section
 
 /-!
 # The row ratio to second order

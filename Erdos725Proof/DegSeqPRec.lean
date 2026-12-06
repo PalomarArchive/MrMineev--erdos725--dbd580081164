@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqRealisable
+module
+
+public import Erdos725Proof.DegSeqRealisable
+
+@[expose] public section
 
 /-!
 # The edge recursion in quotient form

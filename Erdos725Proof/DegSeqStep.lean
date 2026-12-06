@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqStepAux
+module
+
+public import Erdos725Proof.DegSeqStepAux
+
+@[expose] public section
 
 /-!
 # The iteration step for edge probabilities

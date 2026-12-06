@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Cost
+module
+
+public import LatinAsymptotics.Tree.Cost
+
+@[expose] public section
 
 /-!
 # The cost of the cavity rule on the Poisson tree is measurable in the rate

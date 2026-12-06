@@ -1,4 +1,8 @@
-import Erdos725Proof.RegSwitch
+module
+
+public import Erdos725Proof.RegSwitch
+
+@[expose] public section
 
 /-!
 # Double counting for the switchings in the pairing model

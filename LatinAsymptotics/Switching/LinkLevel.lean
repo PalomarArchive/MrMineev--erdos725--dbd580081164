@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LinkCount
+module
+
+public import LatinAsymptotics.Switching.LinkCount
+
+@[expose] public section
 
 /-!
 # Links to a matched and to a free symbol

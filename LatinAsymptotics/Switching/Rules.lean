@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.TouchLevel
+module
+
+public import LatinAsymptotics.Switching.TouchLevel
+
+@[expose] public section
 
 /-!
 # Exact sum rules and the two-sided matched/free comparison

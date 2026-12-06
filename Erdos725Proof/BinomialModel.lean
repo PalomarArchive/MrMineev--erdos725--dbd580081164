@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeq
+module
+
+public import Erdos725Proof.DegSeq
+
+@[expose] public section
 
 /-!
 # The binomial model for degree sequences

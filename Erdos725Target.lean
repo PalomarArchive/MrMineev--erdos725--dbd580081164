@@ -1,4 +1,8 @@
-import LatinAsymptotics
+module
+
+public import LatinAsymptotics
+
+@[expose] public section
 
 /-!
 # Erdős Problem 725: the target statement

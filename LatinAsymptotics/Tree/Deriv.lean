@@ -1,7 +1,11 @@
-import LatinAsymptotics.Tree.DerivPt
-import LatinAsymptotics.Tree.Mecke
-import LatinAsymptotics.Tree.Remainder
-import LatinAsymptotics.Tree.PoBin
+module
+
+public import LatinAsymptotics.Tree.DerivPt
+public import LatinAsymptotics.Tree.Mecke
+public import LatinAsymptotics.Tree.Remainder
+public import LatinAsymptotics.Tree.PoBin
+
+@[expose] public section
 
 /-!
 # The derivative in the rate of the Bethe functional at a fixed law (lower bound)

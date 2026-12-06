@@ -1,7 +1,11 @@
-import LatinAsymptotics.Tree.ScoreP
-import LatinAsymptotics.Tree.Mecke
-import LatinAsymptotics.Tree.SumForm
-import LatinAsymptotics.Tree.Consistent
+module
+
+public import LatinAsymptotics.Tree.ScoreP
+public import LatinAsymptotics.Tree.Mecke
+public import LatinAsymptotics.Tree.SumForm
+public import LatinAsymptotics.Tree.Consistent
+
+@[expose] public section
 
 /-!
 # The Bayes identity for a planted family, and the Mecke formula for single children

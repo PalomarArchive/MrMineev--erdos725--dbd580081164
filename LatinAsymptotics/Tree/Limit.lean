@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.LamPair
+module
+
+public import LatinAsymptotics.Tree.LamPair
+
+@[expose] public section
 
 /-!
 # The limit of the posterior law as the height tends to infinity

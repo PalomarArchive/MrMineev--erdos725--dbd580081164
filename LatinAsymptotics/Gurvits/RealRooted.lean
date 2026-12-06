@@ -1,6 +1,10 @@
-import LatinAsymptotics.Gurvits.Univariate
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Data.Multiset.Fintype
+module
+
+public import LatinAsymptotics.Gurvits.Univariate
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Data.Multiset.Fintype
+
+@[expose] public section
 
 /-!
 # The univariate step for polynomials with nonpositive real roots

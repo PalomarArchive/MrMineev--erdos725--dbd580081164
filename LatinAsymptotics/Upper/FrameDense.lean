@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Frame
-import LatinAsymptotics.Upper.DenseInt
+module
+
+public import LatinAsymptotics.Upper.Frame
+public import LatinAsymptotics.Upper.DenseInt
+
+@[expose] public section
 
 /-!
 # The frame with dense rows

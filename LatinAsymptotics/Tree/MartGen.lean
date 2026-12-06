@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Mart
+module
+
+public import LatinAsymptotics.Tree.Mart
+
+@[expose] public section
 
 /-!
 # The posterior martingale for a general pair of marks

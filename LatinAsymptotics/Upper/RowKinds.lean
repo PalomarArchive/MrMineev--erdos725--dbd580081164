@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Crude
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import LatinAsymptotics.Upper.Crude
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # The three kinds of rows, and the sums over the rows

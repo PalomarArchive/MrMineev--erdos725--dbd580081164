@@ -1,6 +1,10 @@
-import LatinAsymptotics.Statement
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+module
+
+public import LatinAsymptotics.Statement
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+
+@[expose] public section
 
 /-!
 # Extending a Latin rectangle by one row

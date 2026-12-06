@@ -1,4 +1,8 @@
-import LatinAsymptotics
+module
+
+public import LatinAsymptotics
+
+@[expose] public section
 
 /-!
 # Main results

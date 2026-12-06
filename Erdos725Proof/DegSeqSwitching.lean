@@ -1,5 +1,9 @@
-import Erdos725Proof.DegSeqRecursion
-import Erdos725Proof.TwoRowSwitch
+module
+
+public import Erdos725Proof.DegSeqRecursion
+public import Erdos725Proof.TwoRowSwitch
+
+@[expose] public section
 
 /-!
 # The edge probability bound from one switching

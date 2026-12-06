@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.ScoreE
+module
+
+public import LatinAsymptotics.Tree.ScoreE
+
+@[expose] public section
 
 /-!
 # The scoring inequality for a planted family

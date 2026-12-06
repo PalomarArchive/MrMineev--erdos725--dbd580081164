@@ -1,6 +1,10 @@
-import Mathlib.Data.Fintype.CardEmbedding
-import Mathlib.Logic.Equiv.Fintype
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Logic.Equiv.Fintype
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Counting permutations by their restriction to a subset

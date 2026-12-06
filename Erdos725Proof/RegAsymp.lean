@@ -1,4 +1,8 @@
-import Erdos725Proof.RegReal
+module
+
+public import Erdos725Proof.RegReal
+
+@[expose] public section
 
 /-!
 # The number of sparse regular bipartite graphs

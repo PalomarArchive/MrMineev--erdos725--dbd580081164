@@ -1,4 +1,8 @@
-import Erdos725Target
+module
+
+public import Erdos725Target
+
+@[expose] public section
 
 /-!
 # The target statement for `n - k ≥ n / Λ`

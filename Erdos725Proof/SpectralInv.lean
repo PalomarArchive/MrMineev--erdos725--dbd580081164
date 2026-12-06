@@ -1,5 +1,9 @@
-import Erdos725Proof.SpectralMeasure
-import Erdos725Proof.ThmCDefs
+module
+
+public import Erdos725Proof.SpectralMeasure
+public import Erdos725Proof.ThmCDefs
+
+@[expose] public section
 
 /-!
 # Section 8: invariance of `μ_K` and the a priori bound (Lemma `lem:apriori`)

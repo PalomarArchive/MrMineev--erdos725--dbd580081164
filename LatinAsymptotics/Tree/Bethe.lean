@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Laplace
+module
+
+public import LatinAsymptotics.Tree.Laplace
+
+@[expose] public section
 
 /-!
 # The logarithmic pairing and its Laplace form

@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.MartGen
-import LatinAsymptotics.Tree.SumForm
+module
+
+public import LatinAsymptotics.Tree.MartGen
+public import LatinAsymptotics.Tree.SumForm
+
+@[expose] public section
 
 /-!
 # Coupling of the likelihood ratios at two rates

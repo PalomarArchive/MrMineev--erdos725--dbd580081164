@@ -1,4 +1,8 @@
-import Erdos725Proof.FixedSupportW
+module
+
+public import Erdos725Proof.FixedSupportW
+
+@[expose] public section
 
 /-!
 # Non-simple walks (paper, Section 7, Lemma `lem:NS`)

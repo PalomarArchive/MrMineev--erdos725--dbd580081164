@@ -1,4 +1,8 @@
-import LatinAsymptotics.Transfer.Cavity
+module
+
+public import LatinAsymptotics.Transfer.Cavity
+
+@[expose] public section
 
 /-!
 # The cavity rule on the universal cover

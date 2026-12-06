@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.FrameDense
-import LatinAsymptotics.Upper.PhiBound
-import LatinAsymptotics.Upper.ErrBound
+module
+
+public import LatinAsymptotics.Upper.FrameDense
+public import LatinAsymptotics.Upper.PhiBound
+public import LatinAsymptotics.Upper.ErrBound
+
+@[expose] public section
 
 /-!
 # The row rule on `s ≥ Λ/d`, integrated

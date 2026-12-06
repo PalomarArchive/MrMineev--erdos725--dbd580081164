@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Laws
-import Mathlib.Probability.Kernel.MeasurableLIntegral
+module
+
+public import LatinAsymptotics.Tree.Laws
+public import Mathlib.Probability.Kernel.MeasurableLIntegral
+
+@[expose] public section
 
 /-!
 # Measurability in the rate

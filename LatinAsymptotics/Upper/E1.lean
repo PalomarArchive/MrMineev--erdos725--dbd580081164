@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Consts
-import LatinAsymptotics.Upper.Trunc
+module
+
+public import LatinAsymptotics.Upper.Consts
+public import LatinAsymptotics.Upper.Trunc
+
+@[expose] public section
 
 /-!
 # Closed form of `e₁ = E 1/(1 + B_{d-1})`

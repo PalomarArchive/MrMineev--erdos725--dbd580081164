@@ -1,4 +1,8 @@
-import LatinAsymptotics.RowExtension
+module
+
+public import LatinAsymptotics.RowExtension
+
+@[expose] public section
 
 /-!
 # Entropy set-up (Section 3 of the paper), in counting form

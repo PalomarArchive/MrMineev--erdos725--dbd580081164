@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.LawProp
-import LatinAsymptotics.Tree.RootLaw
+module
+
+public import LatinAsymptotics.Tree.LawProp
+public import LatinAsymptotics.Tree.RootLaw
+
+@[expose] public section
 
 /-!
 # The Poisson recursion

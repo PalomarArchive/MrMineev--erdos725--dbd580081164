@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.Bethe
-import LatinAsymptotics.Tree.Mecke
-import LatinAsymptotics.Tree.Weak
+module
+
+public import LatinAsymptotics.Tree.Bethe
+public import LatinAsymptotics.Tree.Mecke
+public import LatinAsymptotics.Tree.Weak
+
+@[expose] public section
 
 /-!
 # The Bethe functional

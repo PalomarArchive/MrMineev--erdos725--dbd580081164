@@ -1,5 +1,9 @@
-import Erdos725Proof.TalagrandDistance
-import Erdos725Proof.LatalaNet
+module
+
+public import Erdos725Proof.TalagrandDistance
+public import Erdos725Proof.LatalaNet
+
+@[expose] public section
 
 /-!
 # The operator norm of a random matrix with independent bounded centred entries

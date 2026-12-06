@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.ExchQ0
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import LatinAsymptotics.Upper.ExchQ0
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 /-!
 # Patterns and their copies in a Latin square

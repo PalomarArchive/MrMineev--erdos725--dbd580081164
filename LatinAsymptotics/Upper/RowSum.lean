@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.Assemble
-import LatinAsymptotics.Upper.ExchQ
-import LatinAsymptotics.Upper.ExchQ0
+module
+
+public import LatinAsymptotics.Upper.Assemble
+public import LatinAsymptotics.Upper.ExchQ
+public import LatinAsymptotics.Upper.ExchQ0
+
+@[expose] public section
 
 /-!
 # The row rule, summed over the columns and over all Latin squares

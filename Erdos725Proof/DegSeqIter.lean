@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqBase
+module
+
+public import Erdos725Proof.DegSeqBase
+
+@[expose] public section
 
 /-!
 # Iterating the two steps

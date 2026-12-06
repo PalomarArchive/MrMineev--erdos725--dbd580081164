@@ -1,5 +1,9 @@
-import LatinAsymptotics.Transfer.Assemble
-import LatinAsymptotics.Upper.Moments
+module
+
+public import LatinAsymptotics.Transfer.Assemble
+public import LatinAsymptotics.Upper.Moments
+
+@[expose] public section
 
 /-!
 # The cost when many symbols are available

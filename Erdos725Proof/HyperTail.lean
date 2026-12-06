@@ -1,4 +1,8 @@
-import Erdos725Proof.BinomialModel
+module
+
+public import Erdos725Proof.BinomialModel
+
+@[expose] public section
 
 /-!
 # Tails of one column degree of a uniform graph with `m` cells

@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026 The Erdos725 Project. All rights reserved.
 -/
-import Erdos725Proof.ThmCDefs
+module
+
+public import Erdos725Proof.ThmCDefs
+
+@[expose] public section
 
 /-!
 # Section 9 (`sec:thmC`): exact level identities

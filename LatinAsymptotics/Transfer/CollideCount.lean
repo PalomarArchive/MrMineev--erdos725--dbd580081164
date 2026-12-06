@@ -1,7 +1,11 @@
-import LatinAsymptotics.Transfer.Collide
-import LatinAsymptotics.Transfer.BadBound
-import LatinAsymptotics.Transfer.PatternCount
-import LatinAsymptotics.Intercalates
+module
+
+public import LatinAsymptotics.Transfer.Collide
+public import LatinAsymptotics.Transfer.BadBound
+public import LatinAsymptotics.Transfer.PatternCount
+public import LatinAsymptotics.Intercalates
+
+@[expose] public section
 
 /-!
 # The total charge for the repeated columns

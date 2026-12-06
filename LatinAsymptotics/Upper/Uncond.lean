@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Weak
-import LatinAsymptotics.LowerBound
+module
+
+public import LatinAsymptotics.Upper.Weak
+public import LatinAsymptotics.LowerBound
+
+@[expose] public section
 
 /-!
 # An unconditional upper bound with error `O(n ln n)`

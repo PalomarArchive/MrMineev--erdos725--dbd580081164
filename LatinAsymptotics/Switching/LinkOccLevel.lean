@@ -1,5 +1,9 @@
-import LatinAsymptotics.Switching.LinkOcc
-import LatinAsymptotics.Switching.TouchLevel
+module
+
+public import LatinAsymptotics.Switching.LinkOcc
+public import LatinAsymptotics.Switching.TouchLevel
+
+@[expose] public section
 
 /-!
 # A link with the linked symbol in a matched or a free third column

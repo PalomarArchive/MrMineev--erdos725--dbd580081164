@@ -1,5 +1,9 @@
-import Erdos725Proof.ComparePaths
-import Erdos725Proof.SubsetMoments
+module
+
+public import Erdos725Proof.ComparePaths
+public import Erdos725Proof.SubsetMoments
+
+@[expose] public section
 
 /-!
 # The masses of the good set

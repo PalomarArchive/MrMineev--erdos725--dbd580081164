@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LogSum2
+module
+
+public import LatinAsymptotics.Switching.LogSum2
+
+@[expose] public section
 
 /-!
 # Auxiliary real analysis for the second-order summation

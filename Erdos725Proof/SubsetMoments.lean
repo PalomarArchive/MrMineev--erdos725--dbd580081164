@@ -1,5 +1,9 @@
-import Erdos725Proof.IdealWeight
-import Erdos725Proof.HyperTail
+module
+
+public import Erdos725Proof.IdealWeight
+public import Erdos725Proof.HyperTail
+
+@[expose] public section
 
 /-!
 # Second moment of $\sigma^2$ of the column degrees of a uniform graph with `m` cells

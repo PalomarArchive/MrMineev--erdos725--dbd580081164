@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.RowBound
+module
+
+public import LatinAsymptotics.Upper.RowBound
+
+@[expose] public section
 
 /-!
 # The row bound for a fixed column and a fixed `s`: main estimate

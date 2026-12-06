@@ -1,6 +1,10 @@
-import LatinAsymptotics.LowerBound
-import LatinAsymptotics.Upper.Uncond
-import LatinAsymptotics.Tree.PoFinal
+module
+
+public import LatinAsymptotics.LowerBound
+public import LatinAsymptotics.Upper.Uncond
+public import LatinAsymptotics.Tree.PoFinal
+
+@[expose] public section
 
 /-!
 # Latin rectangles

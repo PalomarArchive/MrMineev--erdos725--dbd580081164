@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.BernoulliMore
+module
+
+public import LatinAsymptotics.Upper.BernoulliMore
+
+@[expose] public section
 
 /-!
 # Dense row bound: expectations of `|U \ I₂| · f₁|U ∩ I₁| · f₂|U ∩ I₂|`

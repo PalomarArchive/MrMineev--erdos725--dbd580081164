@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.WordLaw
+module
+
+public import LatinAsymptotics.Tree.WordLaw
+
+@[expose] public section
 
 /-!
 # Laws as positive normalised linear functionals on bounded functions

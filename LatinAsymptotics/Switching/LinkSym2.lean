@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LinkSym
+module
+
+public import LatinAsymptotics.Switching.LinkSym
+
+@[expose] public section
 
 /-!
 # A third symbol in the second column of a link

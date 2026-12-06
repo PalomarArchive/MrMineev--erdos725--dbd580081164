@@ -1,7 +1,11 @@
-import Erdos725Proof.SpectralNumeric
-import Erdos725Proof.LatalaSpectral
-import Erdos725Proof.FixedSupportSpectral
-import Erdos725Proof.FixedSupportOrth
+module
+
+public import Erdos725Proof.SpectralNumeric
+public import Erdos725Proof.LatalaSpectral
+public import Erdos725Proof.FixedSupportSpectral
+public import Erdos725Proof.FixedSupportOrth
+
+@[expose] public section
 
 /-!
 # Section 8, Lemma `lem:S`: the spectral gap of the leftover graph

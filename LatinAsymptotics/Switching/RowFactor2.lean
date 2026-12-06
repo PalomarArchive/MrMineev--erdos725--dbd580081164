@@ -1,5 +1,9 @@
-import LatinAsymptotics.Switching.ClosedForm
-import LatinAsymptotics.Switching.LogSum3
+module
+
+public import LatinAsymptotics.Switching.ClosedForm
+public import LatinAsymptotics.Switching.LogSum3
+
+@[expose] public section
 
 /-!
 # The logarithm of the row factor to second order

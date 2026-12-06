@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.Mono
-import LatinAsymptotics.Tree.Pair
-import LatinAsymptotics.Tree.BetheInt
+module
+
+public import LatinAsymptotics.Tree.Mono
+public import LatinAsymptotics.Tree.Pair
+public import LatinAsymptotics.Tree.BetheInt
+
+@[expose] public section
 
 /-!
 # The Bethe functional decreases with the depth

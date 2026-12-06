@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Canon
+module
+
+public import LatinAsymptotics.Switching.Canon
+
+@[expose] public section
 
 /-!
 # The link probability to second order

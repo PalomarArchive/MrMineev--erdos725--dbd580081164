@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Weak
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import LatinAsymptotics.Tree.Weak
+public import Mathlib.Analysis.Convex.Deriv
+
+@[expose] public section
 
 /-!
 # Convex order in the rate, for the limit laws

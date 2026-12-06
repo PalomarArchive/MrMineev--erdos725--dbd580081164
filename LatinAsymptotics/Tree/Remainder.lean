@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.BetheF
-import LatinAsymptotics.Tree.KeyInt
+module
+
+public import LatinAsymptotics.Tree.BetheF
+public import LatinAsymptotics.Tree.KeyInt
+
+@[expose] public section
 
 /-!
 # The second-order remainder of the Bethe functional

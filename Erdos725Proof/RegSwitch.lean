@@ -1,4 +1,8 @@
-import Erdos725Proof.RegPairing
+module
+
+public import Erdos725Proof.RegPairing
+
+@[expose] public section
 
 /-!
 # Switchings in the pairing model

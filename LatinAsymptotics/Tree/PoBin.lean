@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.PoSemi
-import LatinAsymptotics.Upper.InvMoments
-import LatinAsymptotics.Upper.DenseCost
+module
+
+public import LatinAsymptotics.Tree.PoSemi
+public import LatinAsymptotics.Upper.InvMoments
+public import LatinAsymptotics.Upper.DenseCost
+
+@[expose] public section
 
 /-!
 # Binomial against Poisson

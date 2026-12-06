@@ -1,4 +1,8 @@
-import Erdos725Proof.BoundedOdds
+module
+
+public import Erdos725Proof.BoundedOdds
+
+@[expose] public section
 
 /-!
 # The recursion for `Λ_h` (Section 4, Theorem 4.4)

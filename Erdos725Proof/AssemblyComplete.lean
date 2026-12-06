@@ -1,4 +1,8 @@
-import Erdos725Proof.Identities
+module
+
+public import Erdos725Proof.Identities
+
+@[expose] public section
 
 /-!
 # Latin squares and Latin rectangles with one missing row

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.DenseConsts
+module
+
+public import LatinAsymptotics.Upper.DenseConsts
+
+@[expose] public section
 
 /-!
 # Dense row bound: Steps C and D

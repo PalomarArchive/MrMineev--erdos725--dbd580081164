@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.RowGuess
-import Mathlib.Basic.ENNReal.Inv
-import Mathlib.Basic.ENNReal.BigOperators
+module
+
+public import LatinAsymptotics.Upper.RowGuess
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Basic.ENNReal.BigOperators
+
+@[expose] public section
 
 /-!
 # The cavity rule on a bipartite graph

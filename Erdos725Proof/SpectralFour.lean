@@ -1,4 +1,8 @@
-import Erdos725Proof.SpectralFourP
+module
+
+public import Erdos725Proof.SpectralFourP
+
+@[expose] public section
 
 /-!
 # Section 8, Corollary `cor:four`: the four-term bounds (`ThmC.ThmCFour`)

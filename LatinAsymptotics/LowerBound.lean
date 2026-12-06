@@ -1,8 +1,12 @@
-import LatinAsymptotics.RowExtension
-import LatinAsymptotics.Gurvits.ProductPolynomial
-import LatinAsymptotics.ProductAsymptotics
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+module
+
+public import LatinAsymptotics.RowExtension
+public import LatinAsymptotics.Gurvits.ProductPolynomial
+public import LatinAsymptotics.ProductAsymptotics
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+
+@[expose] public section
 
 /-!
 # Lower bound

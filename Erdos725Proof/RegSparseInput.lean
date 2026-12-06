@@ -1,5 +1,9 @@
-import Erdos725Proof.AssemblyInputs
-import Erdos725Proof.RegAsymp
+module
+
+public import Erdos725Proof.AssemblyInputs
+public import Erdos725Proof.RegAsymp
+
+@[expose] public section
 
 /-!
 # The input `RegCountSparse` is a theorem

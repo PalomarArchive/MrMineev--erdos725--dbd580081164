@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.MonoFinA
+module
+
+public import LatinAsymptotics.Tree.MonoFinA
+
+@[expose] public section
 
 /-!
 # Summing the planted-family inequality over the Poisson number of children

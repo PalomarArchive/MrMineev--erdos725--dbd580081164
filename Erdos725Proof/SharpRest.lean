@@ -1,4 +1,8 @@
-import Erdos725Proof.SharpInvolution
+module
+
+public import Erdos725Proof.SharpInvolution
+
+@[expose] public section
 
 /-!
 # The rest term (Section 5, Lemmas `lem:struct` and `lem:rest`)

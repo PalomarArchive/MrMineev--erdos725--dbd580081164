@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.TouchCongr
+module
+
+public import LatinAsymptotics.Switching.TouchCongr
+
+@[expose] public section
 
 /-!
 # Touching chains of a matched and of a free column

@@ -1,5 +1,9 @@
-import LatinAsymptotics.Switching.TouchRatio
-import LatinAsymptotics.Switching.Rules
+module
+
+public import LatinAsymptotics.Switching.TouchRatio
+public import LatinAsymptotics.Switching.Rules
+
+@[expose] public section
 
 /-!
 # Transport of touching-chain counts to the last three indices

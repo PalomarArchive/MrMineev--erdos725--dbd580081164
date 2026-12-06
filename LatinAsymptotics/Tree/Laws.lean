@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Consistent
+module
+
+public import LatinAsymptotics.Tree.Consistent
+
+@[expose] public section
 
 /-!
 # The laws of the likelihood ratios on the Poisson tree

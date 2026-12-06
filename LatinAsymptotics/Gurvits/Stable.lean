@@ -1,5 +1,9 @@
-import LatinAsymptotics.Gurvits.Capacity
-import LatinAsymptotics.Gurvits.RealRooted
+module
+
+public import LatinAsymptotics.Gurvits.Capacity
+public import LatinAsymptotics.Gurvits.RealRooted
+
+@[expose] public section
 
 /-!
 # The one-variable step for H-stable polynomials (Laurent–Schrijver, Theorem 1)

@@ -1,9 +1,13 @@
-import Erdos725Proof.AssemblyMain
-import Erdos725Proof.RegSparseInput
-import Erdos725Proof.SharpMain
-import Erdos725Proof.ThmCMain
-import Erdos725Proof.SpectralFour
-import Erdos725Proof.MidAsymp
+module
+
+public import Erdos725Proof.AssemblyMain
+public import Erdos725Proof.RegSparseInput
+public import Erdos725Proof.SharpMain
+public import Erdos725Proof.ThmCMain
+public import Erdos725Proof.SpectralFour
+public import Erdos725Proof.MidAsymp
+
+@[expose] public section
 
 /-!
 # Erdős Problem 725: the final theorem

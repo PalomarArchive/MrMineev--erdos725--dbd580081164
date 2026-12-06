@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Final
-import LatinAsymptotics.Intercalates
+module
+
+public import LatinAsymptotics.Upper.Final
+public import LatinAsymptotics.Intercalates
+
+@[expose] public section
 
 /-!
 # An upper bound with error `O(n ln n)`, conditional only on the intercalate bound

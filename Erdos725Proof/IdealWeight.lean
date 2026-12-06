@@ -1,5 +1,9 @@
-import Erdos725Proof.DegSeqRatio
-import Erdos725Proof.BinomialModel
+module
+
+public import Erdos725Proof.DegSeqRatio
+public import Erdos725Proof.BinomialModel
+
+@[expose] public section
 
 /-!
 # The ideal weight

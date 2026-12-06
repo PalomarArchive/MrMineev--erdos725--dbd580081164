@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.Poisson
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import LatinAsymptotics.Tree.Poisson
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.WithDensity
+
+@[expose] public section
 
 /-!
 # The consistency of the laws below matched and unmatched vertices

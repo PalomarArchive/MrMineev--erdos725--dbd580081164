@@ -1,8 +1,12 @@
-import Erdos725Proof.Matchings
-import LatinAsymptotics.LowerBound
-import LatinAsymptotics.ProductAsymptotics
-import LatinAsymptotics.Upper.DenseInt
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import Erdos725Proof.Matchings
+public import LatinAsymptotics.LowerBound
+public import LatinAsymptotics.ProductAsymptotics
+public import LatinAsymptotics.Upper.DenseInt
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # Section 8, Lemma `lem:S`, step (1): the numerical comparison

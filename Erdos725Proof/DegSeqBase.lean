@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqStepY
+module
+
+public import Erdos725Proof.DegSeqStepY
+
+@[expose] public section
 
 /-!
 # The starting bounds for the iteration

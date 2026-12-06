@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.RectStep
-import LatinAsymptotics.GodsilMcKay
+module
+
+public import LatinAsymptotics.Upper.RectStep
+public import LatinAsymptotics.GodsilMcKay
+
+@[expose] public section
 
 /-!
 # Latin rectangles: the Godsil–McKay formula up to `exp (O(n ln (n / (n - k))))`

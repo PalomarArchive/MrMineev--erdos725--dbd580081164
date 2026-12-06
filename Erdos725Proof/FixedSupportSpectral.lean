@@ -1,4 +1,8 @@
-import Erdos725Proof.Identities
+module
+
+public import Erdos725Proof.Identities
+
+@[expose] public section
 
 /-!
 # Powers of a rank-one perturbation (paper, Section 7, proof of Lemma `lem:M`)

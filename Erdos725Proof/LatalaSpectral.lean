@@ -1,5 +1,9 @@
-import Erdos725Proof.Latala
-import Erdos725Proof.Talagrand
+module
+
+public import Erdos725Proof.Latala
+public import Erdos725Proof.Talagrand
+
+@[expose] public section
 
 /-!
 # The operator norm of a centred random `0`–`1` matrix: step (3) of Lemma `lem:S`

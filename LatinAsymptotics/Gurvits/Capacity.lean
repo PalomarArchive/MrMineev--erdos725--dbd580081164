@@ -1,6 +1,10 @@
-import LatinAsymptotics.Gurvits.Univariate
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+module
+
+public import LatinAsymptotics.Gurvits.Univariate
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+
+@[expose] public section
 
 /-!
 # Capacity of H-stable polynomials (Gurvits; Laurent–Schrijver)

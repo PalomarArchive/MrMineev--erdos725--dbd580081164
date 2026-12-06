@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.RandomOrder
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import LatinAsymptotics.Upper.RandomOrder
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-!
 # The Beta integral, and the random order as a mixture of Bernoulli sets

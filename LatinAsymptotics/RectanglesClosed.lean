@@ -1,5 +1,9 @@
-import LatinAsymptotics.Rectangles
-import Mathlib.NumberTheory.Harmonic.Defs
+module
+
+public import LatinAsymptotics.Rectangles
+public import Mathlib.NumberTheory.Harmonic.Defs
+
+@[expose] public section
 
 /-!
 # Latin rectangles: closed form

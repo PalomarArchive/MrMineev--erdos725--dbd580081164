@@ -1,5 +1,9 @@
-import Erdos725Proof.FixedSupportOrth
-import Erdos725Proof.Matchings
+module
+
+public import Erdos725Proof.FixedSupportOrth
+public import Erdos725Proof.Matchings
+
+@[expose] public section
 
 /-!
 # The dummy-vertex matrix (paper, Section 7, proof of Lemma `lem:M`)

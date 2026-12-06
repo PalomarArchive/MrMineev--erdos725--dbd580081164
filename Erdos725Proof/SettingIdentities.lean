@@ -1,4 +1,8 @@
-import Erdos725Proof.Setting
+module
+
+public import Erdos725Proof.Setting
+
+@[expose] public section
 
 /-!
 # Section 6 of the paper: the exact identities

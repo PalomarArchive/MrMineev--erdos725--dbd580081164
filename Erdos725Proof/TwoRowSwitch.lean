@@ -1,4 +1,8 @@
-import Erdos725Proof.SwitchPaths
+module
+
+public import Erdos725Proof.SwitchPaths
+
+@[expose] public section
 
 /-!
 # Switches of regular bipartite graphs and bounds for switch ratios

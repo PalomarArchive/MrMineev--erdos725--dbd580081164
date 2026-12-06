@@ -1,4 +1,8 @@
-import Erdos725Proof.FixedSupportNS
+module
+
+public import Erdos725Proof.FixedSupportNS
+
+@[expose] public section
 
 /-!
 # Marginals of weighted permutations (paper, Section 7, Corollary `cor:W`)

@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.Compound
-import LatinAsymptotics.Tree.ParentMap
-import LatinAsymptotics.Tree.ParentZ
+module
+
+public import LatinAsymptotics.Tree.Compound
+public import LatinAsymptotics.Tree.ParentMap
+public import LatinAsymptotics.Tree.ParentZ
+
+@[expose] public section
 
 /-!
 # Parents whose mark depends on the children through a sum

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Laws
+module
+
+public import LatinAsymptotics.Tree.Laws
+
+@[expose] public section
 
 /-!
 # Parents with additional independent randomness

@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.DenseTerm
-import LatinAsymptotics.Upper.RowBoundMain
+module
+
+public import LatinAsymptotics.Upper.DenseTerm
+public import LatinAsymptotics.Upper.RowBoundMain
+
+@[expose] public section
 
 /-!
 # Dense row bound: Steps B–E for a fixed column and a fixed `s`

@@ -1,4 +1,8 @@
-import Erdos725Proof.Identities
+module
+
+public import Erdos725Proof.Identities
+
+@[expose] public section
 
 /-!
 # Switches and switch paths (Definition 2.3 and Lemma 2.4 of the paper)

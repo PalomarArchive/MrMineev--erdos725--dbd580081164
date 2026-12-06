@@ -1,4 +1,8 @@
-import Erdos725Proof.Identities
+module
+
+public import Erdos725Proof.Identities
+
+@[expose] public section
 
 /-!
 # Matchings with `K` edges; small matchings cover few vertices (paper, Lemma `lem:few`)

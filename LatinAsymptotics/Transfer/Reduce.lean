@@ -1,5 +1,9 @@
-import LatinAsymptotics.Transfer.TransferThm
-import LatinAsymptotics.Upper.Middle
+module
+
+public import LatinAsymptotics.Transfer.TransferThm
+public import LatinAsymptotics.Upper.Middle
+
+@[expose] public section
 
 /-!
 # Reduction of `PointwiseMiddle` to a statement about the tree of words

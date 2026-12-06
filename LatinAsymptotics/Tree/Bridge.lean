@@ -1,7 +1,11 @@
-import LatinAsymptotics.Tree.Laws
-import LatinAsymptotics.Tree.LawProp
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import LatinAsymptotics.Tree.Laws
+public import LatinAsymptotics.Tree.LawProp
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+@[expose] public section
 
 /-!
 # The message functionals are integrals against the laws `nuU`, `nuD`

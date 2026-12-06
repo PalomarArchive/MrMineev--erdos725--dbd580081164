@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.DenseG
-import LatinAsymptotics.Upper.Beta
-import LatinAsymptotics.ProductAsymptotics
+module
+
+public import LatinAsymptotics.Upper.DenseG
+public import LatinAsymptotics.Upper.Beta
+public import LatinAsymptotics.ProductAsymptotics
+
+@[expose] public section
 
 /-!
 # Dense row bound: the integrals of `β` and Stirling's upper bound

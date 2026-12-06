@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqApprox
+module
+
+public import Erdos725Proof.DegSeqApprox
+
+@[expose] public section
 
 /-!
 # Real-variable lemmas for the iteration step

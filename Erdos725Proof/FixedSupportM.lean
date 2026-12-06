@@ -1,5 +1,9 @@
-import Erdos725Proof.FixedSupportMarg
-import Erdos725Proof.FixedSupportRho
+module
+
+public import Erdos725Proof.FixedSupportMarg
+public import Erdos725Proof.FixedSupportRho
+
+@[expose] public section
 
 /-!
 # Monomer–dimer marginals (paper, Section 7, Lemma `lem:M`)

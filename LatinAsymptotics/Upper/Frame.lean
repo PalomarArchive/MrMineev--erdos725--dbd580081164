@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.RowSum
-import LatinAsymptotics.LowerBound
+module
+
+public import LatinAsymptotics.Upper.RowSum
+public import LatinAsymptotics.LowerBound
+
+@[expose] public section
 
 /-!
 # The frame of the transfer theorem

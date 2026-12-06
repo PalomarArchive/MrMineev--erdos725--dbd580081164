@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqIter
+module
+
+public import Erdos725Proof.DegSeqIter
+
+@[expose] public section
 
 /-!
 # The ratio of counts for neighbouring degree sequences

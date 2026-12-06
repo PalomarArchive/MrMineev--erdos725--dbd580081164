@@ -1,4 +1,8 @@
-import Erdos725Proof
+module
+
+public import Erdos725Proof
+
+@[expose] public section
 
 /-!
 # Verification of the main theorem

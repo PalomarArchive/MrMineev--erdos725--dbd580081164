@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Sequential
-import LatinAsymptotics.Upper.BernoulliMore
+module
+
+public import LatinAsymptotics.Upper.Sequential
+public import LatinAsymptotics.Upper.BernoulliMore
+
+@[expose] public section
 
 /-!
 # The guess of the row bound (Proposition "row", Step 1)

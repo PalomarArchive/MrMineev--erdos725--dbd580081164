@@ -1,6 +1,10 @@
-import LatinAsymptotics.Transfer.Repeat
-import LatinAsymptotics.Transfer.LatinCover
-import LatinAsymptotics.Transfer.Pattern
+module
+
+public import LatinAsymptotics.Transfer.Repeat
+public import LatinAsymptotics.Transfer.LatinCover
+public import LatinAsymptotics.Transfer.Pattern
+
+@[expose] public section
 
 /-!
 # Two words at the same column give a copy of a pattern (Lemma "patterns" of the paper)

@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.Leftover
-import LatinAsymptotics.Upper.AltCount
-import LatinAsymptotics.Upper.Trunc
+module
+
+public import LatinAsymptotics.Upper.Leftover
+public import LatinAsymptotics.Upper.AltCount
+public import LatinAsymptotics.Upper.Trunc
+
+@[expose] public section
 
 /-!
 # The master inequality with three time intervals

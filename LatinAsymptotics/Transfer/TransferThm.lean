@@ -1,4 +1,8 @@
-import LatinAsymptotics.Transfer.Tail
+module
+
+public import LatinAsymptotics.Transfer.Tail
+
+@[expose] public section
 
 /-!
 # The transfer theorem

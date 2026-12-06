@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Swap
+module
+
+public import LatinAsymptotics.Switching.Swap
+
+@[expose] public section
 
 /-!
 # Chains of rows in two columns

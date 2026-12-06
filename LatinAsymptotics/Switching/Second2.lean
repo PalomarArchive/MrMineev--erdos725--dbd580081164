@@ -1,6 +1,10 @@
-import LatinAsymptotics.Switching.Second
-import LatinAsymptotics.Switching.TauSecond
-import LatinAsymptotics.Switching.RowRatio
+module
+
+public import LatinAsymptotics.Switching.Second
+public import LatinAsymptotics.Switching.TauSecond
+public import LatinAsymptotics.Switching.RowRatio
+
+@[expose] public section
 
 /-!
 # The refined expansion of the link probability

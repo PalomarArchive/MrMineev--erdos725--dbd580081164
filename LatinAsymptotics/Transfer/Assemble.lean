@@ -1,5 +1,9 @@
-import LatinAsymptotics.Transfer.CollideCount
-import LatinAsymptotics.Transfer.GraphModel
+module
+
+public import LatinAsymptotics.Transfer.CollideCount
+public import LatinAsymptotics.Transfer.GraphModel
+
+@[expose] public section
 
 /-!
 # The cost of an exploration in the graph and on the tree

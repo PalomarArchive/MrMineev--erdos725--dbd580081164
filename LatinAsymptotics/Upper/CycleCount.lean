@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Perm.Cycle.Factors
-import Mathlib.Tactic
+module
+
+public import Mathlib.GroupTheory.Perm.Cycle.Factors
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Counting cycles by walks

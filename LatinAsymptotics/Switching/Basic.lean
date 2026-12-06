@@ -1,4 +1,8 @@
-import LatinAsymptotics.RowExtension
+module
+
+public import LatinAsymptotics.RowExtension
+
+@[expose] public section
 
 /-!
 # Latin rectangles avoiding diagonal cells

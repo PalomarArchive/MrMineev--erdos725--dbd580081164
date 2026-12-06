@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.LapClose
+module
+
+public import LatinAsymptotics.Tree.LapClose
+
+@[expose] public section
 
 /-!
 # The second-order remainder is `O(ε^{3/2})`

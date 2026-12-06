@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.PoCompare
-import LatinAsymptotics.Transfer.Reduce
+module
+
+public import LatinAsymptotics.Tree.PoCompare
+public import LatinAsymptotics.Transfer.Reduce
+
+@[expose] public section
 
 /-!
 # Reduction of the tree limit to the Poisson tree

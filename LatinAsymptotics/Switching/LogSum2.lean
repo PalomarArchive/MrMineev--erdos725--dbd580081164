@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LogSum
+module
+
+public import LatinAsymptotics.Switching.LogSum
+
+@[expose] public section
 
 /-!
 # Second-order summation of the logarithms of the level ratios (pure real analysis)

@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.Consts
-import LatinAsymptotics.Upper.DensePair
-import LatinAsymptotics.Upper.InvMoments
+module
+
+public import LatinAsymptotics.Upper.Consts
+public import LatinAsymptotics.Upper.DensePair
+public import LatinAsymptotics.Upper.InvMoments
+
+@[expose] public section
 
 /-!
 # Dense row bound: the constants `e₃`, `κ₃`

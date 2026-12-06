@@ -1,6 +1,10 @@
-import LatinAsymptotics.Inter.Bregman
-import LatinAsymptotics.LowerBound
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import LatinAsymptotics.Inter.Bregman
+public import LatinAsymptotics.LowerBound
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # Completion counts of Latin rectangles

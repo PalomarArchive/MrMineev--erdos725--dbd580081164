@@ -1,4 +1,8 @@
-import Erdos725Proof.BoundedSwap
+module
+
+public import Erdos725Proof.BoundedSwap
+
+@[expose] public section
 
 /-!
 # The odds lemma (Section 4, Lemma 4.2 and Corollary 4.3)

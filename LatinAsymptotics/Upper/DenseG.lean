@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.DenseF
+module
+
+public import LatinAsymptotics.Upper.DenseF
+
+@[expose] public section
 
 /-!
 # Dense row bound, Step G: `∫₀¹ ln Ψ ≤ ln(n/d) - (1/d - 1/n) ln d + 135/d`

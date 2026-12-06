@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.SymSwitch
+module
+
+public import LatinAsymptotics.Switching.SymSwitch
+
+@[expose] public section
 
 /-!
 # Chains that touch a column

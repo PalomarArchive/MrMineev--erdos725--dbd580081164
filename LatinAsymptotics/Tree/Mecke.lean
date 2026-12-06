@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Compound
+module
+
+public import LatinAsymptotics.Tree.Compound
+
+@[expose] public section
 
 /-!
 # The Mecke formula for compound Poisson sums

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.RowGuess
+module
+
+public import LatinAsymptotics.Upper.RowGuess
+
+@[expose] public section
 
 /-!
 # The row bound for a fixed column and a fixed `s` (Proposition "row", Steps 2–5)

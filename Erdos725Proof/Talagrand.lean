@@ -1,4 +1,8 @@
-import Erdos725Proof.TalagrandDistance
+module
+
+public import Erdos725Proof.TalagrandDistance
+
+@[expose] public section
 
 /-!
 # Talagrand's concentration inequality for convex Lipschitz functions

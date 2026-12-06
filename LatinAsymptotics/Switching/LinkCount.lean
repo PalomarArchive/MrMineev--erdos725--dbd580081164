@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Occupation
+module
+
+public import LatinAsymptotics.Switching.Occupation
+
+@[expose] public section
 
 /-!
 # Counting links

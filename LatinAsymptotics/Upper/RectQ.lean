@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.Leftover
+module
+
+public import LatinAsymptotics.Upper.Leftover
+
+@[expose] public section
 
 /-!
 # `4`-cycles in the leftover of a Latin rectangle

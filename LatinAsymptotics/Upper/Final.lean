@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.RowKinds
-import LatinAsymptotics.Reduction
+module
+
+public import LatinAsymptotics.Upper.RowKinds
+public import LatinAsymptotics.Reduction
+
+@[expose] public section
 
 /-!
 # The summation over the rows

@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.RectQ
-import LatinAsymptotics.Upper.FrameDense
-import LatinAsymptotics.Inter.Bound
+module
+
+public import LatinAsymptotics.Upper.RectQ
+public import LatinAsymptotics.Upper.FrameDense
+public import LatinAsymptotics.Inter.Bound
+
+@[expose] public section
 
 /-!
 # One more row of a Latin rectangle: the dense row bound

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Tactic
-import LatinAsymptotics.Upper.RandomOrder
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Tactic
+public import LatinAsymptotics.Upper.RandomOrder
+
+@[expose] public section
 
 /-!
 # Guessing a function one value at a time

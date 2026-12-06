@@ -1,6 +1,10 @@
-import Erdos725Proof.DegSeq
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+
+public import Erdos725Proof.DegSeq
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Exact recursions for graphs with given degrees

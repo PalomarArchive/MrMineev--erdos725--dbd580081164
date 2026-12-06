@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.WordMsg
-import LatinAsymptotics.Transfer.TreeModel
+module
+
+public import LatinAsymptotics.Tree.WordMsg
+public import LatinAsymptotics.Transfer.TreeModel
+
+@[expose] public section
 
 /-!
 # The cost at the root as a functional of the message laws

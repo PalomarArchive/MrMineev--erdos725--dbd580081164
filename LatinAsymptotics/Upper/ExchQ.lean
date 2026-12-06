@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.Exch
+module
+
+public import LatinAsymptotics.Upper.Exch
+
+@[expose] public section
 
 /-!
 # Exchangeability: the bound `E Q ≤ d^3 + d^2` (Lemma "exch" of the paper), counting form

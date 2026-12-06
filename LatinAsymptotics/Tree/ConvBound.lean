@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.ConvOrd
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import LatinAsymptotics.Tree.ConvOrd
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 /-!
 # A bound for test functions in terms of one monotone quantity

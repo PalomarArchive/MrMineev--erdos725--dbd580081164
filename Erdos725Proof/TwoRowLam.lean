@@ -1,4 +1,8 @@
-import Erdos725Proof.TwoRowFirst
+module
+
+public import Erdos725Proof.TwoRowFirst
+
+@[expose] public section
 
 /-!
 # The number `Λ_h` (Definition 2.3)

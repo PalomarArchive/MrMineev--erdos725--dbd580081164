@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Sequential
-import LatinAsymptotics.Upper.Beta
+module
+
+public import LatinAsymptotics.Upper.Sequential
+public import LatinAsymptotics.Upper.Beta
+
+@[expose] public section
 
 /-!
 # Step 1 of the row bound: revealing the values in a uniformly random order

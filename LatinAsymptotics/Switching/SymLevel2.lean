@@ -1,5 +1,9 @@
-import LatinAsymptotics.Switching.SymLevel
-import LatinAsymptotics.Switching.TouchLevel
+module
+
+public import LatinAsymptotics.Switching.SymLevel
+public import LatinAsymptotics.Switching.TouchLevel
+
+@[expose] public section
 
 /-!
 # The bad switch events under a switch of two other columns

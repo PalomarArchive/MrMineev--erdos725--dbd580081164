@@ -1,9 +1,13 @@
-import LatinAsymptotics.Switching.TauApprox
-import LatinAsymptotics.Switching.LinkOccLevel
-import LatinAsymptotics.Switching.LinkSym
-import LatinAsymptotics.Switching.LinkSym2
-import LatinAsymptotics.Switching.LinkCol
-import LatinAsymptotics.Switching.SymLevel2
+module
+
+public import LatinAsymptotics.Switching.TauApprox
+public import LatinAsymptotics.Switching.LinkOccLevel
+public import LatinAsymptotics.Switching.LinkSym
+public import LatinAsymptotics.Switching.LinkSym2
+public import LatinAsymptotics.Switching.LinkCol
+public import LatinAsymptotics.Switching.SymLevel2
+
+@[expose] public section
 
 /-!
 # The integer identities of the second-order analysis, for the last three columns and symbols

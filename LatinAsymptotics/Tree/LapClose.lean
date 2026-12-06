@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.Remainder
-import LatinAsymptotics.Tree.ConvBound
-import LatinAsymptotics.Tree.TestFun
+module
+
+public import LatinAsymptotics.Tree.Remainder
+public import LatinAsymptotics.Tree.ConvBound
+public import LatinAsymptotics.Tree.TestFun
+
+@[expose] public section
 
 /-!
 # Closeness of the Laplace transforms of the limit laws at two rates

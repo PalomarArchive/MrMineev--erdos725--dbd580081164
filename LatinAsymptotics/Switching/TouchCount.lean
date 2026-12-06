@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Touch
+module
+
+public import LatinAsymptotics.Switching.Touch
+
+@[expose] public section
 
 /-!
 # Counting touching chains

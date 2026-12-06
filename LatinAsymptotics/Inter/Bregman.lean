@@ -1,7 +1,11 @@
-import LatinAsymptotics.Upper.DenseInt
-import LatinAsymptotics.Upper.OrderGibbs
-import LatinAsymptotics.Upper.Leftover
-import LatinAsymptotics.Upper.BernoulliMore
+module
+
+public import LatinAsymptotics.Upper.DenseInt
+public import LatinAsymptotics.Upper.OrderGibbs
+public import LatinAsymptotics.Upper.Leftover
+public import LatinAsymptotics.Upper.BernoulliMore
+
+@[expose] public section
 
 /-!
 # Brègman's bound for the number of rows that extend a Latin rectangle

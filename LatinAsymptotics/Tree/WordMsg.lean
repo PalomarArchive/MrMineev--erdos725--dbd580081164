@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.WordLaw
-import LatinAsymptotics.Transfer.Words
+module
+
+public import LatinAsymptotics.Tree.WordLaw
+public import LatinAsymptotics.Transfer.Words
+
+@[expose] public section
 
 /-!
 # The messages on the tree of words under independent answers

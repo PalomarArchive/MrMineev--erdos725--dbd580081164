@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.BernoulliMore
+module
+
+public import LatinAsymptotics.Upper.BernoulliMore
+
+@[expose] public section
 
 /-!
 # Independence for a Bernoulli random subset

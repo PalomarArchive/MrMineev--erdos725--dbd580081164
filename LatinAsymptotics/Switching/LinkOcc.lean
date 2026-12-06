@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Overlap
+module
+
+public import LatinAsymptotics.Switching.Overlap
+
+@[expose] public section
 
 /-!
 # A link together with the linked symbol in a third column

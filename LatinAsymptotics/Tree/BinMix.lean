@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Poisson
+module
+
+public import LatinAsymptotics.Tree.Poisson
+
+@[expose] public section
 
 /-!
 # Sums of thinned variables as binomial mixtures

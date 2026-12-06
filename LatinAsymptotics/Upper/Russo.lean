@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LatinAsymptotics.Upper.BernoulliMore
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import LatinAsymptotics.Upper.BernoulliMore
+
+@[expose] public section
 
 /-!
 # The derivative of a Bernoulli expectation in the parameter (Russo's formula)

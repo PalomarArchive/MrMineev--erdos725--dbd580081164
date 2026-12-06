@@ -1,4 +1,8 @@
-import Erdos725Proof.FiniteCount
+module
+
+public import Erdos725Proof.FiniteCount
+
+@[expose] public section
 
 /-!
 # The count of regular graphs with explicit parameters

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Basic
+module
+
+public import LatinAsymptotics.Switching.Basic
+
+@[expose] public section
 
 /-!
 # Symmetries

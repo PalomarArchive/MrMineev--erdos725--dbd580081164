@@ -1,7 +1,11 @@
-import LatinAsymptotics.Transfer.Words
-import LatinAsymptotics.Transfer.GraphModel
-import LatinAsymptotics.Upper.Assemble
-import LatinAsymptotics.Upper.RowPerm
+module
+
+public import LatinAsymptotics.Transfer.Words
+public import LatinAsymptotics.Transfer.GraphModel
+public import LatinAsymptotics.Upper.Assemble
+public import LatinAsymptotics.Upper.RowPerm
+
+@[expose] public section
 
 /-!
 # The cavity rule on the leftover graph of a Latin square

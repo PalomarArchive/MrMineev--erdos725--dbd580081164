@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.DensePos
-import LatinAsymptotics.Upper.KappaBound
+module
+
+public import LatinAsymptotics.Upper.DensePos
+public import LatinAsymptotics.Upper.KappaBound
+
+@[expose] public section
 
 /-!
 # Dense row bound, Step F: estimates of `Φ` and `Ψ`

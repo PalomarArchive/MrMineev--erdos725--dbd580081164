@@ -1,7 +1,11 @@
-import LatinAsymptotics.Tree.Remainder
-import LatinAsymptotics.Tree.Weak
-import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import LatinAsymptotics.Tree.Remainder
+public import LatinAsymptotics.Tree.Weak
+public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-!
 # Convergence of the logarithmic pairing along weakly convergent laws

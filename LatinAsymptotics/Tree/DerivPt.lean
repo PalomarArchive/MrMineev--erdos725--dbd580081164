@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.BetheF
+module
+
+public import LatinAsymptotics.Tree.BetheF
+
+@[expose] public section
 
 /-!
 # Pointwise inequalities for the derivative of the Bethe functional at a fixed law

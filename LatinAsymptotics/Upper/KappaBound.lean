@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.InvMoments
+module
+
+public import LatinAsymptotics.Upper.InvMoments
+
+@[expose] public section
 
 /-!
 # Eq. (kappa) of the paper: the bounds of `κ` and `κ_0` for large `s`

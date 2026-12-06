@@ -1,4 +1,8 @@
-import Erdos725Def
+module
+
+public import Erdos725Def
+
+@[expose] public section
 
 /-!
 # Second-order asymptotics of the number of Latin squares

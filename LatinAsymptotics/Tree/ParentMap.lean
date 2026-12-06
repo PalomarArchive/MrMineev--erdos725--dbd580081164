@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Laws
+module
+
+public import LatinAsymptotics.Tree.Laws
+
+@[expose] public section
 
 /-!
 # Images of the laws of the parents

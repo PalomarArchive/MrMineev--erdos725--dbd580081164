@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.LimLaws
-import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+module
+
+public import LatinAsymptotics.Tree.LimLaws
+public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+
+@[expose] public section
 
 /-!
 # Weak convergence of sequences of measures on compact spaces

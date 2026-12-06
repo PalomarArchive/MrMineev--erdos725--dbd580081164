@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.WeakLim
+module
+
+public import LatinAsymptotics.Tree.WeakLim
+
+@[expose] public section
 
 /-!
 # The limit laws of the likelihood ratio

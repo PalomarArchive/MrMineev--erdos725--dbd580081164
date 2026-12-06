@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqSwitching
+module
+
+public import Erdos725Proof.DegSeqSwitching
+
+@[expose] public section
 
 /-!
 # Realisability of nearly regular degree sequences

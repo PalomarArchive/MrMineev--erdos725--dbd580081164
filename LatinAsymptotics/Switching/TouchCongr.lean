@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Overlap
+module
+
+public import LatinAsymptotics.Switching.Overlap
+
+@[expose] public section
 
 /-!
 # Touching chains depend only on the positions of the two symbols

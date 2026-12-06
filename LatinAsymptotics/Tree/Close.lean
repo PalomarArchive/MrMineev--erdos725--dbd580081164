@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.PoBin
-import LatinAsymptotics.Tree.BinMix
-import LatinAsymptotics.Upper.BernoulliMore
+module
+
+public import LatinAsymptotics.Tree.PoBin
+public import LatinAsymptotics.Tree.BinMix
+public import LatinAsymptotics.Upper.BernoulliMore
+
+@[expose] public section
 
 /-!
 # Closeness of laws, and its propagation through the recursion

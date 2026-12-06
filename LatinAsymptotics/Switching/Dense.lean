@@ -1,5 +1,9 @@
-import LatinAsymptotics.Switching.RowRatio
-import LatinAsymptotics.RectSharp
+module
+
+public import LatinAsymptotics.Switching.RowRatio
+public import LatinAsymptotics.RectSharp
+
+@[expose] public section
 
 /-!
 # The Godsil–McKay formula up to a bounded factor

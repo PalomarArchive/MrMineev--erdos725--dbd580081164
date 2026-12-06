@@ -1,7 +1,11 @@
-import Erdos725Proof.BoundedThree
-import Erdos725Proof.SwitchPaths
-import Erdos725Proof.AssemblyUniform
-import Erdos725Proof.SharpRest
+module
+
+public import Erdos725Proof.BoundedThree
+public import Erdos725Proof.SwitchPaths
+public import Erdos725Proof.AssemblyUniform
+public import Erdos725Proof.SharpRest
+
+@[expose] public section
 
 /-!
 # Sharp switch ratios and flatness (Section 5, Theorem `thm:sharp`, Corollary `cor:flat`)

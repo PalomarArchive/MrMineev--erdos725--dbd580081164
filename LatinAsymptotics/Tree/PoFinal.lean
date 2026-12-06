@@ -1,6 +1,10 @@
-import LatinAsymptotics.Tree.DepthMeas
-import LatinAsymptotics.Tree.MeasCost
-import LatinAsymptotics.Tree.PoLimit
+module
+
+public import LatinAsymptotics.Tree.DepthMeas
+public import LatinAsymptotics.Tree.MeasCost
+public import LatinAsymptotics.Tree.PoLimit
+
+@[expose] public section
 
 /-!
 # The limit on the Poisson tree

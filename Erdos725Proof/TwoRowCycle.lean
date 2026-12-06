@@ -1,4 +1,8 @@
-import Erdos725Proof.TwoRowConfig
+module
+
+public import Erdos725Proof.TwoRowConfig
+
+@[expose] public section
 
 /-!
 # Cycles of `M₂⁻¹ M₁`: transpositions and interchanging two matchings along a cycle

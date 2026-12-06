@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Compare
+module
+
+public import LatinAsymptotics.Switching.Compare
+
+@[expose] public section
 
 /-!
 # The switch of two symbols

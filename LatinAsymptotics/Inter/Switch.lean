@@ -1,5 +1,9 @@
-import LatinAsymptotics.Inter.PermSwap
-import LatinAsymptotics.RowExtension
+module
+
+public import LatinAsymptotics.Inter.PermSwap
+public import LatinAsymptotics.RowExtension
+
+@[expose] public section
 
 /-!
 # The switching argument for intercalates through a fixed row

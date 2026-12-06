@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Laws
-import LatinAsymptotics.Tree.PoSemi
+module
+
+public import LatinAsymptotics.Tree.Laws
+public import LatinAsymptotics.Tree.PoSemi
+
+@[expose] public section
 
 /-!
 # Compound Poisson sums

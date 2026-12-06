@@ -1,4 +1,8 @@
-import Erdos725Proof.TwoRowLam
+module
+
+public import Erdos725Proof.TwoRowLam
+
+@[expose] public section
 
 /-!
 # The second exchange `swap₁` (Section 4, Lemma 4.1)

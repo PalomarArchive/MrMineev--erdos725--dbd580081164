@@ -1,11 +1,15 @@
 /-
 Copyright (c) 2026 The Erdos725 Project. All rights reserved.
 -/
-import Erdos725Proof.Setting
-import Erdos725Proof.SettingIdentities
-import LatinAsymptotics.Switching.Second
-import LatinAsymptotics.Switching.LinkSym2
-import LatinAsymptotics.Switching.LinkCol
+module
+
+public import Erdos725Proof.Setting
+public import Erdos725Proof.SettingIdentities
+public import LatinAsymptotics.Switching.Second
+public import LatinAsymptotics.Switching.LinkSym2
+public import LatinAsymptotics.Switching.LinkCol
+
+@[expose] public section
 
 /-!
 # Section 9 (`sec:thmC`): quantities and the Section-8 hypotheses

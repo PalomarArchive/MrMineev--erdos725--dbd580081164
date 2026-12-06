@@ -1,5 +1,9 @@
-import LatinAsymptotics.Transfer.Cover
-import LatinAsymptotics.Transfer.Guarded
+module
+
+public import LatinAsymptotics.Transfer.Cover
+public import LatinAsymptotics.Transfer.Guarded
+
+@[expose] public section
 
 /-!
 # The exploration of the tree of words

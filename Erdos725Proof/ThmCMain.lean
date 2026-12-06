@@ -1,5 +1,9 @@
-import Erdos725Proof.ThmCRow
-import Erdos725Proof.AssemblyUniform
+module
+
+public import Erdos725Proof.ThmCRow
+public import Erdos725Proof.AssemblyUniform
+
+@[expose] public section
 
 /-!
 # Section 9 of the paper: Theorems `thm:C` and `thm:Crow`

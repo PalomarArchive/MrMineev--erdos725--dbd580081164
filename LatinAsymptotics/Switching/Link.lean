@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Chain
+module
+
+public import LatinAsymptotics.Switching.Chain
+
+@[expose] public section
 
 /-!
 # Switching the chain of a symbol

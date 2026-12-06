@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Leftover
-import LatinAsymptotics.Upper.PermCount
+module
+
+public import LatinAsymptotics.Upper.Leftover
+public import LatinAsymptotics.Upper.PermCount
+
+@[expose] public section
 
 /-!
 # Row permutations of Latin squares

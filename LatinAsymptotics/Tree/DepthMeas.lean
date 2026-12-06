@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.DepthLim
-import LatinAsymptotics.Tree.MeasLam
+module
+
+public import LatinAsymptotics.Tree.DepthLim
+public import LatinAsymptotics.Tree.MeasLam
+
+@[expose] public section
 
 /-!
 # The finite-depth pairing is measurable in the rate, and its integral converges

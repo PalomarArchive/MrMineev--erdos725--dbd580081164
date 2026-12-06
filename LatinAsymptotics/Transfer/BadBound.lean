@@ -1,4 +1,8 @@
-import LatinAsymptotics.Transfer.Words
+module
+
+public import LatinAsymptotics.Transfer.Words
+
+@[expose] public section
 
 /-!
 # The charge for the repeated columns of the exploration

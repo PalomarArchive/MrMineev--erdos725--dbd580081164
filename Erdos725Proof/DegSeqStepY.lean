@@ -1,4 +1,8 @@
-import Erdos725Proof.DegSeqStep
+module
+
+public import Erdos725Proof.DegSeqStep
+
+@[expose] public section
 
 /-!
 # The iteration step for two-path probabilities

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Statement
+module
+
+public import LatinAsymptotics.Statement
+
+@[expose] public section
 
 /-!
 # Intercalates

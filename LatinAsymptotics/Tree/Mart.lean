@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Bayes
-import LatinAsymptotics.Tree.Bridge
+module
+
+public import LatinAsymptotics.Tree.Bayes
+public import LatinAsymptotics.Tree.Bridge
+
+@[expose] public section
 
 /-!
 # The posterior is a martingale in the height

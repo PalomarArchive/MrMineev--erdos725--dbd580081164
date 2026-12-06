@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.RowBoundMain
-import LatinAsymptotics.Upper.RowCost
+module
+
+public import LatinAsymptotics.Upper.RowBoundMain
+public import LatinAsymptotics.Upper.RowCost
+
+@[expose] public section
 
 /-!
 # The leftover graph of a Latin rectangle

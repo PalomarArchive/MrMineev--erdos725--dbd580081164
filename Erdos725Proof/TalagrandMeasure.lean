@@ -1,4 +1,8 @@
-import Erdos725Proof.Talagrand
+module
+
+public import Erdos725Proof.Talagrand
+
+@[expose] public section
 
 /-!
 # Talagrand's inequality in terms of Mathlib's product measure

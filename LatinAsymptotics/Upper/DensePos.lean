@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.DenseSum
-import LatinAsymptotics.Upper.E1
+module
+
+public import LatinAsymptotics.Upper.DenseSum
+public import LatinAsymptotics.Upper.E1
+
+@[expose] public section
 
 /-!
 # Dense row bound: positivity of `Φ` and `Ψ`

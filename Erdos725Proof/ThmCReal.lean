@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026 The Erdos725 Project. All rights reserved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Section 9 (`sec:thmC`): the real analysis of `prop:omega` and `thm:Crow`

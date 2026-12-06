@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LinkSym
+module
+
+public import LatinAsymptotics.Switching.LinkSym
+
+@[expose] public section
 
 /-!
 # The switch of two symbols: formula and transport

@@ -1,6 +1,10 @@
-import LatinAsymptotics.Upper.Final
-import LatinAsymptotics.Intercalates
-import LatinAsymptotics.Inter.Bound
+module
+
+public import LatinAsymptotics.Upper.Final
+public import LatinAsymptotics.Intercalates
+public import LatinAsymptotics.Inter.Bound
+
+@[expose] public section
 
 /-!
 # The main statement, reduced to the cost of the middle rule

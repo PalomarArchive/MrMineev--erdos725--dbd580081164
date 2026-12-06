@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Planted
-import LatinAsymptotics.Tree.Bethe
+module
+
+public import LatinAsymptotics.Tree.Planted
+public import LatinAsymptotics.Tree.Bethe
+
+@[expose] public section
 
 /-!
 # The scoring inequality integrated over the planted family

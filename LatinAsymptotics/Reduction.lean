@@ -1,4 +1,8 @@
-import LatinAsymptotics.LowerBound
+module
+
+public import LatinAsymptotics.LowerBound
+
+@[expose] public section
 
 /-!
 # Reduction of the main statement to the upper bound

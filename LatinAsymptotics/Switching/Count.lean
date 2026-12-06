@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Transport
+module
+
+public import LatinAsymptotics.Switching.Transport
+
+@[expose] public section
 
 /-!
 # Counting rectangles with a property

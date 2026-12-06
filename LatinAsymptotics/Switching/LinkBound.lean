@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.TouchCount
+module
+
+public import LatinAsymptotics.Switching.TouchCount
+
+@[expose] public section
 
 /-!
 # The recursive bound on the link count

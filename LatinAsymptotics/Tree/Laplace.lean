@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Compound
-import LatinAsymptotics.Tree.Frullani
+module
+
+public import LatinAsymptotics.Tree.Compound
+public import LatinAsymptotics.Tree.Frullani
+
+@[expose] public section
 
 /-!
 # Laplace transforms of laws on `[0, ∞]`

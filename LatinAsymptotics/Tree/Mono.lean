@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.MonoFinD
-import LatinAsymptotics.Tree.KfLim
+module
+
+public import LatinAsymptotics.Tree.MonoFinD
+public import LatinAsymptotics.Tree.KfLim
+
+@[expose] public section
 
 /-!
 # Monotonicity in the rate of the Bethe functional at the fixed point

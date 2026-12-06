@@ -1,4 +1,8 @@
-import Erdos725Proof.BoundedOdds
+module
+
+public import Erdos725Proof.BoundedOdds
+
+@[expose] public section
 
 /-!
 # The pattern bound (Section 5, Lemma `lem:pattern`) and union bounds

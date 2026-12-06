@@ -1,7 +1,11 @@
-import LatinAsymptotics.Inter.Complete
-import LatinAsymptotics.Inter.Switch
-import LatinAsymptotics.Upper.RowPerm
-import LatinAsymptotics.Upper.Uncond
+module
+
+public import LatinAsymptotics.Inter.Complete
+public import LatinAsymptotics.Inter.Switch
+public import LatinAsymptotics.Upper.RowPerm
+public import LatinAsymptotics.Upper.Uncond
+
+@[expose] public section
 
 /-!
 # The expected number of intercalates is `O(n² log² n)`

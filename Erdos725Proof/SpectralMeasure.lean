@@ -1,5 +1,9 @@
-import Erdos725Proof.SpectralTransfer
-import Erdos725Proof.FixedSupportM
+module
+
+public import Erdos725Proof.SpectralTransfer
+public import Erdos725Proof.FixedSupportM
+
+@[expose] public section
 
 /-!
 # Section 8: the measures `μ_K` and the comparison with `P_K`

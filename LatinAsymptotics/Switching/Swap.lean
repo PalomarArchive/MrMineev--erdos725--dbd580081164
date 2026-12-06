@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Symm
+module
+
+public import LatinAsymptotics.Switching.Symm
+
+@[expose] public section
 
 /-!
 # Switching two columns on a closed set of rows

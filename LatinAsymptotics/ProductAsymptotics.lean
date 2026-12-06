@@ -1,7 +1,11 @@
-import LatinAsymptotics.Gurvits.Univariate
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import LatinAsymptotics.Gurvits.Univariate
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # Elementary estimates for the product in the lower bound

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.ParentMap
+module
+
+public import LatinAsymptotics.Tree.ParentMap
+
+@[expose] public section
 
 /-!
 # The joint law of the likelihood ratios of heights `j` and `j + 1`

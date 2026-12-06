@@ -1,5 +1,9 @@
-import Erdos725Proof.FixedSupportCor
-import Erdos725Proof.FixedSupportTransfer
+module
+
+public import Erdos725Proof.FixedSupportCor
+public import Erdos725Proof.FixedSupportTransfer
+
+@[expose] public section
 
 /-!
 # Uncovered vertices of a random `K`-matching, via `B⁺` (paper, Section 7, proof of `lem:M`)

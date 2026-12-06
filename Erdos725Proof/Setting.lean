@@ -1,10 +1,14 @@
-import LatinAsymptotics.Switching.SymLevel2
-import LatinAsymptotics.Switching.LinkSym2
-import LatinAsymptotics.Switching.Rules
-import LatinAsymptotics.Switching.LinkBound
-import LatinAsymptotics.Switching.Compare
-import LatinAsymptotics.Switching.Append
-import Erdos725Proof.Identities
+module
+
+public import LatinAsymptotics.Switching.SymLevel2
+public import LatinAsymptotics.Switching.LinkSym2
+public import LatinAsymptotics.Switching.Rules
+public import LatinAsymptotics.Switching.LinkBound
+public import LatinAsymptotics.Switching.Compare
+public import LatinAsymptotics.Switching.Append
+public import Erdos725Proof.Identities
+
+@[expose] public section
 
 /-!
 # Section 6 of the paper: the setting, the symmetries and the switches

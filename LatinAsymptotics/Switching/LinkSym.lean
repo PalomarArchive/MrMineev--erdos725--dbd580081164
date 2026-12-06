@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.LinkOccLevel
+module
+
+public import LatinAsymptotics.Switching.LinkOccLevel
+
+@[expose] public section
 
 /-!
 # A link with a third symbol in its first column

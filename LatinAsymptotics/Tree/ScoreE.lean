@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Scoring
-import LatinAsymptotics.Tree.DerivPt
+module
+
+public import LatinAsymptotics.Tree.Scoring
+public import LatinAsymptotics.Tree.DerivPt
+
+@[expose] public section
 
 /-!
 # The scoring inequality in `ℝ≥0∞`

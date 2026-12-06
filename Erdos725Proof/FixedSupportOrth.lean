@@ -1,5 +1,9 @@
-import Erdos725Proof.FixedSupportSpectral
-import Erdos725Proof.FixedSupportW
+module
+
+public import Erdos725Proof.FixedSupportSpectral
+public import Erdos725Proof.FixedSupportW
+
+@[expose] public section
 
 /-!
 # Operator bounds for doubly stochastic matrices (paper, Section 7, proof of Lemma `lem:M`)

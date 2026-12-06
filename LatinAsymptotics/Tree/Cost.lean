@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.Bridge
-import LatinAsymptotics.Tree.PoCompare
+module
+
+public import LatinAsymptotics.Tree.Bridge
+public import LatinAsymptotics.Tree.PoCompare
+
+@[expose] public section
 
 /-!
 # The cost of the cavity rule is at most the truncated posterior entropy

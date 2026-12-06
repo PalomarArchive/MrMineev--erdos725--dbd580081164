@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.SymSwapAct
+module
+
+public import LatinAsymptotics.Switching.SymSwapAct
+
+@[expose] public section
 
 /-!
 # A link with the two symbols of a switch in a third column

@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.Nishimori
+module
+
+public import LatinAsymptotics.Tree.Nishimori
+
+@[expose] public section
 
 /-!
 # Consistent pairs of laws

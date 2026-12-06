@@ -1,5 +1,9 @@
-import LatinAsymptotics.Upper.Entropy
-import LatinAsymptotics.Upper.TimedRule
+module
+
+public import LatinAsymptotics.Upper.Entropy
+public import LatinAsymptotics.Upper.TimedRule
+
+@[expose] public section
 
 /-!
 # The cost of a rule, row by row

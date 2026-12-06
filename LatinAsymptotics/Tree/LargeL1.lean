@@ -1,4 +1,8 @@
-import LatinAsymptotics.Tree.MonoDepth
+module
+
+public import LatinAsymptotics.Tree.MonoDepth
+
+@[expose] public section
 
 /-!
 # The depth-one Bethe functional: Laplace form and elementary inequalities

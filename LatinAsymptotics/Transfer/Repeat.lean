@@ -1,5 +1,9 @@
-import LatinAsymptotics.Transfer.Words
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import LatinAsymptotics.Transfer.Words
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 /-!
 # A repeated column in the exploration gives an additional edge

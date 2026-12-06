@@ -1,4 +1,8 @@
-import LatinAsymptotics.Switching.Ratio
+module
+
+public import LatinAsymptotics.Switching.Ratio
+
+@[expose] public section
 
 /-!
 # The probability of a touching chain

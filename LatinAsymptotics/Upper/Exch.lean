@@ -1,4 +1,8 @@
-import LatinAsymptotics.Upper.RowPerm
+module
+
+public import LatinAsymptotics.Upper.RowPerm
+
+@[expose] public section
 
 /-!
 # Exchangeability (Lemma "exch" of the paper), counting form

@@ -1,5 +1,9 @@
-import Erdos725Proof.FixedSupportDummy
-import Erdos725Proof.FixedSupportFew
+module
+
+public import Erdos725Proof.FixedSupportDummy
+public import Erdos725Proof.FixedSupportFew
+
+@[expose] public section
 
 /-!
 # Perfect matchings of `B⁺` and `K`-matchings of `B` (paper, Section 7, proof of Lemma `lem:M`)

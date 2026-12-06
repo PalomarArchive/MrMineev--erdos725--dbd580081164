@@ -1,5 +1,9 @@
-import LatinAsymptotics.Tree.MonoFinB
-import LatinAsymptotics.Tree.Deriv
+module
+
+public import LatinAsymptotics.Tree.MonoFinB
+public import LatinAsymptotics.Tree.Deriv
+
+@[expose] public section
 
 /-!
 # The planted-family inequality in terms of the marginal laws

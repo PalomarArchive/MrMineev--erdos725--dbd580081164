@@ -1,4 +1,8 @@
-import Erdos725Proof.MidParams
+module
+
+public import Erdos725Proof.MidParams
+
+@[expose] public section
 
 /-!
 # The count of regular graphs in the middle range
