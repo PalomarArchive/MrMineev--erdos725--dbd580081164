@@ -223,4 +223,128 @@ theorem massN_ge :
   push_cast at h3
   linarith
 
+theorem exp_half_bounds {u : ℝ} (hu : |u| ≤ 1) :
+    1 - |u| ≤ exp (-(1 / 2) * u) ∧ exp (-(1 / 2) * u) ≤ 1 + |u| := by
+  have h1 := le_abs_self u
+  have h2 := neg_abs_le u
+  have h0 := abs_nonneg u
+  constructor
+  · linarith [add_one_le_exp (-(1 / 2) * u)]
+  · set y : ℝ := -(1 / 2) * u with hy
+    by_cases hy0 : y ≤ 0
+    · linarith [exp_le_one_iff.mpr hy0]
+    · push Not at hy0
+      have hy1 : y ≤ 1 / 2 := by rw [hy]; linarith
+      have h := add_one_le_exp (-y)
+      have he : exp y * exp (-y) = 1 := by rw [← exp_add, add_neg_cancel, exp_zero]
+      have h3 : exp y * (1 - y) ≤ 1 := by
+        rw [← he]; exact mul_le_mul_of_nonneg_left (by linarith) (exp_pos y).le
+      have h4 : exp y ≤ 1 + 2 * y := by
+        refine le_of_mul_le_mul_right (h3.trans ?_) (by linarith : (0 : ℝ) < 1 - y)
+        nlinarith
+      rw [hy] at h4
+      linarith
+
+/-- The two sums controlling the mass of the ideal weight. -/
+theorem massL_aux (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) :
+    ∃ SA SG : ℝ, 0 ≤ SG ∧ SG ^ 2 ≤ ((n * n).choose (n * d) : ℝ) ^ 2 * V0 n d ∧
+      SA = ((n * n).choose (n * d) : ℝ) - (badCol n lo hi d).card ∧
+      SA ^ 2 - SG ^ 2 ≤ ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, Lam n d p.1 p.2 ∧
+      ∑ p ∈ W1 n lo hi d ×ˢ W1 n lo hi d, Lam n d p.1 p.2 ≤ SA ^ 2 + SG ^ 2 := by
+  classical
+  have hnr : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hdr : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hnd : (0 : ℝ) < (n : ℝ) * d := by positivity
+  set C : ℝ := ((n * n).choose (n * d) : ℝ) with hC
+  set Ω := powersetCard (n * d) (univ : Graph n) with hΩ
+  set A : (Fin n → ℕ) → ℝ := fun s ↦ ((∏ a, n.choose (s a) : ℕ) : ℝ) with hA
+  set x : (Fin n → ℕ) → ℝ := fun s ↦ 1 - sig d s / ((n : ℝ) * d) with hx
+  set g : (Fin n → ℕ) → ℝ := fun s ↦ |x s| with hg
+  have hA0 : ∀ s, 0 ≤ A s := fun s ↦ Nat.cast_nonneg _
+  have hg0 : ∀ s, 0 ≤ g s := fun s ↦ abs_nonneg _
+  have hg1 : ∀ s ∈ W1 n lo hi d, g s ≤ 1 := by
+    intro s hs
+    have h := (mem_W1.mp hs).2.2
+    have h0 := sig_nonneg d s
+    simp only [hg, hx]
+    rw [abs_le]
+    constructor
+    · rw [neg_le_sub_iff_le_add, div_le_iff₀ hnd]; linarith
+    · have : 0 ≤ sig d s / ((n : ℝ) * d) := div_nonneg h0 hnd.le
+      linarith
+  have hLam : ∀ s t, Lam n d s t = A s * A t * exp (-(1 / 2) * (x s * x t)) := by
+    intro s t
+    simp only [Lam, binW, Hw, hA, hx]
+    push_cast
+    congr 2
+    ring
+  refine ⟨∑ s ∈ W1 n lo hi d, A s, ∑ s ∈ W1 n lo hi d, A s * g s,
+    sum_nonneg fun s _ ↦ mul_nonneg (hA0 s) (hg0 s), ?_, ?_, ?_, ?_⟩
+  · -- the second moment
+    have h1 := sum_prod_choose_mul (W1 n lo hi d) g
+    have hsub := filter_W1_subset (n := n) (lo := lo) (hi := hi) (d := d)
+    have h2 : ∑ s ∈ W1 n lo hi d, A s * g s ≤ ∑ G ∈ Ω, g (colDeg G) := by
+      rw [h1]
+      exact sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ ↦ hg0 _
+    have h3 : (∑ G ∈ Ω, g (colDeg G)) ^ 2 ≤ (Ω.card : ℝ) * ∑ G ∈ Ω, g (colDeg G) ^ 2 :=
+      sq_sum_le_card_mul_sum_sq
+    have h4 : ∑ G ∈ Ω, g (colDeg G) ^ 2
+        = (∑ G ∈ Ω, (sig d (colDeg G) - (n : ℝ) * d) ^ 2) / ((n : ℝ) * d) ^ 2 := by
+      rw [sum_div]
+      refine sum_congr rfl fun G _ ↦ ?_
+      simp only [hg, hx]
+      rw [sq_abs]
+      field_simp
+      ring
+    have h5 := sum_sig_sq (n := n) hn hd hdn
+    have h6 : ∑ G ∈ Ω, g (colDeg G) ^ 2 ≤ C * V0 n d := by
+      rw [h4, div_le_iff₀ (by positivity)]
+      unfold V0
+      linarith
+    have hcard : (Ω.card : ℝ) = C := by rw [hΩ, card_powersetCard_graph]
+    rw [hcard] at h3
+    have hC0 : 0 ≤ C := Nat.cast_nonneg _
+    have h7 : (∑ s ∈ W1 n lo hi d, A s * g s) ^ 2 ≤ (∑ G ∈ Ω, g (colDeg G)) ^ 2 :=
+      pow_le_pow_left₀ (sum_nonneg fun s _ ↦ mul_nonneg (hA0 s) (hg0 s)) h2 2
+    nlinarith [mul_le_mul_of_nonneg_left h6 hC0]
+  · have h1 := sum_prod_choose_mul (W1 n lo hi d) (fun _ ↦ (1 : ℝ))
+    simp only [mul_one, sum_const, nsmul_eq_mul] at h1
+    rw [h1, filter_W1_eq]
+    have hsub : badCol n lo hi d ⊆ Ω := filter_subset _ _
+    have h2 := card_sdiff_add_card_eq_card hsub
+    have h3 : ((Ω \ badCol n lo hi d).card : ℝ) + (badCol n lo hi d).card = Ω.card := by
+      exact_mod_cast h2
+    rw [hΩ, card_powersetCard_graph] at h3
+    linarith
+  · rw [sum_product]
+    have e : (∑ s ∈ W1 n lo hi d, A s) ^ 2 - (∑ s ∈ W1 n lo hi d, A s * g s) ^ 2
+        = ∑ s ∈ W1 n lo hi d, ∑ t ∈ W1 n lo hi d, A s * A t * (1 - g s * g t) := by
+      rw [sq, sq, sum_mul_sum, sum_mul_sum, ← sum_sub_distrib]
+      refine sum_congr rfl fun s _ ↦ ?_
+      rw [← sum_sub_distrib]
+      exact sum_congr rfl fun t _ ↦ by ring
+    rw [e]
+    refine sum_le_sum fun s hs ↦ sum_le_sum fun t ht ↦ ?_
+    rw [hLam]
+    refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hA0 s) (hA0 t))
+    have hu : |x s * x t| ≤ 1 := by
+      rw [abs_mul]; exact mul_le_one₀ (hg1 s hs) (abs_nonneg _) (hg1 t ht)
+    have := (exp_half_bounds hu).1
+    rwa [abs_mul] at this
+  · rw [sum_product]
+    have e : (∑ s ∈ W1 n lo hi d, A s) ^ 2 + (∑ s ∈ W1 n lo hi d, A s * g s) ^ 2
+        = ∑ s ∈ W1 n lo hi d, ∑ t ∈ W1 n lo hi d, A s * A t * (1 + g s * g t) := by
+      rw [sq, sq, sum_mul_sum, sum_mul_sum, ← sum_add_distrib]
+      refine sum_congr rfl fun s _ ↦ ?_
+      rw [← sum_add_distrib]
+      exact sum_congr rfl fun t _ ↦ by ring
+    rw [e]
+    refine sum_le_sum fun s hs ↦ sum_le_sum fun t ht ↦ ?_
+    rw [hLam]
+    refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hA0 s) (hA0 t))
+    have hu : |x s * x t| ≤ 1 := by
+      rw [abs_mul]; exact mul_le_one₀ (hg1 s hs) (abs_nonneg _) (hg1 t ht)
+    have := (exp_half_bounds hu).2
+    rwa [abs_mul] at this
+
 end Erdos725Proof
