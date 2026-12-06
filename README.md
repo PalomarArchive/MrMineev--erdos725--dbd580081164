@@ -126,9 +126,16 @@ pdflatex erdos725.tex && pdflatex erdos725.tex && pdflatex erdos725.tex
 
 No proof has to be read, only:
 
-1. the definition of `Erdos725.L` in formal-conjectures (the number of `k × n` Latin rectangles);
-2. [`Erdos725Target.lean`](Erdos725Target.lean) (the formula and the statement, under 50 lines);
-3. the output of Step 5.
+1. [`Challenge.lean`](Challenge.lean): the definition of `L` (copied verbatim from
+   formal-conjectures, see [`Erdos725Def.lean`](Erdos725Def.lean)), the formula, and the two
+   theorem statements, about 75 lines importing only Mathlib;
+2. the output of Step 5, or of `lake comparator`, which checks that
+   [`Solution.lean`](Solution.lean) proves exactly the statements of `Challenge.lean`
+   ([`comparator.json`](comparator.json)).
+
+The project uses Lean 4.36.0 and Mathlib v4.36.0, its only dependency. The formal-conjectures
+library is pinned to an older Lean version, so its two definitions are copied, not imported.
+Provenance and production details are in [`formalization.yaml`](formalization.yaml).
 
 Everything else is checked by the Lean kernel. CI runs Steps 3 and 4 on every commit.
 
@@ -181,7 +188,8 @@ from the Lean proof, the Lean proof is the authority.
 - Problem: T. F. Bloom, [Erdős Problem #725](https://www.erdosproblems.com/725).
 - Formal statement: Google DeepMind,
   [formal-conjectures](https://github.com/google-deepmind/formal-conjectures),
-  `FormalConjectures/ErdosProblems/725.lean` (pinned in `lakefile.toml`).
+  `FormalConjectures/ErdosProblems/725.lean` (commit `ea8e3e19`; definitions copied in
+  `Erdos725Def.lean`).
 - Regular bipartite graphs: A. Liebenau, N. Wormald, *Asymptotic enumeration of digraphs and
   bipartite graphs by degree sequence*, [arXiv:2006.15797](https://arxiv.org/abs/2006.15797),
   Random Structures & Algorithms 62 (2023).

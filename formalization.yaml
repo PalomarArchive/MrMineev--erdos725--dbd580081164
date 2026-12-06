@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 725: an asymptotic formula for the number of Latin rectangles"
+  description: >-
+    Let L(k,n) be the number of k × n Latin rectangles. For every function
+    k = k(n) ≤ n we prove
+    L(k,n) ~ (n!)^k (n!/(n-k)!)^(2n) ((n-k)n)!/(n^2)! · exp(-k/2 + k/(3n)) for k < n,
+    with L(n,n) = L(n-1,n). In particular the number of Latin squares of order n
+    satisfies L(n,n) ~ exp(5/6 - n/2) (n!)^(3n)/(n^2)!. This answers Erdős
+    Problem 725 for the statement of the Formal Conjectures library, whose
+    definitions of Latin rectangle and of L(k,n) are used unchanged. The proof
+    combines exact switching identities, a spectral argument for rectangles
+    with n - k ≥ n^0.55 missing rows, a flatness theorem for the number of
+    completions of sparse regular leftovers, and the asymptotic number of
+    d-regular bipartite graphs (proved here for all d ≤ n^0.55).
+  authors:
+    - "Daniel Alex Mineev"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Daniel Alex Mineev"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05A16", "05C30"]
+
+sources:
+  - title: "An asymptotic formula for the number of k × n Latin rectangles for all k ≤ n, including Latin squares (unconditional proof in the range n - k = o(n))"
+    type: original-proof
+    relationship: other
+    authors:
+      - "Daniel Alex Mineev"
+    location: "paper/erdos725.pdf in this repository"
+    note: >-
+      The accompanying paper. The proof, the Lean formalisation and the text
+      were produced by Devin agents (Cognition AI), directed and reviewed by
+      the author. The formula for k ≤ cn with fixed c < 1 was proved earlier
+      and independently by Mejia (below); the square formula was stated there
+      as a conjecture. What is first presented here is the unconditional proof
+      for n - k = o(n), including k = n.
+  - title: "The asymptotic number of Latin rectangles with a linear number of rows"
+    authors: ["D. S. Mejia"]
+    id: "doi:10.5281/zenodo.24596541"
+    type: paper
+    relationship: background
+    note: >-
+      Preprint of 27 November 2026 proving an asymptotic formula for k ≤ cn,
+      c < 1 fixed; it agrees with ours in that range. Independent work, not
+      used in this proof.
+    author_endorsement: "not-contacted"
+  - title: "The 1/n correction for Latin rectangles with a linear number of rows and a decoupling criterion for Latin squares"
+    authors: ["D. S. Mejia"]
+    id: "doi:10.5281/zenodo.24620696"
+    type: paper
+    relationship: background
+    note: >-
+      Preprint of 28 November 2026 stating the Latin square formula
+      conditionally on an unproved decoupling conjecture. Not used in this proof.
+    author_endorsement: "not-contacted"
+  - title: "Asymptotic enumeration of digraphs and bipartite graphs by degree sequence"
+    authors: ["A. Liebenau", "N. Wormald"]
+    id: "arXiv:2006.15797"
+    type: paper
+    location: "Random Structures & Algorithms 62 (2023), 259–286"
+    relationship: other
+    note: >-
+      Source of the method for counting regular bipartite graphs. Only a
+      special case is formalised here (d-regular, n^(1/5) ≤ d ≤ n^(11/20),
+      relative error 10 n^(-1/100)), by a simplified argument written for this
+      range; the general theorem of the paper is not formalised.
+    author_endorsement: "not-contacted"
+  - title: "Asymptotic enumeration of Latin rectangles"
+    authors: ["C. D. Godsil", "B. D. McKay"]
+    type: paper
+    location: "J. Combin. Theory Ser. B 48 (1990), 19–44"
+    relationship: background
+    note: "The formula for k = o(n^(6/7))."
+  - title: "The Godsil–McKay asymptotic for Latin rectangles in the sublinear range of Erdős Problem 725"
+    authors: ["E. Li"]
+    id: "arXiv:2608.01671"
+    type: paper
+    relationship: background
+    note: "The formula for all k = o(n), with a Lean formalisation. Not used here."
+  - title: "Erdős Problem #725"
+    authors: ["T. F. Bloom"]
+    type: other
+    location: "https://www.erdosproblems.com/725"
+    relationship: background
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: other
+    note: >-
+      The definitions Erdos725.IsLatinRectangle and Erdos725.L are copied
+      verbatim from FormalConjectures/ErdosProblems/725.lean at commit
+      ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8 (Apache-2.0). The theorem
+      Erdos725Target.erdos_725 is the statement Erdos725.erdos_725 of that file
+      with its open answer replaced by Erdos725Target.answer. The library is
+      not a Lake dependency because it is pinned to an older Lean toolchain.
+  - id: "https://github.com/ericlisg/erdos725partial-lean"
+    relationship: independent
+    note: "Li's formalisation of the range k = o(n). Not used."
+  - id: "https://github.com/gopalkgoel/sparse-majority-dynamics-lean"
+    relationship: independent
+    note: >-
+      Contains a formalisation of the Liebenau–Wormald theorems. An earlier
+      public version of this project imported its bipartite theorem; the
+      present version does not use it and proves the needed count itself.
+
+status:
+  scope: >-
+    Both theorems of Challenge.lean are proved in full, with no hypotheses
+    beyond those displayed. Not formalised: the explicit error rates stated in
+    the paper for some ranges (the Lean statements are asymptotic
+    equivalences), and the general Liebenau–Wormald theorem (only the regular
+    case needed here).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "Erdos725Target.erdos_725"
+    - "Erdos725Target.latinSquares"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: []
+      framework: "Devin (Cognition AI)"
+      tool_setup: >-
+        Devin agent sessions with a Lean 4 / Mathlib toolchain; parallel child
+        sessions were used for separate sections and for adversarial
+        refereeing of the informal proof.
+      cost:
+        wall_time: "about two weeks"
+        spend_usd: "subscription-based"
+        hardware: "cloud VMs provided by the agent platform"
+      prompting_notes: >-
+        The human author set the goal (an unconditional formalisation of the
+        official statement), chose directions and reviewed reports.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematical proof, the Lean code and the paper were written by Devin
+    agents. The human author directed the work, reviewed the results and takes
+    responsibility for the contents. The underlying language models are not
+    recorded.
+
+fidelity:
+  divergences: >-
+    The Lean theorems are asymptotic equivalences without the error rates of
+    the paper. The regular bipartite graph count is proved in Lean for
+    d ≤ n^(11/20) by an in-repository argument, where the paper cites
+    Liebenau–Wormald for the published general theorem.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Devin referee sessions (AI)"
+    - "pw/erdosproblemaday-verification (independent rebuild of an earlier version)"
+  notes: >-
+    The informal proof was refereed section by section by separate agent
+    sessions. An earlier public version (which imported the Goel–Sah
+    formalisation) was rebuilt independently at
+    https://github.com/pw/erdosproblemaday-verification with the three standard
+    axioms. No human expert has refereed the paper.
+
+alignment:
+  namespace: "Erdos725Target"
+  statements:
+    - source: "Theorem 1.1 (main theorem) of paper/erdos725.pdf; Erdős Problem 725"
+      lean: "Erdos725Target.erdos_725"
+      module: "Solution"
+      status: "proved"
+      note: "Asymptotic equivalence for every k(n) ≤ n."
+    - source: "Corollary on Latin squares of paper/erdos725.pdf"
+      lean: "Erdos725Target.latinSquares"
+      module: "Solution"
+      status: "proved"
+      note: "Without the error rate."
+
+acknowledgements: >-
+  Mathlib and the Lean 4 developers; the Formal Conjectures project for the
+  formal statement; T. F. Bloom's erdosproblems.com.
