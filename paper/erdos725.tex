@@ -1701,7 +1701,9 @@ nearly-regular degree sequences, the comparison of ratios of counts with ratios 
 weight, and concentration of the degrees in a uniform random graph with $nd$ edges. Because
 $d/n\le n^{-0.45}$ in this range, first-order approximations of these probabilities suffice
 and a bounded number of rounds of the recursion is enough. This text does not reproduce that
-argument. The only dependencies of~\cite{repo} are Mathlib and Formal Conjectures.
+argument. The only dependency of~\cite{repo} is Mathlib; the two definitions of~\cite{FC}
+(of a Latin rectangle and of $L(k,n)$) are copied verbatim into the project, because that
+library is pinned to an older version of Lean.
 \item \emph{Regular graphs of small degree.} Input~\ref{in:lwsparse} is not taken from the
 literature. The Lean proof contains a direct proof, by the pairing model and
 switchings (the method of McKay~\cite{McKay}), of the
