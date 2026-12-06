@@ -9,36 +9,36 @@ import Erdos725Proof.MidAsymp
 # Erdős Problem 725: the final theorem
 
 `Flatness` (Section 5) and `RegCountSparse` are theorems, so the target `Statement` follows from
-the dense regular-graph count `RegCountDense` (input `in:lw`) and Theorem `thm:C` alone.
-`RegCountDense` is `regCountDense` (`RegDenseInput.lean`), which specialises the Liebenau–Wormald
-theorem formalised in the Lean development of Goel and Sah. Hence `erdos725_statement`.
+the regular-graph count in the middle range `RegCountMid` and Theorem `thm:C` alone.
+`RegCountMid` is `regCountMid` (`MidAsymp.lean`), proved in this project along the lines of
+Liebenau and Wormald. Hence `erdos725_statement`.
 
 Section 9 reduces `TheoremC` further to the two Section 8 statements `ThmC.ThmCApriori`
 (`lem:apriori`) and `ThmC.ThmCFour` (`cor:four`), which are `Spectral.thmCApriori` and
-`Spectral.thmCFour`.  Hence `statement_of_regCountMid`: only `RegCountDense` remains.
+`Spectral.thmCFour`.  Hence `statement_of_regCountMid`: only `RegCountMid` remains.
 -/
 
 namespace Erdos725Proof
 
-/-- The target statement from `RegCountDense` and `TheoremC`. -/
+/-- The target statement from `RegCountMid` and `TheoremC`. -/
 theorem statement_of_remaining (hM : RegCountMid) (hC : TheoremC) :
     Erdos725Target.Statement :=
   statement_of_inputs sharp_flatness hM regCountSparse hC
 
-/-- The target statement from the dense regular-graph count and the two Section 8 statements
+/-- The target statement from the middle-range regular-graph count and the two Section 8 statements
 that Section 9 uses. -/
 theorem statement_of_section8 (hM : RegCountMid) (hA : ThmC.ThmCApriori)
     (hF : ThmC.ThmCFour) : Erdos725Target.Statement :=
   statement_of_remaining hM (ThmC.theoremC_of hA hF)
 
-/-- The target statement from the dense regular-graph count and `cor:four`. -/
+/-- The target statement from the middle-range regular-graph count and `cor:four`. -/
 theorem statement_of_mid_of_thmCFour (hM : RegCountMid) (hF : ThmC.ThmCFour) :
     Erdos725Target.Statement :=
   statement_of_section8 hM Spectral.thmCApriori hF
 
-/-- **Erdős Problem 725 from the dense regular-graph count alone**: Theorem C is now proved
+/-- **Erdős Problem 725 from the middle-range regular-graph count alone**: Theorem C is now proved
 unconditionally (`Spectral.thmCApriori`, `lem:apriori`, and `Spectral.thmCFour`, `cor:four`), so
-`RegCountDense` is the only remaining hypothesis. -/
+`RegCountMid` is the only remaining hypothesis. -/
 theorem statement_of_regCountMid (hM : RegCountMid) : Erdos725Target.Statement :=
   statement_of_section8 hM Spectral.thmCApriori Spectral.thmCFour
 

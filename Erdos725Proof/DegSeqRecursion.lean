@@ -18,8 +18,7 @@ additively (with `s + e_a`), where `e_a = Pi.single a 1`.
 * `pathProb_mul`: LW Proposition 2.8(c).
 * `edge_recursion_counting`: LW Proposition 2.8(a), counting form.
 
-This file is not used by `erdos725_statement`: the count of dense regular graphs is taken from
-the Goel–Sah formalisation of Liebenau–Wormald (`RegDenseInput.lean`).
+This file is used by the count of regular graphs in the middle range (`MidAsymp.lean`).
 -/
 
 open Finset

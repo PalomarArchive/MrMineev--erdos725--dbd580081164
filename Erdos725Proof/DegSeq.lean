@@ -12,8 +12,7 @@ $\mathcal N(\mathbf s,\mathbf t)$ of Liebenau–Wormald (arXiv:2006.15797, cited
 * `degCount_swap`: `degCount s t = degCount t s`.
 * `card_insert_filter`: the edge-removal bijection behind LW Lemma 2.3.
 
-This file is not used by `erdos725_statement`: the count of dense regular graphs is taken from
-the Goel–Sah formalisation of Liebenau–Wormald (`RegDenseInput.lean`).
+This file is used by the count of regular graphs in the middle range (`MidAsymp.lean`).
 -/
 
 open Finset
