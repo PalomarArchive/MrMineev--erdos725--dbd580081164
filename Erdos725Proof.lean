@@ -17,6 +17,7 @@ import Erdos725Proof.FixedSupportW
 import Erdos725Proof.DegSeq
 import Erdos725Proof.DegSeqRecursion
 import Erdos725Proof.DegSeqSwitching
+import Erdos725Proof.BinomialModel
 import Erdos725Proof.Half
 import Erdos725Proof.Identities
 import Erdos725Proof.Matchings
