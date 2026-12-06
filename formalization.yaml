@@ -12,9 +12,13 @@ project:
     Problem 725 for the statement of the Formal Conjectures library, whose
     definitions of Latin rectangle and of L(k,n) are used unchanged. The proof
     combines exact switching identities, a spectral argument for rectangles
-    with n - k ≥ n^0.55 missing rows, a flatness theorem for the number of
-    completions of sparse regular leftovers, and the asymptotic number of
-    d-regular bipartite graphs (proved here for all d ≤ n^0.55).
+    with n - k ≥ n^0.55 missing rows, a flatness theorem, and the asymptotic number of d-regular bipartite
+    graphs on n + n vertices, proved here for 1 ≤ d ≤ ⌈n^(11/20)⌉. The
+    flatness theorem concerns the dense complement Bᶜ of a sparse d-regular
+    bipartite graph B, 1 ≤ d ≤ ⌈n^(11/20)⌉: the number of ordered
+    decompositions of Bᶜ into n - d perfect matchings (these are the
+    (n-d) × n Latin rectangles that leave exactly B unused) is the same for
+    all such B up to a factor 1 + o(1).
   authors:
     - "Daniel Alex Mineev"
   license: "Apache-2.0"
@@ -26,16 +30,18 @@ classification:
   msc2020: ["05B15", "05A16", "05C30"]
 
 sources:
-  - title: "An asymptotic formula for the number of k × n Latin rectangles for all k ≤ n, including Latin squares (unconditional proof in the range n - k = o(n))"
+  - title: "Resolving Erdős Problem 725"
     type: original-proof
     relationship: other
     authors:
       - "Daniel Alex Mineev"
+      - "Devin (an AI software agent made by Cognition AI)"
     location: "paper/erdos725.pdf in this repository"
     note: >-
-      The accompanying paper. The proof, the Lean formalisation and the text
+      The accompanying paper; its byline is Daniel Alex Mineev
+      and Devin, where Devin is an AI agent and not a human author. The proof, the Lean formalisation and the text
       were produced by Devin agents (Cognition AI), directed and reviewed by
-      the author. The formula for k ≤ cn with fixed c < 1 was proved earlier
+      the human author. The formula for k ≤ cn with fixed c < 1 was proved earlier
       and independently by Mejia (below); the square formula was stated there
       as a conjecture. What is first presented here is the unconditional proof
       for n - k = o(n), including k = n.
@@ -66,7 +72,7 @@ sources:
     relationship: other
     note: >-
       Source of the method for counting regular bipartite graphs. Only a
-      special case is formalised here (d-regular, n^(1/5) ≤ d ≤ n^(11/20),
+      special case is formalised here (d-regular, n^(1/5) ≤ d ≤ ⌈n^(11/20)⌉,
       relative error 10 n^(-1/100)), by a simplified argument written for this
       range; the general theorem of the paper is not formalised.
     author_endorsement: "not-contacted"
@@ -149,7 +155,9 @@ fidelity:
   divergences: >-
     The Lean theorems are asymptotic equivalences without the error rates of
     the paper. The regular bipartite graph count is proved in Lean for
-    d ≤ n^(11/20) by an in-repository argument, where the paper cites
+    1 ≤ d ≤ ⌈n^(11/20)⌉ (the case d = 0 is excluded: the count is then 1,
+    while the approximating expression equals exp(-1/2)) by an in-repository
+    argument, where the paper cites
     Liebenau–Wormald for the published general theorem.
 
 review:
