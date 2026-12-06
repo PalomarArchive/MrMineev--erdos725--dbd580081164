@@ -87,7 +87,7 @@ which takes hours.
 lake exe cache get
 ```
 
-**Step 4. Build.** This compiles every file of the project and of the Goel–Sah dependency.
+**Step 4. Build.** This compiles every file of the project.
 `--wfail` makes any warning an error. It ends with `Build completed successfully`.
 
 ```bash
@@ -137,9 +137,8 @@ Everything else is checked by the Lean kernel. CI runs Steps 3 and 4 on every co
 - Lean certifies that `L(k(n),n) / answer(k(n),n) → 1` for every sequence `k(n) ≤ n`.
 - That this `answer` is "an asymptotic formula" in the sense of the problem is a human judgement.
 - The proof was found and formalised by AI agents (Devin, Cognition AI) directed by the author.
-- One input is not proved here but imported: the Liebenau–Wormald count of regular bipartite
-  graphs, from the Lean development of Goel and Sah (see below). It is compiled and checked as
-  part of the build, at a pinned commit. That repository has no licence file at present.
+- Every input is proved in this repository; the only dependencies are Mathlib and Formal
+  Conjectures.
 
 ## Structure of the proof
 
@@ -148,11 +147,10 @@ Everything else is checked by the Lean kernel. CI runs Steps 3 and 4 on every co
 - `sharp_flatness` (Sections 2–5 of the paper): switch ratios and flatness;
 - `ThmC.theoremC_of`, `Spectral.thmCApriori`, `Spectral.thmCFour` (Sections 6–9): Theorem C;
 - `regCountSparse`: the number of `d`-regular bipartite graphs for small `d`;
-- `regCountDense` (`Erdos725Proof/RegDenseInput.lean`): the same for larger `d`. This is the
-  regular case of Theorem 1.1 of Liebenau and Wormald. It is not proved in this repository: it is
-  `LW.Bip.theorem_1_1` from the Lean development of G. Goel and A. Sah, *Majority dynamics on
-  sparse random graphs* (arXiv:2609.14957),
-  <https://github.com/gopalkgoel/sparse-majority-dynamics-lean>, used as a pinned dependency.
+- `regCountMid` (`Erdos725Proof/MidAsymp.lean`): the same for `n^{1/5} ≤ d ≤ ⌈n^{11/20}⌉`. This
+  is a case of the regular case of Theorem 1.1 of Liebenau and Wormald, proved here by their
+  method (degree-sequence recursions, ratio comparison, concentration) with the simpler
+  approximations that suffice when `d/n` is small.
 
 The analytic inputs (van der Waerden/Egorychev–Falikman, Brègman, Talagrand, an operator-norm
 bound) are proved in `Erdos725Proof/`.
@@ -187,10 +185,8 @@ from the Lean proof, the Lean proof is the authority.
 - Regular bipartite graphs: A. Liebenau, N. Wormald, *Asymptotic enumeration of digraphs and
   bipartite graphs by degree sequence*, [arXiv:2006.15797](https://arxiv.org/abs/2006.15797),
   Random Structures & Algorithms 62 (2023).
-- Its Lean formalisation, used here as a dependency: G. Goel, A. Sah, *Majority dynamics on
-  sparse random graphs*, [arXiv:2609.14957](https://arxiv.org/abs/2609.14957);
-  [sparse-majority-dynamics-lean](https://github.com/gopalkgoel/sparse-majority-dynamics-lean)
-  (pinned in `lakefile.toml`).
+- Another Lean formalisation of that theorem, not used here: G. Goel, A. Sah, *Majority dynamics
+  on sparse random graphs*, [arXiv:2609.14957](https://arxiv.org/abs/2609.14957).
 - Earlier results on Latin rectangles: Erdős–Kaplansky (1946), Yamamoto (1951), Stein (1978),
   Godsil–McKay (1990), and E. Li, [arXiv:2608.01671](https://arxiv.org/abs/2608.01671) (2026),
   for `k = o(n)`. Full references are in the paper.
