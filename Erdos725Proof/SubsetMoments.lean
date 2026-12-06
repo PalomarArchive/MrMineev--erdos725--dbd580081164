@@ -263,4 +263,150 @@ theorem sum_Qc_sq {m : ℕ} (hm : 4 ≤ m) (hmN : m ≤ n * n) :
   refine (sum_le_sum h1).trans ?_
   rw [sum_const, smul_eq_mul]
 
+set_option maxHeartbeats 1000000 in
+/-- **Second moment of $\sigma^2-nd$** over the graphs with `nd` cells. -/
+theorem sum_sig_sq {d : ℕ} (hn : 2 ≤ n) (hd : 2 ≤ d) (hdn : d ≤ n) :
+    ∑ G ∈ powersetCard (n * d) (univ : Graph n), (sig d (colDeg G) - (n : ℝ) * d) ^ 2
+      ≤ ((n * n).choose (n * d) : ℝ) * ((n : ℝ) * d) ^ 2
+        * ((((d : ℝ) + 1) / (n + 1)) ^ 2 + (4 * d + 2) / n) := by
+  classical
+  set m := n * d with hm
+  have hm4 : 4 ≤ m := by nlinarith
+  have hmN : m ≤ n * n := Nat.mul_le_mul_left n hdn
+  set C : ℝ := ((n * n).choose m : ℝ) with hC
+  have hCpos : 0 < C := by rw [hC]; exact_mod_cast Nat.choose_pos hmN
+  have hnr : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hdr : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hdnr : (d : ℝ) ≤ n := by exact_mod_cast hdn
+  have hmr : (m : ℝ) = n * d := by rw [hm]; push_cast; ring
+  have r0 := cInc_succ (n := n) (m := m) (k := 0) (by omega) hmN
+  have r1 := cInc_succ (n := n) (m := m) (k := 1) (by omega) hmN
+  have r2 := cInc_succ (n := n) (m := m) (k := 2) (by omega) hmN
+  have r3 := cInc_succ (n := n) (m := m) (k := 3) (by omega) hmN
+  rw [cInc_zero, ← hC] at r0
+  norm_num at r0 r1 r2 r3
+  rw [hmr] at r0 r1 r2 r3
+  set c1 : ℝ := (cInc n m 1 : ℝ)
+  set c2 : ℝ := (cInc n m 2 : ℝ)
+  set c3 : ℝ := (cInc n m 3 : ℝ)
+  set c4 : ℝ := (cInc n m 4 : ℝ)
+  have hc2 : 0 ≤ c2 := Nat.cast_nonneg _
+  have hc3 : 0 ≤ c3 := Nat.cast_nonneg _
+  have hc4 : 0 ≤ c4 := Nat.cast_nonneg _
+  set p : ℝ := ((sameCol n).card : ℝ) with hp
+  have hpv : p = (n : ℝ) * ((n : ℝ) * n - n) := by
+    rw [hp, card_sameCol, Nat.cast_mul, Nat.cast_sub (Nat.le_mul_self n)]; push_cast; ring
+  have hp0 : 0 ≤ p := Nat.cast_nonneg _
+  have hnn : (4 : ℝ) ≤ (n : ℝ) * n := by nlinarith
+  have hnd : (4 : ℝ) ≤ (n : ℝ) * d := by nlinarith
+  have hndn : (n : ℝ) * d ≤ (n : ℝ) * n := by nlinarith
+  -- `c2 N (N-1) = C m (m-1)`
+  have E2 : c2 * ((n : ℝ) * n * ((n : ℝ) * n - 1)) = C * ((n : ℝ) * d * ((n : ℝ) * d - 1)) := by
+    have : c2 * ((n : ℝ) * n - 1) * ((n : ℝ) * n) = c1 * ((n : ℝ) * n) * ((n : ℝ) * d - 1) := by
+      rw [r1]; ring
+    rw [r0] at this
+    linear_combination this
+  set q : ℝ := (n : ℝ) * d * ((n : ℝ) * d - 1) / (n + 1) with hq
+  have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by linarith
+  have hq0 : 0 ≤ q := div_nonneg (mul_nonneg (by linarith) (by linarith)) hn1.le
+  have hI : p * c2 = C * q := by
+    have h1 : p * c2 * ((n : ℝ) + 1) * n = C * ((n : ℝ) * d * ((n : ℝ) * d - 1)) * n := by
+      rw [← E2, hpv]; ring
+    have h2 : p * c2 * ((n : ℝ) + 1) = C * ((n : ℝ) * d * ((n : ℝ) * d - 1)) :=
+      mul_right_cancel₀ (by linarith : (n : ℝ) ≠ 0) h1
+    rw [hq, mul_div_assoc', eq_div_iff hn1.ne']
+    exact h2
+  have hII : c3 * n ≤ c2 * d := by
+    have hpos : (0 : ℝ) < (n : ℝ) * n - 2 := by linarith
+    refine le_of_mul_le_mul_right ?_ hpos
+    have : c3 * n * ((n : ℝ) * n - 2) = c2 * ((n : ℝ) * d - 2) * n := by rw [← r2]; ring
+    rw [this]
+    have : ((n : ℝ) * d - 2) * n ≤ d * ((n : ℝ) * n - 2) := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left this hc2]
+  have hIII : C * c4 ≤ c2 ^ 2 := by
+    have hD : (0 : ℝ) < ((n : ℝ) * n - 2) * ((n : ℝ) * n - 3) * ((n : ℝ) * n * ((n : ℝ) * n - 1)) := by
+      have h1 : (0 : ℝ) < (n : ℝ) * n - 2 := by linarith
+      have h2 : (0 : ℝ) < (n : ℝ) * n - 3 := by linarith
+      have h3 : (0 : ℝ) < (n : ℝ) * n - 1 := by linarith
+      have h4 : (0 : ℝ) < (n : ℝ) * n := by linarith
+      positivity
+    refine le_of_mul_le_mul_right ?_ hD
+    have e4 : c4 * (((n : ℝ) * n - 2) * ((n : ℝ) * n - 3))
+        = c2 * (((n : ℝ) * d - 2) * ((n : ℝ) * d - 3)) := by
+      have : c4 * ((n : ℝ) * n - 3) * ((n : ℝ) * n - 2) = c3 * ((n : ℝ) * n - 2) * ((n : ℝ) * d - 3) := by
+        rw [r3]; ring
+      rw [r2] at this
+      linear_combination this
+    have L : C * c4 * (((n : ℝ) * n - 2) * ((n : ℝ) * n - 3) * ((n : ℝ) * n * ((n : ℝ) * n - 1)))
+        = C * c2 * ((((n : ℝ) * d - 2) * ((n : ℝ) * d - 3)) * ((n : ℝ) * n * ((n : ℝ) * n - 1))) := by
+      linear_combination C * ((n : ℝ) * n * ((n : ℝ) * n - 1)) * e4
+    have R : c2 ^ 2 * (((n : ℝ) * n - 2) * ((n : ℝ) * n - 3) * ((n : ℝ) * n * ((n : ℝ) * n - 1)))
+        = C * c2 * (((n : ℝ) * d * ((n : ℝ) * d - 1)) * (((n : ℝ) * n - 2) * ((n : ℝ) * n - 3))) := by
+      linear_combination c2 * (((n : ℝ) * n - 2) * ((n : ℝ) * n - 3)) * E2
+    rw [L, R]
+    refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg hCpos.le hc2)
+    have a1 : ((n : ℝ) * d - 2) * ((n : ℝ) * n) ≤ (n : ℝ) * d * ((n : ℝ) * n - 2) := by
+      linear_combination 2 * hndn
+    have a2 : ((n : ℝ) * d - 3) * ((n : ℝ) * n - 1) ≤ ((n : ℝ) * d - 1) * ((n : ℝ) * n - 3) := by
+      linear_combination 2 * hndn
+    have := mul_le_mul a1 a2 (mul_nonneg (by linarith) (by linarith))
+      (mul_nonneg (by linarith) (by linarith))
+    linear_combination this
+  -- the moments
+  have hS1 : ∑ G ∈ powersetCard m (univ : Graph n), (Qc G : ℝ) = p * c2 := by
+    have := congrArg (Nat.cast : ℕ → ℝ) (sum_Qc (n := n) (m := m) (by omega))
+    push_cast at this
+    exact this
+  have hS2 : ∑ G ∈ powersetCard m (univ : Graph n), (Qc G : ℝ) ^ 2
+      ≤ p * (p * c4 + 4 * n * c3 + 2 * c2) := by
+    have := sum_Qc_sq (n := n) hm4 hmN
+    have := (Nat.cast_le (α := ℝ)).mpr this
+    push_cast at this
+    exact this
+  have hcard : ((powersetCard m (univ : Graph n)).card : ℝ) = C := by
+    rw [card_powersetCard, card_univ, Fintype.card_prod, Fintype.card_fin]
+  have hexp : ∑ G ∈ powersetCard m (univ : Graph n), (sig d (colDeg G) - (n : ℝ) * d) ^ 2
+      = ∑ G ∈ powersetCard m (univ : Graph n), (Qc G : ℝ) ^ 2
+        - 2 * (n * (d : ℝ) ^ 2) * (p * c2) + C * (n * (d : ℝ) ^ 2) ^ 2 := by
+    have hconst : C * (n * (d : ℝ) ^ 2) ^ 2
+        = ∑ _G ∈ powersetCard m (univ : Graph n), (n * (d : ℝ) ^ 2) ^ 2 := by
+      rw [sum_const, nsmul_eq_mul, hcard]
+    rw [← hS1, hconst, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
+    refine sum_congr rfl fun G hG ↦ ?_
+    rw [sig_colDeg (mem_powersetCard.mp hG).2]
+    ring
+  rw [hexp]
+  have h4 : p * (p * c4) ≤ C * q ^ 2 := by
+    have : C * (p * (p * c4)) ≤ C * (C * q ^ 2) := by
+      calc C * (p * (p * c4)) = p ^ 2 * (C * c4) := by ring
+        _ ≤ p ^ 2 * c2 ^ 2 := mul_le_mul_of_nonneg_left hIII (sq_nonneg _)
+        _ = (p * c2) ^ 2 := by ring
+        _ = C * (C * q ^ 2) := by rw [hI]; ring
+    exact le_of_mul_le_mul_left this hCpos
+  have h3 : p * (4 * n * c3) ≤ 4 * d * (C * q) := by
+    rw [← hI]
+    nlinarith [mul_le_mul_of_nonneg_left hII hp0]
+  have hqle : q ≤ n * (d : ℝ) ^ 2 := by
+    rw [hq, div_le_iff₀ hn1]
+    nlinarith
+  have hqd : q - n * (d : ℝ) ^ 2 = -((n : ℝ) * d * (d + 1) / (n + 1)) := by
+    rw [hq]; field_simp; ring
+  have hfin : C * q ^ 2 + (4 * d + 2) * (C * q) - 2 * (n * (d : ℝ) ^ 2) * (C * q)
+        + C * (n * (d : ℝ) ^ 2) ^ 2
+      ≤ C * ((n : ℝ) * d) ^ 2 * ((((d : ℝ) + 1) / (n + 1)) ^ 2 + (4 * d + 2) / n) := by
+    have e1 : C * q ^ 2 - 2 * (n * (d : ℝ) ^ 2) * (C * q) + C * (n * (d : ℝ) ^ 2) ^ 2
+        = C * ((n : ℝ) * d) ^ 2 * (((d : ℝ) + 1) / (n + 1)) ^ 2 := by
+      have : C * q ^ 2 - 2 * (n * (d : ℝ) ^ 2) * (C * q) + C * (n * (d : ℝ) ^ 2) ^ 2
+          = C * (q - n * (d : ℝ) ^ 2) ^ 2 := by ring
+      rw [this, hqd]; field_simp
+    have e2 : (4 * (d : ℝ) + 2) * (C * q) ≤ C * ((n : ℝ) * d) ^ 2 * ((4 * d + 2) / n) := by
+      have : C * ((n : ℝ) * d) ^ 2 * ((4 * d + 2) / n) = (4 * (d : ℝ) + 2) * (C * (n * (d : ℝ) ^ 2)) := by
+        field_simp
+      rw [this]
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hqle hCpos.le) (by linarith)
+    linarith
+  rw [hI]
+  have h2 : p * (2 * c2) = 2 * (C * q) := by rw [← hI]; ring
+  linarith [hS2, mul_add p (p * c4 + 4 * n * c3) (2 * c2), mul_add p (p * c4) (4 * n * c3)]
+
 end Erdos725Proof
