@@ -116,9 +116,12 @@ $L(k,n)/R'(k,n)$ appears to converge to a function of $k/n$.
 $L(k,n)\sim e^{k/(12n)}R'(k,n)$ uniformly for $1\le k\le cn$, with a Lean formalisation. Since
 $\ln\big((1-1/n)^{k(n-1)/2}\big)=-k/2+k/(4n)+O(k/n^2)$, we have
 \[\Phi(k,n)=e^{k/(12n)}R'(k,n)\,e^{O(k/n^2)},\]
-so in that range his formula and ours are the same. His work precedes ours; our proof does not
-use it. Our Theorem~\ref{thm:lin} below covers the same range by a different
-method (exact switching identities), and we claim no priority for it. In~\cite{Mejia2} he
+so in that range his formula and ours are the same. His preprint is dated 27 November 2026;
+the complete formal proof of our main theorem was made public in~\cite{repo} on 30 November
+2026. The two works are independent and were carried out at about the same time: we learned
+of~\cite{Mejia1,Mejia2} only after our proof was complete, and neither our argument nor its
+Lean formalisation uses them. Our Theorem~\ref{thm:lin} below covers the same range by a
+different method (exact switching identities), and we claim no priority for it. In~\cite{Mejia2} he
 determines the next term of $\ln L(k,n)$ in this range.
 
 \emph{Latin squares and near-squares.} Here only bounds were known: the theorems of Egorychev
@@ -130,8 +133,8 @@ $L(n,n)\sim e^{5/6-n/2}(n!)^{3n}/(n^2)!$ is equivalent to a decoupling statement
 halves of a Latin square, which he conjectured and left open, and observed that this formula
 agrees with Timashov's conjecture in every term that grows with $n$ but has a different
 constant factor (by his computation the ratio is $e^{25/12}/(\pi\sqrt{2\pi})\approx1.02$; we
-have not checked this against~\cite{Timashov}). Corollary~\ref{cor:squares} below proves this
-formula. To our knowledge, the range $n-k=o(n)$, squares included, is new.
+have not checked this against~\cite{Timashov}). So the formula of Corollary~\ref{cor:squares} was stated,
+as a conjecture, in~\cite{Mejia2} before our work; Corollary~\ref{cor:squares} proves it. To our knowledge, the range $n-k=o(n)$, squares included, is new.
 
 \subsection{Results}
 
@@ -295,7 +298,8 @@ range is also covered by Greenhill, McKay and Wang~\cite{GMW}.
 \subsection{Rectangles with a linear number of missing rows}
 The rectangle part starts from the following theorem, which settles the problem when $n-k$ is
 at least a fixed proportion of $n$. It is proved in Appendix~\ref{app:lin}. An asymptotic
-formula in this range was first proved by Mejia~\cite{Mejia1}, by a different method.
+formula in this range was proved independently and slightly earlier by Mejia~\cite{Mejia1}, by
+a different method.
 \begin{theorem}[linear number of missing rows]\label{thm:lin}
 For every $\Lambda\ge1$ there is a constant $C_\Lambda$ such that for all $n\ge3$ and
 $0\le k<n$ with $n/(n-k)\le\Lambda$,
