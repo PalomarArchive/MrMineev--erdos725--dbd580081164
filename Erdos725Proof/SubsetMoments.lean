@@ -122,4 +122,145 @@ theorem sum_Qc {m : ℕ} (hm : 2 ≤ m) :
   refine filter_congr fun G _ ↦ ?_
   simp [insert_subset_iff]
 
+theorem card_sameCol_fst_le (e : Fin n × Fin n) :
+    ((sameCol n).filter fun π ↦ π.1 = e).card ≤ n := by
+  classical
+  have h := card_le_card_of_injOn (s := (sameCol n).filter fun π ↦ π.1 = e)
+    (t := (univ : Finset (Fin n))) (fun π ↦ π.2.2) (fun _ _ ↦ mem_univ _) ?_
+  · simpa using h
+  · intro π hπ π' hπ' hh
+    simp only [sameCol, coe_filter, mem_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hπ hπ'
+    obtain ⟨⟨h1, _⟩, h2⟩ := hπ
+    obtain ⟨⟨h1', _⟩, h2'⟩ := hπ'
+    refine Prod.ext (h2.trans h2'.symm) (Prod.ext ?_ hh)
+    rw [← h1, ← h1', h2, h2']
+
+theorem card_sameCol_snd_le (e : Fin n × Fin n) :
+    ((sameCol n).filter fun π ↦ π.2 = e).card ≤ n := by
+  classical
+  have h := card_le_card_of_injOn (s := (sameCol n).filter fun π ↦ π.2 = e)
+    (t := (univ : Finset (Fin n))) (fun π ↦ π.1.2) (fun _ _ ↦ mem_univ _) ?_
+  · simpa using h
+  · intro π hπ π' hπ' hh
+    simp only [sameCol, coe_filter, mem_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hπ hπ'
+    obtain ⟨⟨h1, _⟩, h2⟩ := hπ
+    obtain ⟨⟨h1', _⟩, h2'⟩ := hπ'
+    refine Prod.ext (Prod.ext ?_ hh) (h2.trans h2'.symm)
+    rw [h1, h1', h2, h2']
+
+/-- Second moment of `Qc`. -/
+theorem sum_Qc_sq {m : ℕ} (hm : 4 ≤ m) (hmN : m ≤ n * n) :
+    ∑ G ∈ powersetCard m (univ : Graph n), Qc G ^ 2
+      ≤ (sameCol n).card * ((sameCol n).card * cInc n m 4 + 4 * n * cInc n m 3
+          + 2 * cInc n m 2) := by
+  classical
+  set Ω := powersetCard m (univ : Graph n)
+  set P := sameCol n
+  have key : ∀ π π' : (Fin n × Fin n) × (Fin n × Fin n),
+      ∑ G ∈ Ω, (if π.1 ∈ G ∧ π.2 ∈ G then 1 else 0) * (if π'.1 ∈ G ∧ π'.2 ∈ G then 1 else 0)
+        = (Ω.filter fun G ↦ ({π.1, π.2, π'.1, π'.2} : Graph n) ⊆ G).card := by
+    intro π π'
+    rw [card_filter]
+    refine sum_congr rfl fun G _ ↦ ?_
+    simp only [insert_subset_iff, singleton_subset_iff]
+    split_ifs <;> simp_all
+  have hsq : ∀ G, Qc G ^ 2 = ∑ π ∈ P, ∑ π' ∈ P,
+      (if π.1 ∈ G ∧ π.2 ∈ G then 1 else 0) * (if π'.1 ∈ G ∧ π'.2 ∈ G then 1 else 0) := by
+    intro G
+    rw [Qc, card_filter, sq, sum_mul_sum]
+  simp only [hsq]
+  rw [sum_comm]
+  have h1 : ∀ π ∈ P, ∑ G ∈ Ω, ∑ π' ∈ P,
+      (if π.1 ∈ G ∧ π.2 ∈ G then 1 else 0) * (if π'.1 ∈ G ∧ π'.2 ∈ G then 1 else 0)
+        ≤ P.card * cInc n m 4 + 4 * n * cInc n m 3 + 2 * cInc n m 2 := by
+    intro π hπ
+    rw [sum_comm]
+    simp only [key]
+    have hne : π.1 ≠ π.2 := (mem_filter.mp hπ).2.2
+    have hpt : ∀ π' ∈ P, (Ω.filter fun G ↦ ({π.1, π.2, π'.1, π'.2} : Graph n) ⊆ G).card
+        ≤ cInc n m 4
+          + (if π'.1 = π.1 ∨ π'.1 = π.2 ∨ π'.2 = π.1 ∨ π'.2 = π.2 then cInc n m 3 else 0)
+          + (if π' = π ∨ π' = π.swap then cInc n m 2 else 0) := by
+      intro π' hπ'
+      have hne' : π'.1 ≠ π'.2 := (mem_filter.mp hπ').2.2
+      have hT4 : ({π.1, π.2, π'.1, π'.2} : Graph n).card ≤ 4 := card_le_four
+      rw [card_superset_graph _ (hT4.trans hm)]
+      have h2 : 2 ≤ ({π.1, π.2, π'.1, π'.2} : Graph n).card := by
+        rw [← card_pair hne]
+        refine card_le_card ?_
+        intro x hx
+        simp only [mem_insert, mem_singleton] at hx ⊢
+        tauto
+      by_cases hmeet : π'.1 = π.1 ∨ π'.1 = π.2 ∨ π'.2 = π.1 ∨ π'.2 = π.2
+      · rw [if_pos hmeet]
+        by_cases hsw : π' = π ∨ π' = π.swap
+        · rw [if_pos hsw]
+          exact (cInc_anti h2 (hT4.trans hm) hmN).trans (by omega)
+        · rw [if_neg hsw]
+          have h3 : 3 ≤ ({π.1, π.2, π'.1, π'.2} : Graph n).card := by
+            have hx : ∃ x, (x = π'.1 ∨ x = π'.2) ∧ x ≠ π.1 ∧ x ≠ π.2 := by
+              by_contra hcon
+              push Not at hcon
+              apply hsw
+              have a1 := hcon π'.1 (Or.inl rfl)
+              have a2 := hcon π'.2 (Or.inr rfl)
+              by_cases c1 : π'.1 = π.1
+              · left
+                refine Prod.ext c1 ?_
+                by_cases c2 : π'.2 = π.1
+                · exact absurd (c1.trans c2.symm) hne'
+                · exact a2 c2
+              · right
+                have c1' := a1 c1
+                refine Prod.ext c1' ?_
+                by_cases c2 : π'.2 = π.1
+                · exact c2
+                · exact absurd (c1'.trans (a2 c2).symm) hne'
+            obtain ⟨x, hx, hx1, hx2⟩ := hx
+            have hc : ({π.1, π.2, x} : Graph n).card = 3 := by
+              rw [card_insert_of_notMem, card_pair (Ne.symm hx2)]
+              simp only [mem_insert, mem_singleton, not_or]
+              exact ⟨hne, Ne.symm hx1⟩
+            rw [← hc]
+            refine card_le_card ?_
+            intro y hy
+            simp only [mem_insert, mem_singleton] at hy ⊢
+            rcases hy with rfl | rfl | rfl
+            · tauto
+            · tauto
+            · rcases hx with h | h <;> simp [h]
+          exact (cInc_anti h3 (hT4.trans hm) hmN).trans (by omega)
+      · rw [if_neg hmeet]
+        push Not at hmeet
+        obtain ⟨m1, m2, m3, m4⟩ := hmeet
+        have hc : ({π.1, π.2, π'.1, π'.2} : Graph n).card = 4 := by
+          rw [card_insert_of_notMem, card_insert_of_notMem, card_pair hne']
+          · simp only [mem_insert, mem_singleton, not_or]
+            exact ⟨Ne.symm m2, Ne.symm m4⟩
+          · simp only [mem_insert, mem_singleton, not_or]
+            exact ⟨hne, Ne.symm m1, Ne.symm m3⟩
+        rw [hc]
+        omega
+    refine (sum_le_sum hpt).trans ?_
+    rw [sum_add_distrib, sum_add_distrib, sum_const, smul_eq_mul, ← sum_filter, ← sum_filter,
+      sum_const, sum_const, smul_eq_mul, smul_eq_mul]
+    have hA : (P.filter fun π' ↦ π'.1 = π.1 ∨ π'.1 = π.2 ∨ π'.2 = π.1 ∨ π'.2 = π.2).card
+        ≤ 4 * n := by
+      rw [filter_or, filter_or, filter_or]
+      have a1 := card_sameCol_fst_le (n := n) π.1
+      have a2 := card_sameCol_fst_le (n := n) π.2
+      have a3 := card_sameCol_snd_le (n := n) π.1
+      have a4 := card_sameCol_snd_le (n := n) π.2
+      exact (card_union_le _ _).trans ((add_le_add a1 ((card_union_le _ _).trans
+        (add_le_add a2 ((card_union_le _ _).trans (add_le_add a3 a4))))).trans (by omega))
+    have hB : (P.filter fun π' ↦ π' = π ∨ π' = π.swap).card ≤ 2 := by
+      refine (card_le_card (t := {π, π.swap}) ?_).trans card_le_two
+      intro x hx
+      simpa using (mem_filter.mp hx).2
+    have := Nat.mul_le_mul_right (cInc n m 3) hA
+    have := Nat.mul_le_mul_right (cInc n m 2) hB
+    omega
+  refine (sum_le_sum h1).trans ?_
+  rw [sum_const, smul_eq_mul]
+
 end Erdos725Proof
