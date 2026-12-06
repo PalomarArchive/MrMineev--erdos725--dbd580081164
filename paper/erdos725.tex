@@ -52,7 +52,7 @@ author, who takes responsibility for the contents.}
 \date{}
 \makeatletter
 \let\old@setauthors\@setauthors
-\def\@setauthors{\old@setauthors{\par\centering\footnotesize\vskip6pt November 2026\par}}
+\def\@setauthors{\old@setauthors{\par\centering\footnotesize\vskip6pt December 2026\par}}
 \makeatother
 \begin{document}
 \sloppy
@@ -97,12 +97,43 @@ in which no symbol occurs twice in a row or in a column. Let $L(k,n)$ be the num
 arrays; $L(n,n)$ is the number of Latin squares of order $n$. Erd\H{o}s Problem~725~\cite{EP}
 asks: \emph{give an asymptotic formula for the number of $k\times n$ Latin rectangles.}
 
+\subsection{Earlier work}
 Erd\H{o}s and Kaplansky~\cite{EK} found the asymptotics of $L(k,n)$ for $k=o((\ln n)^{3/2})$,
 Yamamoto~\cite{Yam} for $k=o(n^{1/3})$, Stein~\cite{Stein} for $k=o(n^{1/2})$, and Godsil and
-McKay~\cite{GM} for $k=o(n^{6/7})$; recently Li~\cite{Li} extended the formula of Godsil
-and McKay to every $k=o(n)$, with a Lean formalisation. All these results concern rectangles with few rows. At the other end, for Latin squares and
-for rectangles with $n-k=o(n/\ln n)$ missing rows, we know only of bounds on $\ln L(k,n)$.
-This paper gives the asymptotics for every $k$.
+McKay~\cite{GM} for $k=o(n^{6/7})$. Stones~\cite{Stones} surveys the exact formulas, the bounds
+and these asymptotic results, and McKay and Wanless~\cite{MW} give $L(k,n)$ for all
+$k\le n\le11$. Li~\cite{Li} extended the formula of Godsil and McKay to every $k=o(n)$, with a
+Lean formalisation. The introduction of~\cite{Li} also records an unpublished formula, shown
+in lecture slides of Wormald and attributed there to Leckey, Liebenau and Wormald, for
+$k=o(n/\log^3n)$; in our notation it is $\Phi_0(k,n)e^{-k/2}$, with $\Phi_0$ as defined below.
+Hasheminezhad and McKay~\cite{HM} conjectured, as a case of a conjecture on factorisations of
+complete bipartite graphs, that
+\[R'(k,n)=\Phi_0(k,n)\Big(1-\frac1n\Big)^{k(n-1)/2}\]
+is asymptotic to $L(k,n)$ when $k$ is small compared with $n$, and observed numerically that
+$L(k,n)/R'(k,n)$ appears to converge to a function of $k/n$.
+
+\emph{Rectangles with $k\le cn$ rows.} For every fixed $c<1$, Mejia~\cite{Mejia1} proved that
+$L(k,n)\sim e^{k/(12n)}R'(k,n)$ uniformly for $1\le k\le cn$, with a Lean formalisation. Since
+$\ln\big((1-1/n)^{k(n-1)/2}\big)=-k/2+k/(4n)+O(k/n^2)$, we have
+\[\Phi(k,n)=e^{k/(12n)}R'(k,n)\,e^{O(k/n^2)},\]
+so in that range his formula and ours are the same. His work precedes ours; our proof does not
+use it. Our Theorem~\ref{thm:lin} below covers the same range by a different
+method (exact switching identities), and we claim no priority for it. In~\cite{Mejia2} he
+determines the next term of $\ln L(k,n)$ in this range.
+
+\emph{Latin squares and near-squares.} Here only bounds were known: the theorems of Egorychev
+and Falikman and of Br\`egman give $L(n,n)=(n/e^2)^{n^2}e^{O(n\log^2n)}$, and this is the
+state of knowledge as described by Kopfov\'a, Kwan, Montgomery and Petrova~\cite{KKMP}.
+Timashov~\cite{Timashov} conjectured an asymptotic formula for $L(n,n)$ (see
+also~\cite[Conjecture~7.1]{Stones}). Mejia~\cite{Mejia2} proved that
+$L(n,n)\sim e^{5/6-n/2}(n!)^{3n}/(n^2)!$ is equivalent to a decoupling statement for the two
+halves of a Latin square, which he conjectured and left open, and observed that this formula
+agrees with Timashov's conjecture in every term that grows with $n$ but has a different
+constant factor (by his computation the ratio is $e^{25/12}/(\pi\sqrt{2\pi})\approx1.02$; we
+have not checked this against~\cite{Timashov}). Corollary~\ref{cor:squares} below proves this
+formula. To our knowledge, the range $n-k=o(n)$, squares included, is new.
+
+\subsection{Results}
 
 For $0\le k\le n$ put
 \[\Phi_0(k,n)=(n!)^k\Big(\frac{n!}{(n-k)!}\Big)^{2n}\frac{((n-k)n)!}{(n^2)!},\qquad
@@ -193,6 +224,9 @@ Lean proof and can be read independently of the rest.
 The following published theorems are used. $\per$ denotes the permanent. None of them is an
 assumption of the formal proof: Section~\ref{sec:formal} says how each is obtained in Lean.
 
+The count of regular bipartite graphs (Inputs~\ref{in:lw} and~\ref{in:lwsparse}) is the theorem
+of Liebenau and Wormald~\cite{LW}; we use it as published and do not reprove it in this text.
+
 \begin{inputthm}[Egorychev~\cite{Egorychev}, Falikman~\cite{Falikman}]\label{in:vdw}
 $\per(A)\ge n!/n^n$ for every $n\times n$ doubly stochastic matrix $A$. Consequently a
 $j$-regular bipartite graph on $n+n$ vertices has at least $n!(j/n)^n$ perfect matchings.
@@ -237,8 +271,11 @@ Then the number of such graphs is
 \big(\min\{\bar s,\bar t\}\big)^{5\varphi-5}\frac{M^2}{\ell n}.\]
 For $\ell=n$, $M=nd$ and all degrees equal to $d$, the variances vanish, the first displayed
 hypothesis reads $1=o(d^{3-5\varphi})$, and $\xi=2\log^2n/\sqrt n+d^{5\varphi-3}$; this is
-Input~\ref{in:lw}. The general theorem was formalised in Lean by Goel and Sah~\cite{GS}, and
-the formal proof of our main theorem uses their formalisation.
+Input~\ref{in:lw}. The proof below uses it only for $n^{1/5}\le d\le\lceil n^{0.55}\rceil$ and
+only in the weaker form $N_d=\binom nd^{2n}\binom{n^2}{nd}^{-1}e^{-1/2}(1+o(1))$, uniformly in
+$d$. The Lean proof establishes this weaker statement directly
+(Section~\ref{sec:formal}). The general theorem of~\cite{LW} was formalised in Lean by Goel
+and Sah~\cite{GS}; that formalisation is not used here.
 \end{remark}
 \begin{inputthm}[Liebenau--Wormald~\cite{LW}, Theorem~1.3, regular case]\label{in:lwsparse}
 Let $0<\epsilon<\tfrac12$ and let $j=j(n)\ge1$ satisfy $j^4=o(n^{1-\epsilon})$. Then
@@ -257,7 +294,8 @@ range is also covered by Greenhill, McKay and Wang~\cite{GMW}.
 
 \subsection{Rectangles with a linear number of missing rows}
 The rectangle part starts from the following theorem, which settles the problem when $n-k$ is
-at least a fixed proportion of $n$. It is proved in Appendix~\ref{app:lin}.
+at least a fixed proportion of $n$. It is proved in Appendix~\ref{app:lin}. An asymptotic
+formula in this range was first proved by Mejia~\cite{Mejia1}, by a different method.
 \begin{theorem}[linear number of missing rows]\label{thm:lin}
 For every $\Lambda\ge1$ there is a constant $C_\Lambda$ such that for all $n\ge3$ and
 $0\le k<n$ with $n/(n-k)\le\Lambda$,
@@ -815,6 +853,16 @@ $f_{\min}N_d\le L(n-d,n)\le(1+\delta_d)f_{\min}N_d$; divide. For $d\le\lceil n^{
 $d_1=d+25\ln n\le2n^{0.55}$ and
 $nd\,\varrho_d\le C(n^{1.55}n^{-1.8}+n^{1.55}n^{-1.9})+n^{-1.45}=O(n^{-1/4})$.
 \end{proof}
+\begin{remark}\label{rem:cameron}
+For $d=2$ the first claim says the following. The probability that the first two rows of a
+uniformly random Latin square of order $n$ are a given $2\times n$ Latin rectangle is
+$f(B^c)/L(n,n)$, where $B$ is the $2$-regular graph of its cells. Hence any two $2\times n$
+Latin rectangles occur as the first two rows with probabilities whose ratio is
+$1+O(n^{-1/4})$. Kopfov\'a, Kwan, Montgomery and Petrova~\cite{KKMP} proved that the
+derangement defined by the first two rows is within total variation distance $o(1)$ of a
+uniform derangement, and list this pointwise statement, suggested by Cameron, as open.
+\end{remark}
+
 
 \section{Rectangles far from squares: setting and exact identities}\label{sec:setting}
 
@@ -1627,7 +1675,7 @@ Input~\ref{in:vdw} & \texttt{Matchings.lean}: \texttt{vanDerWaerden}, \texttt{ca
 Input~\ref{in:bregman} & \texttt{Matchings.lean}: \texttt{card\_matchings\_le}\\
 Input~\ref{in:talagrand} & \texttt{Talagrand*.lean}: \texttt{talagrand\_convex\_lipschitz}\\
 Input~\ref{in:latala} & \texttt{Latala*.lean} (a weaker bound, see below)\\
-Input~\ref{in:lw} & \texttt{RegDenseInput.lean}: \texttt{regCountDense}, from \texttt{LW.Bip.theorem\_1\_1} of~\cite{GS}\\
+Input~\ref{in:lw} & \texttt{DegSeq*.lean}, \texttt{ComparePaths.lean}, \texttt{Mass.lean}, \texttt{MidAsymp.lean}: \texttt{regCountMid} (a weaker statement, see below)\\
 Input~\ref{in:lwsparse} & \texttt{Reg*.lean}, \texttt{RegSparseInput.lean}: \texttt{regCountSparse} (a direct proof, see below)\\
 Sections~\ref{sec:squares}--\ref{sec:all} & \texttt{Assembly*.lean}: \texttt{statement\_of\_uniform}, \texttt{L\_self\_eq\_L\_pred}\\
 Theorem~\ref{thm:main}, Corollary~\ref{cor:squares} & \texttt{Remaining.lean}: \texttt{erdos725\_statement}\\
@@ -1637,17 +1685,24 @@ Theorem~\ref{thm:main}, Corollary~\ref{cor:squares} & \texttt{Remaining.lean}: \
 \subsection{Differences between the text and the Lean proof}
 The Lean proof follows the text, with these differences.
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
-\item \emph{Regular graphs of large degree.} Input~\ref{in:lw} is not proved in~\cite{repo}.
-It is the regular case of the theorem \texttt{LW.Bip.theorem\_1\_1}, which is
-Theorem~1.1 of~\cite{LW} for general degree sequences, formalised by Goel and Sah~\cite{GS}.
-The repository~\cite{repo} depends on a fixed commit of their development, and
-\texttt{RegDenseInput.lean} specialises their theorem to $\ell=n$, $M=nd$ and all degrees equal
-to $d$. Their proof is compiled together with ours and is covered by the axiom check above.
+\item \emph{Regular graphs of large degree.} In Lean, Input~\ref{in:lw} is replaced by a
+slightly weaker statement, which is all that the proof uses: there is $\varepsilon_n\to0$ such
+that for all large $n$ and all $n^{1/5}\le d\le\lceil n^{0.55}\rceil$,
+\[\Big|N_d-\binom nd^{2n}\binom{n^2}{nd}^{-1}e^{-1/2}\Big|\le
+\varepsilon_n\binom nd^{2n}\binom{n^2}{nd}^{-1}e^{-1/2}\]
+(\texttt{regCountMid}, with $\varepsilon_n=10\,n^{-1/100}$). It is weaker than
+Input~\ref{in:lw} in its range of $d$ and in its error term. It is proved in~\cite{repo}
+by the method of~\cite{LW}: the recursions for edge and two-path probabilities over
+nearly-regular degree sequences, the comparison of ratios of counts with ratios of an explicit
+weight, and concentration of the degrees in a uniform random graph with $nd$ edges. Because
+$d/n\le n^{-0.45}$ in this range, first-order approximations of these probabilities suffice
+and a bounded number of rounds of the recursion is enough. This text does not reproduce that
+argument. The only dependencies of~\cite{repo} are Mathlib and Formal Conjectures.
 \item \emph{Regular graphs of small degree.} Input~\ref{in:lwsparse} is not taken from the
 literature. The Lean proof contains a direct proof, by the pairing model and
 switchings (the method of McKay~\cite{McKay}), of the
-same formula for $d\le n^{1/3}/8$ with explicit constants. Together with Input~\ref{in:lw}
-this covers all $1\le d\le n^{0.55}$.
+same formula for $d\le n^{1/3}/8$ with explicit constants; it is used for $d\le n^{1/5}$.
+Together with the previous item this covers all $1\le d\le\lceil n^{0.55}\rceil$.
 \item \emph{Operator norm.} Input~\ref{in:latala} is replaced by a weaker bound for the
 operator norm of a centred random $0$--$1$ matrix, proved directly by a net argument; it is
 enough for the spectral gap in Section~\ref{sec:spectral}.
@@ -1983,6 +2038,10 @@ permanent of a doubly stochastic matrix}, Math. Notes 29 (1981), 475--479.
 J. Combin. Theory Ser. B 48 (1990), 19--44.
 \bibitem{GMW} C. Greenhill, B. D. McKay, X. Wang, \emph{Asymptotic enumeration of sparse $0$--$1$
 matrices with irregular row and column sums}, J. Combin. Theory Ser. A 113 (2006), 291--324.
+\bibitem{HM} M. Hasheminezhad, B. D. McKay, \emph{Factorisation of the complete bipartite graph
+into spanning semiregular factors}, Ann. Comb. 27 (2023), 599--613; arXiv:2206.12793.
+\bibitem{KKMP} L. Kopfov\'a, M. Kwan, R. Montgomery, K. Petrova, \emph{Asymptotic probabilities in
+random Latin squares}, arXiv:2611.24564 (2026).
 \bibitem{KS} M. Kwan, B. Sudakov, \emph{Intercalates and discrepancy in random Latin squares},
 Random Structures Algorithms 52 (2018), 181--196.
 \bibitem{Latala} R. Lata{\l}a, \emph{Some estimates of norms of random matrices}, Proc. Amer.
@@ -1990,12 +2049,19 @@ Math. Soc. 133 (2005), 1273--1282.
 \bibitem{Li} E. Li, \emph{The Godsil--McKay asymptotic for Latin rectangles in the sublinear
 range of Erd\H{o}s Problem 725}, arXiv:2608.01671 (2026).
 \bibitem{LW} A. Liebenau, N. Wormald, \emph{Asymptotic enumeration of digraphs and bipartite
-graphs by degree sequence}, arXiv:2006.15797v1 (2020); Random Structures Algorithms 62 (2023).
+graphs by degree sequence}, arXiv:2006.15797v1 (2020); Random Structures Algorithms 62 (2023), 259--286.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, Proc. 9th ACM
 SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381;
 \url{https://github.com/leanprover-community/mathlib4}.
 \bibitem{McKay} B. D. McKay, \emph{Asymptotics for $0$--$1$ matrices with prescribed line sums},
 in: Enumeration and Design, Academic Press, 1984, 225--238.
+\bibitem{MW} B. D. McKay, I. M. Wanless, \emph{On the number of Latin squares}, Ann. Comb. 9
+(2005), 335--344.
+\bibitem{Mejia1} D. S. Mejia, \emph{The asymptotic number of Latin rectangles with a linear
+number of rows}, preprint, Zenodo, 27 November 2026, doi:10.5281/zenodo.24596541.
+\bibitem{Mejia2} D. S. Mejia, \emph{The $1/n$ correction for Latin rectangles with a linear
+number of rows and a decoupling criterion for Latin squares}, preprint, Zenodo, 28 November
+2026, doi:10.5281/zenodo.24620696.
 \bibitem{repo} D. A. Mineev, \emph{erdos725} (Lean~4 formalisation of this paper),
 \url{https://github.com/MrMineev/erdos725}.
 \bibitem{OR} E. Ordentlich, R. M. Roth, \emph{Two-dimensional weight-constrained codes through
@@ -2004,8 +2070,13 @@ enumeration bounds}, IEEE Trans. Inform. Theory 46 (2000), 1292--1301.
 Canad. J. Math. 9 (1957), 371--377.
 \bibitem{Stein} C. M. Stein, \emph{Asymptotic evaluation of the number of Latin rectangles},
 J. Combin. Theory Ser. A 25 (1978), 38--49.
+\bibitem{Stones} D. S. Stones, \emph{The many formulae for the number of Latin rectangles},
+Electron. J. Combin. 17 (2010), \#A1.
 \bibitem{Talagrand} M. Talagrand, \emph{Concentration of measure and isoperimetric inequalities
 in product spaces}, Publ. Math. Inst. Hautes \'Etudes Sci. 81 (1995), 73--205.
+\bibitem{Timashov} A. N. Timashov, \emph{On permanents of random doubly stochastic matrices and
+on asymptotic estimates for the number of Latin rectangles and Latin squares}, Diskret. Mat. 14
+(2002), no.~4, 65--86; English translation in Discrete Math. Appl. 12 (2002), no.~5, 431--452.
 \bibitem{Yam} K. Yamamoto, \emph{On the asymptotic number of Latin rectangles}, Jpn. J. Math.
 21 (1951), 113--119.
 \end{thebibliography}
