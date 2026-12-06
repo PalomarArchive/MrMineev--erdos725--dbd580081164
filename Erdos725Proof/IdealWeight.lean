@@ -121,4 +121,109 @@ theorem one_sub_kap_near {N y c hi : ℝ} (hN : 0 < N) (hy0 : 0 ≤ y) (hy : y �
       exact le_trans b2 (exp_le_exp.mpr (by nlinarith [sq_nonneg (hi * c)]))
   exact hnear.const_mul hpos.le
 
+theorem Hw_add_single_ratio {d : ℕ} (s t : Fin n → ℕ) (a b : Fin n) (hn : 0 < n) (hd : 0 < d) :
+    Hw n d (s + Pi.single b 1) t = Hw n d (s + Pi.single a 1) t
+      * (exp (-((s b : ℝ) * ((sig d t - n * d) / ((n : ℝ) * d) ^ 2)))
+        / exp (-((s a : ℝ) * ((sig d t - n * d) / ((n : ℝ) * d) ^ 2)))) := by
+  have hn' : (n : ℝ) ≠ 0 := by positivity
+  have hd' : (d : ℝ) ≠ 0 := by positivity
+  unfold Hw
+  rw [← exp_sub, ← exp_add, sig_add_single, sig_add_single]
+  congr 1
+  field_simp
+  ring
+
+/-- The adjacency inequality of the ratio comparison, for a move in the first sequence. -/
+theorem adj_ineq {lo hi d : ℕ} {θ ζ η : ℝ} (S : StepHyp n lo hi θ ζ) (hη : 0 ≤ η)
+    (hθη : θ * exp η ≤ 1 / 2) (hY : CloseY n lo hi η) {s t : Fin n → ℕ} {a b : Fin n}
+    (hab : a ≠ b) (hsa : InBox lo hi (s + Pi.single a 1)) (hsb : InBox lo hi (s + Pi.single b 1))
+    (ht : InBox lo hi t) (hbal : ∑ c, s c + 1 = ∑ c, t c) (hd : 0 < d)
+    (htd : ∑ c, t c = n * d) (hhin : 2 * hi ≤ n)
+    (hc : (hi : ℝ) * |(sig d t - n * d) / ((n : ℝ) * d) ^ 2| ≤ 1 / 4) :
+    (degCount (s + Pi.single a 1) t : ℝ) * (binW (s + Pi.single b 1) t * Hw n d (s + Pi.single b 1) t)
+      ≤ exp (8 * θ * (exp η - 1) + 2 * (8 * (hi : ℝ) ^ 2 * ((sig d t - n * d) / ((n : ℝ) * d) ^ 2) ^ 2
+          + 2 * (hi : ℝ) ^ 2 * |(sig d t - n * d) / ((n : ℝ) * d) ^ 2| / n))
+        * ((binW (s + Pi.single a 1) t * Hw n d (s + Pi.single a 1) t)
+          * degCount (s + Pi.single b 1) t) := by
+  have hn0 : 0 < n := Fin.pos a
+  have hnr : (0 : ℝ) < n := by exact_mod_cast hn0
+  set c : ℝ := (sig d t - n * d) / ((n : ℝ) * d) ^ 2 with hcdef
+  set γ : ℝ := 8 * (hi : ℝ) ^ 2 * c ^ 2 + 2 * (hi : ℝ) ^ 2 * |c| / n with hγ
+  have hκ : kap t = 1 / n + c := kap_eq hn0 hd htd
+  have hrn := ratio_near S hη hθη hY hab hsa hsb ht hbal
+  rw [hκ] at hrn
+  have hbala : ∑ c, (s + Pi.single a 1 : Fin n → ℕ) c = ∑ c, t c := by rw [sum_add_single]; exact hbal
+  have hNa := degCount_ne_zero_of_inBox S.hlh S.hn S.hbig hsa ht hbala
+  have hNa' : (0 : ℝ) < degCount (s + Pi.single a 1) t := by
+    exact_mod_cast Nat.pos_of_ne_zero hNa
+  -- sizes
+  have hxle : s a ≤ hi := by have := (hsb a).2; simpa [hab] using this
+  have hyle : s b ≤ hi := by have := (hsa b).2; simpa [Ne.symm hab] using this
+  have hx : (s a : ℝ) ≤ hi := by exact_mod_cast hxle
+  have hy : (s b : ℝ) ≤ hi := by exact_mod_cast hyle
+  have hhin' : 2 * (hi : ℝ) ≤ n := by exact_mod_cast hhin
+  have hxn : (s a : ℝ) / n ≤ 1 / 2 := by rw [div_le_iff₀ hnr]; linarith
+  have hyn : (s b : ℝ) / n ≤ 1 / 2 := by rw [div_le_iff₀ hnr]; linarith
+  have nx := one_sub_kap_near hnr (Nat.cast_nonneg (s a)) hx hxn hc
+  have ny := one_sub_kap_near hnr (Nat.cast_nonneg (s b)) hy hyn hc
+  have hAx : 0 < (1 - (s a : ℝ) / n) * exp (-((s a : ℝ) * c)) :=
+    mul_pos (by linarith) (exp_pos _)
+  have hAy : 0 < (1 - (s b : ℝ) / n) * exp (-((s b : ℝ) * c)) :=
+    mul_pos (by linarith) (exp_pos _)
+  have hsa1 : (0 : ℝ) < (s a : ℝ) + 1 := by positivity
+  have hsb1 : (0 : ℝ) < (s b : ℝ) + 1 := by positivity
+  have h2 := (ny.const_mul hsa1.le).div (nx.const_mul hsb1.le) (mul_pos hsa1 hAy).le
+    (mul_pos hsb1 hAx)
+  have h3 := hrn.trans h2
+  have hlow := h3.1
+  -- the ratio of the weights
+  have hB : (binW (s + Pi.single b 1) t : ℝ) = binW (s + Pi.single a 1) t
+      * (((s a : ℝ) + 1) * (n - s b) / (((s b : ℝ) + 1) * (n - s a))) := by
+    have h := congrArg (Nat.cast : ℕ → ℝ) (binW_ratio s t hab)
+    rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_mul, Nat.cast_mul,
+      Nat.cast_sub (by omega : s a ≤ n), Nat.cast_sub (by omega : s b ≤ n)] at h
+    push_cast at h
+    have h1 : ((s b : ℝ) + 1) * (n - s a) ≠ 0 := (mul_pos hsb1 (by linarith)).ne'
+    rw [mul_div_assoc', eq_div_iff h1]; exact h
+  have hH := Hw_add_single_ratio (d := d) s t a b hn0 hd
+  rw [← hcdef] at hH
+  have hL : ((s a : ℝ) + 1) * ((1 - (s b : ℝ) / n) * exp (-((s b : ℝ) * c)))
+        / (((s b : ℝ) + 1) * ((1 - (s a : ℝ) / n) * exp (-((s a : ℝ) * c))))
+      = (((s a : ℝ) + 1) * (n - s b) / (((s b : ℝ) + 1) * (n - s a)))
+        * (exp (-((s b : ℝ) * c)) / exp (-((s a : ℝ) * c))) := by
+    have h1 : (n : ℝ) - s a ≠ 0 := by linarith
+    have h2 := (exp_pos (-((s a : ℝ) * c))).ne'
+    have h3 : (1 : ℝ) - (s a : ℝ) / n ≠ 0 := by linarith
+    field_simp
+  rw [hL] at hlow
+  set Q : ℝ := (((s a : ℝ) + 1) * (n - s b) / (((s b : ℝ) + 1) * (n - s a)))
+        * (exp (-((s b : ℝ) * c)) / exp (-((s a : ℝ) * c))) with hQ
+  have hΛ : (binW (s + Pi.single b 1) t : ℝ) * Hw n d (s + Pi.single b 1) t
+      = (binW (s + Pi.single a 1) t * Hw n d (s + Pi.single a 1) t) * Q := by
+    rw [hB, hH, hQ]; ring
+  have hΛa : 0 ≤ (binW (s + Pi.single a 1) t : ℝ) * Hw n d (s + Pi.single a 1) t :=
+    mul_nonneg (Nat.cast_nonneg _) (exp_pos _).le
+  rw [hΛ]
+  have hQle : Q ≤ exp (8 * θ * (exp η - 1) + 2 * γ) * ratio s t a b := by
+    have e0 : (8 * θ * (exp η - 1) + 2 * γ) = 8 * θ * (exp η - 1) + (γ + γ) := by ring
+    rw [e0]
+    have h5 := mul_le_mul_of_nonneg_left hlow (exp_pos (8 * θ * (exp η - 1) + (γ + γ))).le
+    have e1 : exp (8 * θ * (exp η - 1) + (γ + γ)) * (Q * exp (-(8 * θ * (exp η - 1) + (γ + γ))))
+        = Q := by
+      rw [mul_comm Q, ← mul_assoc, ← exp_add, add_neg_cancel, exp_zero, one_mul]
+    rw [e1] at h5
+    exact h5
+  have hr : ratio s t a b * degCount (s + Pi.single a 1) t = degCount (s + Pi.single b 1) t := by
+    rw [ratio, div_mul_cancel₀ _ hNa'.ne']
+  calc (degCount (s + Pi.single a 1) t : ℝ)
+        * ((binW (s + Pi.single a 1) t * Hw n d (s + Pi.single a 1) t) * Q)
+      ≤ (degCount (s + Pi.single a 1) t : ℝ)
+        * ((binW (s + Pi.single a 1) t * Hw n d (s + Pi.single a 1) t)
+          * (exp (8 * θ * (exp η - 1) + 2 * γ) * ratio s t a b)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hQle hΛa) hNa'.le
+    _ = exp (8 * θ * (exp η - 1) + 2 * γ)
+        * ((binW (s + Pi.single a 1) t * Hw n d (s + Pi.single a 1) t)
+          * (ratio s t a b * degCount (s + Pi.single a 1) t)) := by ring
+    _ = _ := by rw [hr]
+
 end Erdos725Proof
